@@ -3,6 +3,7 @@
  */
 
 #include "MCPServer.h"
+#include "Version.h"
 #include "WebcamDevice.h"
 
 // Logging macros using centralized ErrorUtils
@@ -459,7 +460,8 @@ MCPServer::_HandleConnection(int socket)
 		return;
 	}
 	else if (path == "/health" && method == "GET") {
-		BString result = "{\"status\":\"ok\",\"server\":\"BubiCam MCP\",\"version\":\"1.0\"}";
+		BString result = "{\"status\":\"ok\",\"server\":\"BubiCam MCP\",\"version\":\""
+			APP_VERSION_STRING "\"}";
 		_SendHTTPResponse(socket, 200, "OK", result);
 	}
 	else if (path == "/" && method == "GET") {
@@ -539,7 +541,7 @@ MCPServer::_HandleInitialize(const BString& id)
 	result << "\"protocolVersion\":\"2024-11-05\",";
 	result << "\"serverInfo\":{";
 	result << "\"name\":\"BubiCam\",";
-	result << "\"version\":\"1.0\"";
+	result << "\"version\":\"" APP_VERSION_STRING "\"";
 	result << "},";
 	result << "\"capabilities\":{";
 	result << "\"tools\":{}";

@@ -8,12 +8,14 @@
 #include "MainWindow.h"
 #include "WebcamRoster.h"
 #include "WebcamDevice.h"
+#include "Version.h"
 
 #include <Alert.h>
 #include <Catalog.h>
 #include <Looper.h>
 #include <Mime.h>
 #include <Resources.h>
+#include <String.h>
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -170,18 +172,19 @@ BubiCamApp::QuitRequested()
 void
 BubiCamApp::AboutRequested()
 {
-	BAlert* alert = new BAlert("About BubiCam",
-		"BubiCam - Webcam Driver Tester\n\n"
+	BString text(B_TRANSLATE("BubiCam %version% - Webcam Driver Tester\n\n"
 		"A tool for testing USB webcam drivers on Haiku OS.\n\n"
 		"Features:\n"
-		"• Live video preview\n"
-		"• Driver information display\n"
-		"• Real-time syslog monitoring\n"
-		"• Audio VU meter for microphone\n"
-		"• Multiple webcam support\n\n"
-		"Copyright © 2024 BubiCam Contributors\n"
-		"MIT License",
-		"OK");
+		"• Live preview, recording and screenshots\n"
+		"• Driver tests, UVC probe trace and USB descriptors\n"
+		"• MJPEG streaming and virtual webcam\n"
+		"• Filtered syslog monitor and audio VU meter\n\n"
+		"Copyright © 2024-2026 BubiCam Contributors\n"
+		"MIT License"));
+	text.ReplaceFirst("%version%", APP_VERSION_STRING);
+
+	BAlert* alert = new BAlert(B_TRANSLATE("About BubiCam"), text.String(),
+		B_TRANSLATE("OK"));
 	alert->SetFlags(alert->Flags() | B_CLOSE_ON_ESCAPE);
 	alert->Go();
 }

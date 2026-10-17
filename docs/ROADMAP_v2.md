@@ -2,7 +2,7 @@
 
 Documento di pianificazione e stato delle funzionalità di BubiCam.
 
-**Versione attuale:** 2.1
+**Versione attuale:** 2.1.1
 **Ultimo aggiornamento:** 2026-10-17
 **Stato:** In sviluppo attivo
 
@@ -104,7 +104,7 @@ Documento di pianificazione e stato delle funzionalità di BubiCam.
 | [x] | Hotplug detection | Media node watcher per USB connect/disconnect |
 | [x] | Preferenze persistenti | `~/config/settings/BubiCam/settings` salvate al volo |
 | [x] | File type handling | MIME types per .bcpreset, .bcreport |
-| [x] | Localizzazione | EN, IT, DE, ZH, JA via `BCatalog` |
+| [x] | Localizzazione | EN, IT, DE, ZH, JA via `BCatalog`: 298 stringhe (menu, pulsanti, tab, avvisi, barra di stato); i report diagnostici restano in inglese |
 
 ---
 
@@ -163,6 +163,7 @@ Documento di pianificazione e stato delle funzionalità di BubiCam.
 - [x] Stability hardening completo
 
 ### v2.1 (rilasciata)
+- [x] Localizzazione effettivamente funzionante: cataloghi IT/DE/ZH/JA caricati e UI tradotta
 - [x] Tab Probe Trace: negoziazione probe/commit per risoluzione con verdetto
 - [x] Fallback di risoluzione bandwidth-aware (solo avviso informativo)
 - [x] Toggle Face-Tracking Autofocus (face detection UVC del driver)
@@ -172,7 +173,6 @@ Documento di pianificazione e stato delle funzionalità di BubiCam.
 - [ ] H.264 decode (in attesa di port FFmpeg su Haiku)
 - [ ] Remote control via REST API
 - [ ] Snapshot scheduler con cron-style
-- [ ] Completare la localizzazione (i catkeys coprono solo una parte della UI)
 
 ### Post v2.2 (potenziali)
 - [ ] RTSP server (se necessario)
@@ -217,6 +217,7 @@ Documento di pianificazione e stato delle funzionalità di BubiCam.
 | 2026-07-01 | 1.2 | Hardening stabilità (leak consumer, UAF test/device, avvio preview async, frame ostili, timeout socket MCP, FPS AVI reale, audio "Auto" senza crash del media_addon_server, bound instantiate); indicatore stream nel footer; sicurezza rete: MCP/stream su loopback di default, LAN opt-in per lo stream, niente CORS wildcard |
 
 | 2026-10-17 | 1.3 | Release 2.1: tab Probe Trace (negoziazione probe/commit per risoluzione), fallback di risoluzione bandwidth-aware (solo avviso), toggle Face-Tracking Autofocus, hpkg allegato alla release GitHub |
+| 2026-10-17 | 1.4 | Versione generata dal `Makefile` (rdef, hpkg, About, MCP da `PACKAGE_VERSION`); localizzazione riparata e completata: i catkeys avevano una fingerprint inventata e nessun catalogo veniva caricato, ora 298 stringhe tradotte in IT/DE/ZH/JA e legate nell'eseguibile da `make package` |
 
 ---
 

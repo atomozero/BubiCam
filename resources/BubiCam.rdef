@@ -7,14 +7,18 @@ resource app_signature "application/x-vnd.BubiCam";
 
 resource app_name_catalog_entry "x-vnd.BubiCam:System name:BubiCam";
 
+// The version comes from PACKAGE_VERSION in the Makefile: the rdef is run
+// through the C preprocessor, so APP_VERSION_* arrive as -D macros. Don't
+// hardcode a version here.
 resource app_version {
-	major  = 2,
-	middle = 1,
-	minor  = 0,
+	major  = APP_VERSION_MAJOR,
+	middle = APP_VERSION_MIDDLE,
+	minor  = APP_VERSION_MINOR,
 	variety = B_APPV_FINAL,
 	internal = 1,
 	short_info = "Webcam Driver Tester",
-	long_info = "BubiCam 2.1 - A tool for testing USB webcam drivers on Haiku OS"
+	long_info = "BubiCam " APP_VERSION_STRING
+		" - A tool for testing USB webcam drivers on Haiku OS"
 };
 
 resource app_flags B_SINGLE_LAUNCH;

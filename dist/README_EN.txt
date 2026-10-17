@@ -186,7 +186,7 @@ SYSTEM REQUIREMENTS
 
 ================================================================================
 
-Version:       2.1
+Version:       2.1.1
 License:       MIT License
 Repository:    https://github.com/atomozero/BubiCam
 

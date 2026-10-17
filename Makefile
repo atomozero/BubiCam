@@ -41,7 +41,23 @@ OPTIMIZE := FULL
 
 LOCALES = en it de zh ja
 
-DEFINES =
+# Single source of truth for the version. PACKAGE_VERSION feeds the hpkg built
+# by "make package", the app_version resource in resources/BubiCam.rdef (the
+# rdef is run through the C preprocessor, so these macros reach it) and the
+# version BubiCam reports over MCP and in its About window.
+PACKAGE_VERSION  = 2.1.1
+PACKAGE_REVISION = 1
+PACKAGE_ARCH     = x86_64
+
+APP_VERSION_MAJOR  = $(word 1,$(subst ., ,$(PACKAGE_VERSION)))
+APP_VERSION_MIDDLE = $(word 2,$(subst ., ,$(PACKAGE_VERSION)))
+APP_VERSION_MINOR  = $(word 3,$(subst ., ,$(PACKAGE_VERSION)))
+
+DEFINES = \
+	APP_VERSION_MAJOR=$(APP_VERSION_MAJOR) \
+	APP_VERSION_MIDDLE=$(APP_VERSION_MIDDLE) \
+	APP_VERSION_MINOR=$(APP_VERSION_MINOR) \
+	APP_VERSION_STRING='"$(PACKAGE_VERSION)"'
 
 WARNINGS = ALL
 
@@ -82,6 +98,11 @@ $(LIBWEBCAM): libwebcam
 
 $(TARGET): $(LIBWEBCAM)
 
+# A version bump changes only this Makefile, but APP_VERSION_* is baked into
+# the compiled resources (app_version) and into the objects that use
+# src/Version.h - so a Makefile edit has to invalidate both.
+$(OBJS) $(RSRCS): Makefile
+
 # The engine's install rule copies only the executable; libwebcam.so has to
 # land next to it for the $ORIGIN rpath to find it, and the locale catalogs
 # have to be installed separately (a relink would drop bound-in resources).
@@ -93,11 +114,8 @@ install :: default
 # --- hpkg --------------------------------------------------------------------
 # "make package" builds the binaries, binds the locale catalogs into the
 # executable's resources and produces the release hpkg from
-# packaging/bubicam.PackageInfo. Keep PACKAGE_VERSION in sync with app_version
-# in resources/BubiCam.rdef.
-PACKAGE_VERSION  = 2.1.0
-PACKAGE_REVISION = 1
-PACKAGE_ARCH     = x86_64
+# packaging/bubicam.PackageInfo. The version comes from PACKAGE_VERSION /
+# PACKAGE_REVISION, defined above with the rest of the version macros.
 PACKAGE_FILE     = bubicam-$(PACKAGE_VERSION)-$(PACKAGE_REVISION)-$(PACKAGE_ARCH).hpkg
 PACKAGE_STAGE    = $(OBJ_DIR)/package
 

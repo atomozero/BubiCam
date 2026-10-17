@@ -7,6 +7,7 @@
 #include "DeskbarReplicant.h"
 
 #include <Application.h>
+#include <Catalog.h>
 #include <Deskbar.h>
 #include <Dragger.h>
 #include <MenuItem.h>
@@ -16,6 +17,9 @@
 
 #include <stdio.h>
 #include <string.h>
+
+#undef B_TRANSLATION_CONTEXT
+#define B_TRANSLATION_CONTEXT "DeskbarReplicant"
 
 static const char* kReplicantName = "BubiCam";
 static const char* kAppSignature = "application/x-vnd.BubiCam";
@@ -225,16 +229,16 @@ DeskbarReplicant::MouseDown(BPoint where)
 	BString statusStr;
 	switch (fStatus) {
 		case WEBCAM_STATUS_IDLE:
-			statusStr = "Idle";
+			statusStr = B_TRANSLATE("Idle");
 			break;
 		case WEBCAM_STATUS_STREAMING:
-			statusStr.SetToFormat("Streaming (%.1f fps)", fFPS);
+			statusStr.SetToFormat(B_TRANSLATE("Streaming (%.1f fps)"), fFPS);
 			break;
 		case WEBCAM_STATUS_RECORDING:
-			statusStr.SetToFormat("Recording (%.1f fps)", fFPS);
+			statusStr.SetToFormat(B_TRANSLATE("Recording (%.1f fps)"), fFPS);
 			break;
 		case WEBCAM_STATUS_ERROR:
-			statusStr = "Error";
+			statusStr = B_TRANSLATE("Error");
 			break;
 	}
 
@@ -251,13 +255,13 @@ DeskbarReplicant::MouseDown(BPoint where)
 	menu->AddSeparatorItem();
 
 	// Launch/activate BubiCam
-	BMenuItem* openItem = new BMenuItem("Open BubiCam",
+	BMenuItem* openItem = new BMenuItem(B_TRANSLATE("Open BubiCam"),
 		new BMessage('open'));
 	openItem->SetTarget(this);
 	menu->AddItem(openItem);
 
 	// Remove from Deskbar
-	BMenuItem* removeItem = new BMenuItem("Remove from Deskbar",
+	BMenuItem* removeItem = new BMenuItem(B_TRANSLATE("Remove from Deskbar"),
 		new BMessage('rmdb'));
 	removeItem->SetTarget(this);
 	menu->AddItem(removeItem);

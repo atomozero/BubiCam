@@ -65,11 +65,14 @@
 #include <string.h>
 #include <time.h>
 
+#undef B_TRANSLATION_CONTEXT
+#define B_TRANSLATION_CONTEXT "MainWindow"
+
 // Fullscreen video window - shows only the video stream, Escape to exit
 class FullscreenVideoWindow : public BWindow {
 public:
 	FullscreenVideoWindow(BRect frame, BMessenger parent)
-		: BWindow(frame, "Video", B_NO_BORDER_WINDOW_LOOK,
+		: BWindow(frame, B_TRANSLATE("Video"), B_NO_BORDER_WINDOW_LOOK,
 			B_FLOATING_ALL_WINDOW_FEEL, B_NOT_RESIZABLE | B_NOT_ZOOMABLE),
 		  fParent(parent)
 	{
@@ -100,7 +103,7 @@ static const uint32 kFloatingWindowClosed = 'fwcl';
 class FloatingPreviewWindow : public BWindow {
 public:
 	FloatingPreviewWindow(BRect frame, BMessenger parent)
-		: BWindow(frame, "BubiCam Preview",
+		: BWindow(frame, B_TRANSLATE("BubiCam Preview"),
 			B_FLOATING_WINDOW_LOOK, B_FLOATING_ALL_WINDOW_FEEL,
 			B_NOT_ZOOMABLE | B_ASYNCHRONOUS_CONTROLS),
 		  fParent(parent)
@@ -117,13 +120,12 @@ private:
 };
 
 
-#undef B_TRANSLATION_CONTEXT
-#define B_TRANSLATION_CONTEXT "MainWindow"
 
 
 MainWindow::MainWindow()
 	:
-	BWindow(BRect(50, 50, 1300, 800), "BubiCam - Webcam Driver Tester",
+	BWindow(BRect(50, 50, 1300, 800),
+		B_TRANSLATE("BubiCam - Webcam Driver Tester"),
 		B_TITLED_WINDOW, B_ASYNCHRONOUS_CONTROLS),
 	// Order must match declaration order in MainWindow.h
 	fIsFullscreen(false),
@@ -300,11 +302,11 @@ MainWindow::_BuildMenu()
 		new BMessage(MSG_RECORD_STOP), 'G', B_SHIFT_KEY));
 	{
 		BMenu* codecMenu = new BMenu(B_TRANSLATE("Recording Codec"));
-		BMenuItem* mjpegItem = new BMenuItem("Motion JPEG",
+		BMenuItem* mjpegItem = new BMenuItem(B_TRANSLATE("Motion JPEG"),
 			new BMessage(MSG_CODEC_MJPEG));
 		mjpegItem->SetMarked(true);
 		codecMenu->AddItem(mjpegItem);
-		codecMenu->AddItem(new BMenuItem("Uncompressed RGB32",
+		codecMenu->AddItem(new BMenuItem(B_TRANSLATE("Uncompressed RGB32"),
 			new BMessage(MSG_CODEC_RAW)));
 		codecMenu->SetRadioMode(true);
 		fileMenu->AddItem(codecMenu);
@@ -356,11 +358,11 @@ MainWindow::_BuildMenu()
 		fControlMenu->AddItem(autoPreviewItem);
 	}
 	fControlMenu->AddSeparatorItem();
-	fControlMenu->AddItem(new BMenuItem("Toggle Syslog Panel",
+	fControlMenu->AddItem(new BMenuItem(B_TRANSLATE("Toggle Syslog Panel"),
 		new BMessage(MSG_TOGGLE_SYSLOG)));
-	fControlMenu->AddItem(new BMenuItem("Toggle VU Meter",
+	fControlMenu->AddItem(new BMenuItem(B_TRANSLATE("Toggle VU Meter"),
 		new BMessage(MSG_TOGGLE_VUBAR)));
-	fControlMenu->AddItem(new BMenuItem("Reset Layout",
+	fControlMenu->AddItem(new BMenuItem(B_TRANSLATE("Reset Layout"),
 		new BMessage(MSG_RESET_LAYOUT)));
 	fMenuBar->AddItem(fControlMenu);
 
@@ -370,7 +372,7 @@ MainWindow::_BuildMenu()
 	fMenuBar->AddItem(fAudioMenu);
 
 	// Filters menu
-	BMenu* filterMenu = new BMenu("Filters");
+	BMenu* filterMenu = new BMenu(B_TRANSLATE("Filters"));
 	for (int32 i = 0; i < fFilterChain->CountFilters(); i++) {
 		VideoFilter* filter = fFilterChain->FilterAt(i);
 		if (filter != NULL) {
@@ -383,80 +385,80 @@ MainWindow::_BuildMenu()
 	fMenuBar->AddItem(filterMenu);
 
 	fToolsMenu = new BMenu(B_TRANSLATE("Tools"));
-	fToolsMenu->AddItem(new BMenuItem("Driver Tests" B_UTF8_ELLIPSIS,
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Driver Tests" B_UTF8_ELLIPSIS),
 		new BMessage(MSG_SHOW_DRIVER_TESTS), 'D'));
-	fToolsMenu->AddItem(new BMenuItem("USB Descriptors" B_UTF8_ELLIPSIS,
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("USB Descriptors" B_UTF8_ELLIPSIS),
 		new BMessage(MSG_SHOW_USB_VIEWER), 'U'));
 	fToolsMenu->AddSeparatorItem();
-	fToolsMenu->AddItem(new BMenuItem("Clear Syslog",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Clear Syslog"),
 		new BMessage(MSG_CLEAR_SYSLOG), 'L'));
-	BMenuItem* noiseFilterItem = new BMenuItem("Filter Syslog Noise",
+	BMenuItem* noiseFilterItem = new BMenuItem(B_TRANSLATE("Filter Syslog Noise"),
 		new BMessage(MSG_TOGGLE_NOISE_FILTER));
 	noiseFilterItem->SetMarked(true);
 	fToolsMenu->AddItem(noiseFilterItem);
 	fToolsMenu->AddSeparatorItem();
-	fToolsMenu->AddItem(new BMenuItem("Toggle Histogram",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Toggle Histogram"),
 		new BMessage(MSG_TOGGLE_HISTOGRAM), 'H'));
-	fToolsMenu->AddItem(new BMenuItem("Reset Zoom",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Reset Zoom"),
 		new BMessage(MSG_RESET_ZOOM), '0'));
 	fToolsMenu->AddSeparatorItem();
-	fToolsMenu->AddItem(new BMenuItem("Export Raw Frame",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Export Raw Frame"),
 		new BMessage(MSG_EXPORT_RAW_FRAME)));
-	fToolsMenu->AddItem(new BMenuItem("Capture Reference Frame",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Capture Reference Frame"),
 		new BMessage(MSG_CAPTURE_REFERENCE), 'B'));
-	fToolsMenu->AddItem(new BMenuItem("A/B Compare Mode",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("A/B Compare Mode"),
 		new BMessage(MSG_TOGGLE_COMPARE), 'B', B_SHIFT_KEY));
-	fToolsMenu->AddItem(new BMenuItem("Clear Reference",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Clear Reference"),
 		new BMessage(MSG_CLEAR_REFERENCE)));
 	fToolsMenu->AddSeparatorItem();
-	fToolsMenu->AddItem(new BMenuItem("Start Time-Lapse" B_UTF8_ELLIPSIS,
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Start Time-Lapse" B_UTF8_ELLIPSIS),
 		new BMessage(MSG_TIMELAPSE_START), 'T'));
-	fToolsMenu->AddItem(new BMenuItem("Floating Preview",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Floating Preview"),
 		new BMessage(MSG_FLOATING_PREVIEW), 'F', B_SHIFT_KEY));
 	fToolsMenu->AddSeparatorItem();
-	fToolsMenu->AddItem(new BMenuItem("Circular Buffer (10 sec)",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Circular Buffer (10 sec)"),
 		new BMessage(MSG_BUFFER_TOGGLE)));
-	fToolsMenu->AddItem(new BMenuItem("Save Buffer Now",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Save Buffer Now"),
 		new BMessage(MSG_BUFFER_SAVE), 'S', B_SHIFT_KEY));
 	fToolsMenu->AddSeparatorItem();
-	fToolsMenu->AddItem(new BMenuItem("Toggle Grid Overlay",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Toggle Grid Overlay"),
 		new BMessage(MSG_TOGGLE_GRID), 'G'));
-	BMenu* gridModeMenu = new BMenu("Grid Style");
-	gridModeMenu->AddItem(new BMenuItem("Rule of Thirds",
+	BMenu* gridModeMenu = new BMenu(B_TRANSLATE("Grid Style"));
+	gridModeMenu->AddItem(new BMenuItem(B_TRANSLATE("Rule of Thirds"),
 		new BMessage(MSG_GRID_MODE)));
-	gridModeMenu->AddItem(new BMenuItem("Center Crosshair",
+	gridModeMenu->AddItem(new BMenuItem(B_TRANSLATE("Center Crosshair"),
 		new BMessage(MSG_GRID_MODE)));
-	gridModeMenu->AddItem(new BMenuItem("Both",
+	gridModeMenu->AddItem(new BMenuItem(B_TRANSLATE("Both"),
 		new BMessage(MSG_GRID_MODE)));
 	gridModeMenu->ItemAt(0)->SetMarked(true);
 	fToolsMenu->AddItem(gridModeMenu);
 	fToolsMenu->AddSeparatorItem();
-	fToolsMenu->AddItem(new BMenuItem("Fullscreen",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Fullscreen"),
 		new BMessage(MSG_FULLSCREEN), B_RETURN));
 	fToolsMenu->AddSeparatorItem();
-	fToolsMenu->AddItem(new BMenuItem("Restart Media Services" B_UTF8_ELLIPSIS,
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Restart Media Services" B_UTF8_ELLIPSIS),
 		new BMessage(MSG_RESTART_MEDIA), 'M', B_SHIFT_KEY));
-	fFaceAutofocusItem = new BMenuItem("Face-Tracking Autofocus (driver)",
+	fFaceAutofocusItem = new BMenuItem(B_TRANSLATE("Face-Tracking Autofocus (driver)"),
 		new BMessage(MSG_FACE_AUTOFOCUS));
 	fFaceAutofocusItem->SetMarked(_FaceAutofocusEnabled());
 	fToolsMenu->AddItem(fFaceAutofocusItem);
 	fToolsMenu->AddSeparatorItem();
-	fMCPMenuItem = new BMenuItem("Enable MCP Server (Port 9847)",
+	fMCPMenuItem = new BMenuItem(B_TRANSLATE("Enable MCP Server (Port 9847)"),
 		new BMessage(MSG_MCP_TOGGLE));
 	fToolsMenu->AddItem(fMCPMenuItem);
-	fStreamMenuItem = new BMenuItem("Start MJPEG Stream (Port 8080)",
+	fStreamMenuItem = new BMenuItem(B_TRANSLATE("Start MJPEG Stream (Port 8080)"),
 		new BMessage(MSG_STREAM_TOGGLE));
 	fToolsMenu->AddItem(fStreamMenuItem);
-	fToolsMenu->AddItem(new BMenuItem("Allow LAN Access to Stream (Insecure)",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Allow LAN Access to Stream (Insecure)"),
 		new BMessage(MSG_STREAM_LAN_TOGGLE)));
 	fToolsMenu->AddSeparatorItem();
-	fToolsMenu->AddItem(new BMenuItem("Show in Deskbar",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Show in Deskbar"),
 		new BMessage(MSG_TOGGLE_DESKBAR)));
-	fToolsMenu->AddItem(new BMenuItem("Preview on Desktop",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Preview on Desktop"),
 		new BMessage(MSG_DESKTOP_REPLICANT)));
-	fToolsMenu->AddItem(new BMenuItem("Pixel Inspector",
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Pixel Inspector"),
 		new BMessage(MSG_TOGGLE_INSPECTOR), 'I'));
-	fToolsMenu->AddItem(new BMenuItem("Export Debug State" B_UTF8_ELLIPSIS,
+	fToolsMenu->AddItem(new BMenuItem(B_TRANSLATE("Export Debug State" B_UTF8_ELLIPSIS),
 		new BMessage(MSG_EXPORT_DEBUG)));
 	fMenuBar->AddItem(fToolsMenu);
 }
@@ -475,23 +477,23 @@ MainWindow::_BuildToolbar()
 
 	// Add actions with icons
 	fToolbar->AddAction(MSG_REFRESH_DEVICES, this, refreshIcon,
-		"Refresh webcam list (Cmd+R)", "Refresh");
+		B_TRANSLATE("Refresh webcam list (Cmd+R)"), B_TRANSLATE("Refresh"));
 	fToolbar->AddSeparator();
 	fToolbar->AddAction(MSG_WEBCAM_START, this, startIcon,
-		"Start video preview (Cmd+S)", "Start");
+		B_TRANSLATE("Start video preview (Cmd+S)"), B_TRANSLATE("Start"));
 	fToolbar->AddAction(MSG_WEBCAM_STOP, this, stopIcon,
-		"Stop video preview (Cmd+T)", "Stop");
+		B_TRANSLATE("Stop video preview (Cmd+T)"), B_TRANSLATE("Stop"));
 	fToolbar->AddSeparator();
 	fToolbar->AddAction(MSG_SCREENSHOT, this, screenshotIcon,
-		"Take screenshot (Cmd+P)", "Screenshot");
+		B_TRANSLATE("Take screenshot (Cmd+P)"), B_TRANSLATE("Screenshot"));
 
 	BBitmap* recordIcon = IconUtils::CreateRecordIcon(24);
 	BBitmap* recordStopIcon = IconUtils::CreateRecordStopIcon(24);
 	fToolbar->AddSeparator();
 	fToolbar->AddAction(MSG_RECORD_START, this, recordIcon,
-		"Start recording (Cmd+G)", "Record");
+		B_TRANSLATE("Start recording (Cmd+G)"), B_TRANSLATE("Record"));
 	fToolbar->AddAction(MSG_RECORD_STOP, this, recordStopIcon,
-		"Stop recording (Cmd+Shift+G)", "Stop Rec");
+		B_TRANSLATE("Stop recording (Cmd+Shift+G)"), B_TRANSLATE("Stop Rec"));
 	fToolbar->AddGlue();
 
 	// Initial state
@@ -529,7 +531,7 @@ MainWindow::_BuildLayout()
 	fWebcamControls = new WebcamControlsView("webcamControls");
 
 	// Status bar (bottom)
-	fStatusBar = new BStringView("statusBar", "No webcam selected");
+	fStatusBar = new BStringView("statusBar", B_TRANSLATE("No webcam selected"));
 	fStatusBar->SetExplicitMinSize(BSize(B_SIZE_UNSET, 20));
 
 	// Footer indicator: shown (green) only while the network MJPEG stream is up.
@@ -541,7 +543,7 @@ MainWindow::_BuildLayout()
 
 	// Create video box with toolbar, video and stats bar inside
 	BBox* videoBox = new BBox("videoBox");
-	videoBox->SetLabel("Video Preview");
+	videoBox->SetLabel(B_TRANSLATE("Video Preview"));
 	videoBox->AddChild(BLayoutBuilder::Group<>(B_VERTICAL, 2)
 		.Add(fToolbar)
 		.Add(fVideoPreview)
@@ -551,7 +553,7 @@ MainWindow::_BuildLayout()
 
 	// VU Meter box (more compact)
 	BBox* vuBox = new BBox("vuBox");
-	vuBox->SetLabel("Mic Level");
+	vuBox->SetLabel(B_TRANSLATE("Mic Level"));
 	vuBox->AddChild(BLayoutBuilder::Group<>(B_VERTICAL, 0)
 		.Add(fVUMeter)
 		.SetInsets(B_USE_SMALL_INSETS)
@@ -570,7 +572,7 @@ MainWindow::_BuildLayout()
 
 	// Syslog box
 	BBox* syslogBox = new BBox("syslogBox");
-	syslogBox->SetLabel("Syslog");
+	syslogBox->SetLabel(B_TRANSLATE("Syslog"));
 	BScrollView* syslogScroll = new BScrollView("syslogScroll", fSyslogView,
 		B_SUPPORTS_LAYOUT, false, true);
 	syslogBox->AddChild(BLayoutBuilder::Group<>(B_VERTICAL, 0)
@@ -616,7 +618,7 @@ MainWindow::_PopulateWebcamMenu()
 	// deletes the device objects, and the background start thread is inside
 	// StartCapture() on one of them. Defer; the user can refresh again.
 	if (fPreviewStarting) {
-		fStatusBar->SetText("Busy starting preview, refresh again in a moment");
+		fStatusBar->SetText(B_TRANSLATE("Busy starting preview, refresh again in a moment"));
 		return;
 	}
 
@@ -676,7 +678,7 @@ MainWindow::_PopulateFormatMenu()
 
 	const BObjectList<VideoFormat>& formats = fCurrentWebcam->SupportedFormats();
 	if (formats.CountItems() == 0) {
-		BMenuItem* noFormat = new BMenuItem("No formats available", NULL);
+		BMenuItem* noFormat = new BMenuItem(B_TRANSLATE("No formats available"), NULL);
 		noFormat->SetEnabled(false);
 		fFormatMenu->AddItem(noFormat);
 	} else {
@@ -727,7 +729,7 @@ MainWindow::_PopulateAudioMenu()
 
 	// "None" option - disable audio entirely
 	BMessage* noneMsg = new BMessage(MSG_AUDIO_NONE);
-	BMenuItem* noneItem = new BMenuItem("Disabled", noneMsg);
+	BMenuItem* noneItem = new BMenuItem(B_TRANSLATE("Disabled"), noneMsg);
 	noneItem->SetMarked(fSelectedAudioNodeID == 0);
 	fAudioMenu->AddItem(noneItem);
 
@@ -735,7 +737,7 @@ MainWindow::_PopulateAudioMenu()
 	// system audio input, which can crash media_addon_server on some drivers).
 	BMessage* autoMsg = new BMessage(MSG_AUDIO_SOURCE);
 	autoMsg->AddInt32("node_id", -1);
-	BMenuItem* autoItem = new BMenuItem("Auto (Webcam Mic)", autoMsg);
+	BMenuItem* autoItem = new BMenuItem(B_TRANSLATE("Auto (Webcam Mic)"), autoMsg);
 	autoItem->SetMarked(fSelectedAudioNodeID == -1);
 	fAudioMenu->AddItem(autoItem);
 
@@ -821,7 +823,7 @@ MainWindow::_SelectWebcam(int32 index)
 	// Don't swap the device while a preview start is in flight: the background
 	// thread is inside StartCapture() on the current device.
 	if (fPreviewStarting) {
-		fStatusBar->SetText("Busy starting preview, try again in a moment");
+		fStatusBar->SetText(B_TRANSLATE("Busy starting preview, try again in a moment"));
 		return;
 	}
 
@@ -829,7 +831,7 @@ MainWindow::_SelectWebcam(int32 index)
 
 	WebcamDevice* device = fWebcamRoster->DeviceAt(index);
 	if (device == NULL) {
-		fStatusBar->SetText("Error: Invalid webcam selection");
+		fStatusBar->SetText(B_TRANSLATE("Error: Invalid webcam selection"));
 		return;
 	}
 
@@ -906,7 +908,7 @@ MainWindow::_SelectFormat(int32 index)
 	bool wasActive = fIsPreviewActive;
 	if (wasActive) {
 		BString statusMsg;
-		statusMsg.SetToFormat("Changing to %dx%d...",
+		statusMsg.SetToFormat(B_TRANSLATE("Changing to %dx%d..."),
 			(int)selectedFormat->width, (int)selectedFormat->height);
 		fStatusBar->SetText(statusMsg.String());
 		UpdateIfNeeded();
@@ -926,7 +928,7 @@ MainWindow::_SelectFormat(int32 index)
 			// Resolution change failed - try to recover with previous format
 			// (no notification here - only notify if recovery also fails)
 			fCurrentWebcam->ClearRequestedFormat();
-			fStatusBar->SetText("Retrying previous format...");
+			fStatusBar->SetText(B_TRANSLATE("Retrying previous format..."));
 			UpdateIfNeeded();
 
 			snooze(500000);
@@ -951,10 +953,10 @@ MainWindow::_SelectFormat(int32 index)
 				fWatchdogRunner = new BMessageRunner(BMessenger(this),
 					new BMessage(MSG_WATCHDOG_CHECK), 2000000);
 
-				fStatusBar->SetText("Recovered with previous resolution");
+				fStatusBar->SetText(B_TRANSLATE("Recovered with previous resolution"));
 				_UpdateToolbarState();
 			} else {
-				fStatusBar->SetText("Resolution change failed. Select webcam again.");
+				fStatusBar->SetText(B_TRANSLATE("Resolution change failed. Select webcam again."));
 				_UpdateToolbarState();
 			}
 		} else {
@@ -976,7 +978,7 @@ MainWindow::_SelectFormat(int32 index)
 				new BMessage(MSG_WATCHDOG_CHECK), 2000000);
 
 			BString okMsg;
-			okMsg.SetToFormat("Resolution changed to %dx%d",
+			okMsg.SetToFormat(B_TRANSLATE("Resolution changed to %dx%d"),
 				(int)selectedFormat->width, (int)selectedFormat->height);
 			fStatusBar->SetText(okMsg.String());
 
@@ -1012,8 +1014,8 @@ void
 MainWindow::_StartPreview()
 {
 	if (fCurrentWebcam == NULL) {
-		BAlert* alert = new BAlert("Error",
-			"Please select a webcam first.", "OK");
+		BAlert* alert = new BAlert(B_TRANSLATE("Error"),
+			B_TRANSLATE("Please select a webcam first."), B_TRANSLATE("OK"));
 		alert->Go();
 		return;
 	}
@@ -1043,7 +1045,7 @@ MainWindow::_StartPreview()
 	// gates device changes (see _SelectWebcam/_PopulateWebcamMenu) so the device
 	// can't be freed while the background thread is inside StartCapture().
 	fPreviewStarting = true;
-	fStatusBar->SetText("Starting preview" B_UTF8_ELLIPSIS);
+	fStatusBar->SetText(B_TRANSLATE("Starting preview" B_UTF8_ELLIPSIS));
 	fCamLED->SetState(LED_YELLOW);
 	fCamLED->SetBlinking(true);
 	// Disable the Format menu while starting: it may still list the previous
@@ -1086,12 +1088,12 @@ MainWindow::_FinishStartPreview(status_t status)
 
 		// Check if this is a "node already in use" error
 		if (status == B_NAME_NOT_FOUND) {
-			BAlert* alert = new BAlert("Webcam Blocked",
-				"The webcam appears to be blocked by a previous session.\n\n"
-				"This usually happens when an application didn't release "
-				"the webcam properly.\n\n"
-				"Would you like to restart the Media Services to fix this?",
-				"Cancel", "Restart Media Services", NULL,
+			BAlert* alert = new BAlert(B_TRANSLATE("Webcam Blocked"),
+				B_TRANSLATE("The webcam appears to be blocked by a previous "
+				"session.\n\nThis usually happens when an application didn't "
+				"release the webcam properly.\n\nWould you like to restart "
+				"the Media Services to fix this?"),
+				B_TRANSLATE("Cancel"), B_TRANSLATE("Restart Media Services"), NULL,
 				B_WIDTH_AS_USUAL, B_WARNING_ALERT);
 			alert->SetShortcut(0, B_ESCAPE);
 
@@ -1120,9 +1122,10 @@ MainWindow::_FinishStartPreview(status_t status)
 
 		// Other errors
 		BString error;
-		error.SetToFormat("Failed to start capture: %s (0x%08x)",
+		error.SetToFormat(B_TRANSLATE("Failed to start capture: %s (0x%08x)"),
 			strerror(status), status);
-		BAlert* alert = new BAlert("Error", error.String(), "OK");
+		BAlert* alert = new BAlert(B_TRANSLATE("Error"), error.String(),
+			B_TRANSLATE("OK"));
 		alert->Go();
 		_UpdateToolbarState();
 		return;
@@ -1136,7 +1139,7 @@ MainWindow::_FinishStartPreview(status_t status)
 	fCatastrophicDropCount = 0;
 	fBandwidthAlertShown = false;
 	fDriverCrashed = false;
-	fStatusBar->SetText("Preview active");
+	fStatusBar->SetText(B_TRANSLATE("Preview active"));
 
 	// LED on (green, steady)
 	fCamLED->SetBlinking(false);
@@ -1151,7 +1154,7 @@ MainWindow::_FinishStartPreview(status_t status)
 	if (fStreamServer != NULL && !fStreamServer->IsRunning()) {
 		if (fStreamServer->Start(8080) == B_OK) {
 			if (fStreamMenuItem != NULL) {
-				fStreamMenuItem->SetLabel("Stop MJPEG Stream (Port 8080)");
+				fStreamMenuItem->SetLabel(B_TRANSLATE("Stop MJPEG Stream (Port 8080)"));
 				fStreamMenuItem->SetMarked(true);
 			}
 		}
@@ -1188,7 +1191,7 @@ MainWindow::_StopPreview()
 		_StopRecording();
 
 	if (fCurrentWebcam != NULL && fIsPreviewActive) {
-		fStatusBar->SetText("Stopping capture (waiting for USB settle)...");
+		fStatusBar->SetText(B_TRANSLATE("Stopping capture (waiting for USB settle)..."));
 		UpdateIfNeeded();
 		fCurrentWebcam->StopCapture();
 		fIsPreviewActive = false;
@@ -1202,8 +1205,8 @@ MainWindow::_StopPreview()
 		// Reset stats bar
 		fStatsResolution->SetText("---");
 		fStatsFPS->SetText("--- fps");
-		fStatsFrames->SetText("0 frames");
-		fStatsDropped->SetText("0 dropped");
+		fStatsFrames->SetText(B_TRANSLATE("0 frames"));
+		fStatsDropped->SetText(B_TRANSLATE("0 dropped"));
 		fStatsDropped->SetHighUIColor(B_PANEL_TEXT_COLOR);
 
 		// Update toolbar
@@ -1211,7 +1214,7 @@ MainWindow::_StopPreview()
 
 		if (fCurrentWebcam != NULL) {
 			BString status;
-			status.SetToFormat("Selected: %s (stopped)", fCurrentWebcam->Name());
+			status.SetToFormat(B_TRANSLATE("Selected: %s (stopped)"), fCurrentWebcam->Name());
 			fStatusBar->SetText(status.String());
 		}
 	}
@@ -1276,13 +1279,13 @@ MainWindow::_UpdateStatsBar()
 	// Frames received
 	uint32 received = fVideoPreview->FramesReceived();
 	BString framesStr;
-	framesStr.SetToFormat("%u frames", (unsigned)received);
+	framesStr.SetToFormat(B_TRANSLATE("%u frames"), (unsigned)received);
 	fStatsFrames->SetText(framesStr.String());
 
 	// Frames dropped with color coding
 	uint32 dropped = fVideoPreview->FramesDropped();
 	BString droppedStr;
-	droppedStr.SetToFormat("%u dropped", (unsigned)dropped);
+	droppedStr.SetToFormat(B_TRANSLATE("%u dropped"), (unsigned)dropped);
 	fStatsDropped->SetText(droppedStr.String());
 
 	if (dropped > 0)
@@ -1300,15 +1303,16 @@ MainWindow::_UpdateStreamStatus()
 
 	if (fStreamServer != NULL && fStreamServer->IsRunning()) {
 		bool lan = fStreamServer->AllowLAN();
-		const char* scope = lan ? "LAN" : "local";
+		const char* scope = lan ? B_TRANSLATE("LAN") : B_TRANSLATE("local");
 		int32 clients = fStreamServer->ClientCount();
 		BString text;
 		if (clients > 0) {
-			text.SetToFormat("\xE2\x97\x89 Stream :%d (%s) \xC2\xB7 %d viewer%s",
-				(int)fStreamServer->Port(), scope, (int)clients,
-				clients == 1 ? "" : "s");
+			text.SetToFormat(clients == 1
+				? B_TRANSLATE("\xE2\x97\x89 Stream :%d (%s) \xC2\xB7 %d viewer")
+				: B_TRANSLATE("\xE2\x97\x89 Stream :%d (%s) \xC2\xB7 %d viewers"),
+				(int)fStreamServer->Port(), scope, (int)clients);
 		} else {
-			text.SetToFormat("\xE2\x97\x89 Stream :%d (%s)",
+			text.SetToFormat(B_TRANSLATE("\xE2\x97\x89 Stream :%d (%s)"),
 				(int)fStreamServer->Port(), scope);
 		}
 		fStreamStatus->SetText(text.String());
@@ -1345,9 +1349,9 @@ void
 MainWindow::_TakeScreenshot()
 {
 	if (fLastFrame == NULL) {
-		BAlert* alert = new BAlert("Error",
-			"No video frame available.\n"
-			"Start the preview first.", "OK");
+		BAlert* alert = new BAlert(B_TRANSLATE("Error"),
+			B_TRANSLATE("No video frame available.\n"
+			"Start the preview first."), B_TRANSLATE("OK"));
 		alert->Go();
 		return;
 	}
@@ -1376,9 +1380,9 @@ void
 MainWindow::_ExportDriverInfo(bool asJson)
 {
 	if (fCurrentWebcam == NULL) {
-		BAlert* alert = new BAlert("Error",
-			"No webcam selected.\n"
-			"Select a webcam first.", "OK");
+		BAlert* alert = new BAlert(B_TRANSLATE("Error"),
+			B_TRANSLATE("No webcam selected.\n"
+			"Select a webcam first."), B_TRANSLATE("OK"));
 		alert->Go();
 		return;
 	}
@@ -1415,13 +1419,14 @@ MainWindow::_SaveScreenshot(const char* path)
 	status_t status = ExportUtils::SaveScreenshot(fLastFrame, path);
 	if (status == B_OK) {
 		BString msg;
-		msg.SetToFormat("Screenshot saved:\n%s", path);
-		fStatusBar->SetText("Screenshot saved");
+		msg.SetToFormat(B_TRANSLATE("Screenshot saved:\n%s"), path);
+		fStatusBar->SetText(B_TRANSLATE("Screenshot saved"));
 		NotificationUtils::Info("Screenshot", path);
 	} else {
 		BString error;
-		error.SetToFormat("Failed to save screenshot:\n%s", strerror(status));
-		BAlert* alert = new BAlert("Error", error.String(), "OK");
+		error.SetToFormat(B_TRANSLATE("Failed to save screenshot:\n%s"), strerror(status));
+		BAlert* alert = new BAlert(B_TRANSLATE("Error"), error.String(),
+			B_TRANSLATE("OK"));
 		alert->Go();
 	}
 }
@@ -1440,11 +1445,12 @@ MainWindow::_SaveExport(const char* path, bool asJson)
 		status = ExportUtils::ExportDriverInfoAsText(fCurrentWebcam, path);
 
 	if (status == B_OK) {
-		fStatusBar->SetText("Driver info exported");
+		fStatusBar->SetText(B_TRANSLATE("Driver info exported"));
 	} else {
 		BString error;
-		error.SetToFormat("Failed to export:\n%s", strerror(status));
-		BAlert* alert = new BAlert("Error", error.String(), "OK");
+		error.SetToFormat(B_TRANSLATE("Failed to export:\n%s"), strerror(status));
+		BAlert* alert = new BAlert(B_TRANSLATE("Error"), error.String(),
+			B_TRANSLATE("OK"));
 		alert->Go();
 	}
 }
@@ -1485,7 +1491,7 @@ MainWindow::MessageReceived(BMessage* message)
 								menuItem->SetMarked(j - 2 == i);
 						}
 						BString status;
-						status.SetToFormat("Selected: %s (preview disabled)",
+						status.SetToFormat(B_TRANSLATE("Selected: %s (preview disabled)"),
 							device->Name());
 						fStatusBar->SetText(status.String());
 					}
@@ -1544,7 +1550,7 @@ MainWindow::MessageReceived(BMessage* message)
 						_PopulateWebcamMenu();
 
 						BString status;
-						status.SetToFormat("Disconnected: %s", deviceName.String());
+						status.SetToFormat(B_TRANSLATE("Disconnected: %s"), deviceName.String());
 						fStatusBar->SetText(status.String());
 
 						// Try to auto-reconnect if the device reappears
@@ -1557,11 +1563,11 @@ MainWindow::MessageReceived(BMessage* message)
 				}
 				// Our node is still alive - a different device changed
 				// Don't disrupt the active preview
-				fStatusBar->SetText("New device detected (preview still active)");
+				fStatusBar->SetText(B_TRANSLATE("New device detected (preview still active)"));
 				break;
 			}
 
-			fStatusBar->SetText("Device change detected, refreshing...");
+			fStatusBar->SetText(B_TRANSLATE("Device change detected, refreshing..."));
 			_PopulateWebcamMenu();
 
 			// Auto-select if only one webcam is available and none selected
@@ -1569,13 +1575,14 @@ MainWindow::MessageReceived(BMessage* message)
 			if (count == 1 && fCurrentWebcam == NULL) {
 				_SelectWebcam(0);
 				BString status;
-				status.SetToFormat("Auto-connected: %s",
+				status.SetToFormat(B_TRANSLATE("Auto-connected: %s"),
 					fWebcamRoster->DeviceAt(0)->Name());
 				fStatusBar->SetText(status.String());
 			} else {
 				BString status;
-				status.SetToFormat("Hot-plug: %d webcam%s found",
-					(int)count, count != 1 ? "s" : "");
+				status.SetToFormat(count == 1
+					? B_TRANSLATE("Hot-plug: %d webcam found")
+					: B_TRANSLATE("Hot-plug: %d webcams found"), (int)count);
 				fStatusBar->SetText(status.String());
 			}
 			break;
@@ -1741,17 +1748,17 @@ MainWindow::MessageReceived(BMessage* message)
 		{
 			if (fMCPServer->IsRunning()) {
 				fMCPServer->Stop();
-				fMCPMenuItem->SetLabel("Enable MCP Server (Port 9847)");
+				fMCPMenuItem->SetLabel(B_TRANSLATE("Enable MCP Server (Port 9847)"));
 				fMCPMenuItem->SetMarked(false);
-				fStatusBar->SetText("MCP Server stopped");
+				fStatusBar->SetText(B_TRANSLATE("MCP Server stopped"));
 			} else {
 				fMCPServer->SetWebcamDevice(fCurrentWebcam);
 				if (fMCPServer->Start(9847) == B_OK) {
-					fMCPMenuItem->SetLabel("Disable MCP Server (Port 9847)");
+					fMCPMenuItem->SetLabel(B_TRANSLATE("Disable MCP Server (Port 9847)"));
 					fMCPMenuItem->SetMarked(true);
-					fStatusBar->SetText("MCP Server running on port 9847");
+					fStatusBar->SetText(B_TRANSLATE("MCP Server running on port 9847"));
 				} else {
-					fStatusBar->SetText("Failed to start MCP Server");
+					fStatusBar->SetText(B_TRANSLATE("Failed to start MCP Server"));
 				}
 			}
 			break;
@@ -1761,16 +1768,16 @@ MainWindow::MessageReceived(BMessage* message)
 		{
 			if (fStreamServer->IsRunning()) {
 				fStreamServer->Stop();
-				fStreamMenuItem->SetLabel("Start MJPEG Stream (Port 8080)");
+				fStreamMenuItem->SetLabel(B_TRANSLATE("Start MJPEG Stream (Port 8080)"));
 				fStreamMenuItem->SetMarked(false);
-				fStatusBar->SetText("MJPEG stream stopped");
+				fStatusBar->SetText(B_TRANSLATE("MJPEG stream stopped"));
 			} else {
 				if (fStreamServer->Start(8080) == B_OK) {
-					fStreamMenuItem->SetLabel("Stop MJPEG Stream (Port 8080)");
+					fStreamMenuItem->SetLabel(B_TRANSLATE("Stop MJPEG Stream (Port 8080)"));
 					fStreamMenuItem->SetMarked(true);
-					fStatusBar->SetText("MJPEG stream at http://localhost:8080/");
+					fStatusBar->SetText(B_TRANSLATE("MJPEG stream at http://localhost:8080/"));
 				} else {
-					fStatusBar->SetText("Failed to start stream server");
+					fStatusBar->SetText(B_TRANSLATE("Failed to start stream server"));
 				}
 			}
 			_UpdateStreamStatus();
@@ -1784,12 +1791,12 @@ MainWindow::MessageReceived(BMessage* message)
 
 			bool enabling = !fStreamServer->AllowLAN();
 			if (enabling) {
-				BAlert* alert = new BAlert("Expose Stream to LAN",
-					"This binds the MJPEG stream to ALL network interfaces, so "
-					"anyone on your local network can watch the webcam at "
-					"http://<this-computer>:8080/ with no password.\n\n"
-					"Only enable this on a network you trust.",
-					"Cancel", "Allow LAN Access", NULL,
+				BAlert* alert = new BAlert(B_TRANSLATE("Expose Stream to LAN"),
+					B_TRANSLATE("This binds the MJPEG stream to ALL network "
+					"interfaces, so anyone on your local network can watch the "
+					"webcam at http://<this-computer>:8080/ with no password."
+					"\n\nOnly enable this on a network you trust."),
+					B_TRANSLATE("Cancel"), B_TRANSLATE("Allow LAN Access"), NULL,
 					B_WIDTH_AS_USUAL, B_WARNING_ALERT);
 				alert->SetShortcut(0, B_ESCAPE);
 				if (alert->Go() != 1)
@@ -1817,7 +1824,7 @@ MainWindow::MessageReceived(BMessage* message)
 
 		case MSG_STREAM_STARTED:
 		{
-			fStreamMenuItem->SetLabel("Stop MJPEG Stream (Port 8080)");
+			fStreamMenuItem->SetLabel(B_TRANSLATE("Stop MJPEG Stream (Port 8080)"));
 			fStreamMenuItem->SetMarked(true);
 			_UpdateStreamStatus();
 			break;
@@ -1825,7 +1832,7 @@ MainWindow::MessageReceived(BMessage* message)
 
 		case MSG_STREAM_STOPPED:
 		{
-			fStreamMenuItem->SetLabel("Start MJPEG Stream (Port 8080)");
+			fStreamMenuItem->SetLabel(B_TRANSLATE("Start MJPEG Stream (Port 8080)"));
 			fStreamMenuItem->SetMarked(false);
 			_UpdateStreamStatus();
 			break;
@@ -1836,8 +1843,9 @@ MainWindow::MessageReceived(BMessage* message)
 			int32 count;
 			if (message->FindInt32("count", &count) == B_OK) {
 				BString status;
-				status.SetToFormat("MJPEG stream: %d client%s connected",
-					(int)count, count == 1 ? "" : "s");
+				status.SetToFormat(count == 1
+					? B_TRANSLATE("MJPEG stream: %d client connected")
+					: B_TRANSLATE("MJPEG stream: %d clients connected"), (int)count);
 				fStatusBar->SetText(status.String());
 			}
 			_UpdateStreamStatus();
@@ -1853,7 +1861,7 @@ MainWindow::MessageReceived(BMessage* message)
 					int16 port;
 					message->FindInt16("port", &port);
 					BString status;
-					status.SetToFormat("MCP Server running on port %d", port);
+					status.SetToFormat(B_TRANSLATE("MCP Server running on port %d"), port);
 					fStatusBar->SetText(status.String());
 				}
 			}
@@ -1889,7 +1897,7 @@ MainWindow::MessageReceived(BMessage* message)
 
 		case MSG_CAPTURE_REFERENCE:
 			fVideoPreview->CaptureReference();
-			fStatusBar->SetText("Reference frame captured for A/B comparison");
+			fStatusBar->SetText(B_TRANSLATE("Reference frame captured for A/B comparison"));
 			break;
 
 		case MSG_TOGGLE_COMPARE:
@@ -1916,7 +1924,7 @@ MainWindow::MessageReceived(BMessage* message)
 				if (item != NULL)
 					item->SetMarked(false);
 			}
-			fStatusBar->SetText("Reference frame cleared");
+			fStatusBar->SetText(B_TRANSLATE("Reference frame cleared"));
 			break;
 
 		case MSG_FILTER_TOGGLE:
@@ -1934,8 +1942,9 @@ MainWindow::MessageReceived(BMessage* message)
 						source->SetMarked(filter->IsEnabled());
 
 					BString msg;
-					msg.SetToFormat("Filter '%s': %s", filter->Name(),
-						filter->IsEnabled() ? "enabled" : "disabled");
+					msg.SetToFormat(B_TRANSLATE("Filter '%s': %s"), filter->Name(),
+						filter->IsEnabled()
+							? B_TRANSLATE("enabled") : B_TRANSLATE("disabled"));
 					fStatusBar->SetText(msg.String());
 				}
 			}
@@ -1956,7 +1965,7 @@ MainWindow::MessageReceived(BMessage* message)
 			// (with Show Replicants enabled in Deskbar menu).
 			BRect frame(100, 100, 420, 340);
 			BWindow* repWindow = new BWindow(frame,
-				"Drag to Desktop",
+				B_TRANSLATE("Drag to Desktop"),
 				B_TITLED_WINDOW_LOOK, B_NORMAL_WINDOW_FEEL,
 				B_NOT_ZOOMABLE | B_ASYNCHRONOUS_CONTROLS);
 
@@ -1967,8 +1976,8 @@ MainWindow::MessageReceived(BMessage* message)
 			repWindow->Show();
 
 			fStatusBar->SetText(
-				"Drag the handle to the Desktop "
-				"(enable Show Replicants in Deskbar first)");
+				B_TRANSLATE("Drag the handle to the Desktop "
+				"(enable Show Replicants in Deskbar first)"));
 			break;
 		}
 
@@ -2013,32 +2022,32 @@ MainWindow::MessageReceived(BMessage* message)
 			fRightSplit->SetItemWeight(0, 0.55f, true);
 			fRightSplit->SetItemWeight(1, 0.45f, true);
 			fRightSplit->SetItemCollapsed(1, false);
-			fStatusBar->SetText("Layout reset to defaults");
+			fStatusBar->SetText(B_TRANSLATE("Layout reset to defaults"));
 			break;
 
 		case MSG_CODEC_MJPEG:
 			if (fRecorder != NULL)
 				fRecorder->SetCodec(VIDEO_CODEC_MJPEG);
-			fStatusBar->SetText("Recording codec: Motion JPEG");
+			fStatusBar->SetText(B_TRANSLATE("Recording codec: Motion JPEG"));
 			break;
 
 		case MSG_CODEC_RAW:
 			if (fRecorder != NULL)
 				fRecorder->SetCodec(VIDEO_CODEC_RAW);
-			fStatusBar->SetText("Recording codec: Uncompressed RGB32");
+			fStatusBar->SetText(B_TRANSLATE("Recording codec: Uncompressed RGB32"));
 			break;
 
 		case MSG_TOGGLE_DESKBAR:
 		{
 			if (DeskbarReplicant::IsInstalledInDeskbar()) {
 				DeskbarReplicant::RemoveFromDeskbar();
-				fStatusBar->SetText("Removed from Deskbar");
+				fStatusBar->SetText(B_TRANSLATE("Removed from Deskbar"));
 			} else {
 				status_t err = DeskbarReplicant::InstallInDeskbar();
 				if (err == B_OK)
-					fStatusBar->SetText("Installed in Deskbar");
+					fStatusBar->SetText(B_TRANSLATE("Installed in Deskbar"));
 				else
-					fStatusBar->SetText("Failed to install in Deskbar");
+					fStatusBar->SetText(B_TRANSLATE("Failed to install in Deskbar"));
 			}
 			// Update menu checkmark
 			BMenuItem* item = fToolsMenu->FindItem(MSG_TOGGLE_DESKBAR);
@@ -2072,7 +2081,7 @@ MainWindow::MessageReceived(BMessage* message)
 
 		case kFloatingWindowClosed:
 			fFloatingWindow = NULL;
-			fStatusBar->SetText("Floating preview closed");
+			fStatusBar->SetText(B_TRANSLATE("Floating preview closed"));
 			break;
 
 		case MSG_FLOATING_PREVIEW:
@@ -2152,13 +2161,13 @@ MainWindow::MessageReceived(BMessage* message)
 				// Auto (-1) uses the safe system audio input, no warning needed.
 				// Specific nodes may use webcam driver audio which can crash.
 				if (nodeID > 0) {
-					BAlert* alert = new BAlert("Audio Warning",
-						"WARNING: Audio input connection may crash the "
-						"media_addon_server due to bugs in some Haiku audio "
-						"drivers (divide-by-zero in Connect()).\n\n"
-						"This can kill all audio on the system until reboot.\n\n"
-						"Continue at your own risk?",
-						"Cancel", "Enable Audio", NULL,
+					BAlert* alert = new BAlert(B_TRANSLATE("Audio Warning"),
+						B_TRANSLATE("WARNING: Audio input connection may crash "
+						"the media_addon_server due to bugs in some Haiku audio "
+						"drivers (divide-by-zero in Connect()).\n\nThis can "
+						"kill all audio on the system until reboot.\n\n"
+						"Continue at your own risk?"),
+						B_TRANSLATE("Cancel"), B_TRANSLATE("Enable Audio"), NULL,
 						B_WIDTH_AS_USUAL, B_WARNING_ALERT);
 					alert->SetShortcut(0, B_ESCAPE);
 					if (alert->Go() != 1)
@@ -2191,7 +2200,7 @@ MainWindow::MessageReceived(BMessage* message)
 					if (fIsPreviewActive) {
 						_StopPreview();
 						_StartPreview();
-						fStatusBar->SetText("Audio source changed, preview restarted");
+						fStatusBar->SetText(B_TRANSLATE("Audio source changed, preview restarted"));
 					}
 				}
 			}
@@ -2212,7 +2221,7 @@ MainWindow::MessageReceived(BMessage* message)
 				if (fIsPreviewActive) {
 					_StopPreview();
 					_StartPreview();
-					fStatusBar->SetText("Audio disabled, preview restarted");
+					fStatusBar->SetText(B_TRANSLATE("Audio disabled, preview restarted"));
 				}
 			}
 			fVUMeter->SetLevel(0.0f, 0.0f);
@@ -2344,9 +2353,9 @@ MainWindow::_BuildStatsBar()
 	fStatsFormat->SetAlignment(B_ALIGN_CENTER);
 	fStatsFPS = new BStringView("statsFPS", "--- fps");
 	fStatsFPS->SetAlignment(B_ALIGN_CENTER);
-	fStatsFrames = new BStringView("statsFrames", "0 frames");
+	fStatsFrames = new BStringView("statsFrames", B_TRANSLATE("0 frames"));
 	fStatsFrames->SetAlignment(B_ALIGN_CENTER);
-	fStatsDropped = new BStringView("statsDropped", "0 dropped");
+	fStatsDropped = new BStringView("statsDropped", B_TRANSLATE("0 dropped"));
 	fStatsDropped->SetAlignment(B_ALIGN_CENTER);
 
 	BFont smallFont(be_plain_font);
@@ -2385,7 +2394,7 @@ MainWindow::_BuildTabView()
 	BScrollView* infoScroll = new BScrollView("infoScroll", fDriverInfo,
 		B_SUPPORTS_LAYOUT, false, true);
 	tabView->AddTab(infoScroll, new BTab());
-	tabView->TabAt(0)->SetLabel("Driver Info");
+	tabView->TabAt(0)->SetLabel(B_TRANSLATE("Driver Info"));
 
 	// Controls tab
 	fWebcamControls->SetExplicitMinSize(BSize(200, 100));
@@ -2393,7 +2402,7 @@ MainWindow::_BuildTabView()
 	BScrollView* controlsScroll = new BScrollView("controlsScroll",
 		fWebcamControls, B_SUPPORTS_LAYOUT, false, true);
 	tabView->AddTab(controlsScroll, new BTab());
-	tabView->TabAt(1)->SetLabel("Controls");
+	tabView->TabAt(1)->SetLabel(B_TRANSLATE("Controls"));
 
 	// Testing tab
 	fDriverTestView = new DriverTestView("driverTestView");
@@ -2403,14 +2412,14 @@ MainWindow::_BuildTabView()
 	BScrollView* testScroll = new BScrollView("testScroll",
 		fDriverTestView, B_SUPPORTS_LAYOUT, false, true);
 	tabView->AddTab(testScroll, new BTab());
-	tabView->TabAt(2)->SetLabel("Testing");
+	tabView->TabAt(2)->SetLabel(B_TRANSLATE("Testing"));
 
 	// USB tab
 	fUSBPacketView = new USBPacketView("usbPacketView");
 	fUSBPacketView->SetExplicitMinSize(BSize(200, 100));
 	fUSBPacketView->SetExplicitMaxSize(BSize(B_SIZE_UNLIMITED, B_SIZE_UNLIMITED));
 	tabView->AddTab(fUSBPacketView, new BTab());
-	tabView->TabAt(3)->SetLabel("USB");
+	tabView->TabAt(3)->SetLabel(B_TRANSLATE("USB"));
 
 	// Probe Trace tab
 	fProbeTraceView = new ProbeTraceView("probeTraceView");
@@ -2419,7 +2428,7 @@ MainWindow::_BuildTabView()
 	BScrollView* probeScroll = new BScrollView("probeScroll",
 		fProbeTraceView, B_SUPPORTS_LAYOUT, false, true);
 	tabView->AddTab(probeScroll, new BTab());
-	tabView->TabAt(4)->SetLabel("Probe Trace");
+	tabView->TabAt(4)->SetLabel(B_TRANSLATE("Probe Trace"));
 
 	return tabView;
 }
@@ -2679,22 +2688,22 @@ MainWindow::_CheckWatchdog()
 			fCamLED->SetBlinking(true);
 
 			fStatusBar->SetText(
-				"No frames received - possible USB bandwidth issue. "
-				"Try a lower resolution.");
+				B_TRANSLATE("No frames received - possible USB bandwidth issue. "
+				"Try a lower resolution."));
 			fStatusBar->SetHighColor(200, 100, 0);
 
 			BString details;
-			details << "No video frames have been received from the webcam.\n\n"
-				"This is likely caused by insufficient USB bandwidth.\n"
-				"The driver may have selected a transfer mode that is\n"
-				"too slow for the current resolution.\n\n"
-				"Check the syslog for 'WaitFrame TIMEOUT' messages.\n\n";
-			details << "Suggested fixes:\n"
+			details << B_TRANSLATE("No video frames have been received from "
+				"the webcam.\n\nThis is likely caused by insufficient USB "
+				"bandwidth.\nThe driver may have selected a transfer mode "
+				"that is\ntoo slow for the current resolution.\n\nCheck the "
+				"syslog for 'WaitFrame TIMEOUT' messages.\n\n");
+			details << B_TRANSLATE("Suggested fixes:\n"
 				"  - Select a lower resolution from the Format menu\n"
 				"  - Disconnect other USB devices\n"
-				"  - Use a different USB port";
-			BAlert* alert = new BAlert("No Video Signal", details.String(),
-				"OK", NULL, NULL,
+				"  - Use a different USB port");
+			BAlert* alert = new BAlert(B_TRANSLATE("No Video Signal"),
+				details.String(), B_TRANSLATE("OK"), NULL, NULL,
 				B_WIDTH_AS_USUAL, B_WARNING_ALERT);
 			alert->Go();
 			return;
@@ -2711,8 +2720,8 @@ MainWindow::_CheckWatchdog()
 
 				BString warning;
 				warning.SetToFormat(
-					"Low frame rate: %.1f fps (expected 15-30). "
-					"USB bandwidth may be limited - try a lower resolution.",
+					B_TRANSLATE("Low frame rate: %.1f fps (expected 15-30). "
+					"USB bandwidth may be limited - try a lower resolution."),
 					actualFPS);
 				fStatusBar->SetText(warning.String());
 				fStatusBar->SetHighColor(200, 100, 0);
@@ -2756,8 +2765,8 @@ MainWindow::_CheckWatchdog()
 					"6+ seconds - auto-stopping to prevent hang\n");
 
 				fStatusBar->SetText(
-					"Auto-stopped: USB transfer failures (>80% packet loss). "
-					"Try a lower resolution or different USB port.");
+					B_TRANSLATE("Auto-stopped: USB transfer failures (>80% packet loss). "
+					"Try a lower resolution or different USB port."));
 				fStatusBar->SetHighColor(200, 0, 0);
 
 				fCamLED->SetState(LED_RED);
@@ -2780,7 +2789,7 @@ MainWindow::_CheckWatchdog()
 	fCamLED->SetBlinking(true);
 
 	BString warning;
-	warning.SetToFormat("WARNING: No frames for %.0f seconds - driver may be frozen!",
+	warning.SetToFormat(B_TRANSLATE("WARNING: No frames for %.0f seconds - driver may be frozen!"),
 		timeSinceLastFrame / 1000000.0);
 	fStatusBar->SetText(warning.String());
 	fStatusBar->SetHighColor(200, 0, 0);
@@ -2793,7 +2802,7 @@ MainWindow::_CheckWatchdog()
 		// driver threads are stuck in kernel USB calls.
 		if (timeSinceLastFrame > 15000000) {
 			fStatusBar->SetText(
-				"USB bus failure detected - forcing emergency exit in 5 seconds");
+				B_TRANSLATE("USB bus failure detected - forcing emergency exit in 5 seconds"));
 			fStatusBar->SetHighColor(255, 0, 0);
 
 			NotificationUtils::Error("USB Bus Failure",
@@ -2808,12 +2817,12 @@ MainWindow::_CheckWatchdog()
 			return;
 		}
 
-		BAlert* alert = new BAlert("Driver Frozen",
-			"The webcam driver appears to be frozen.\n\n"
-			"No video frames have been received for several seconds.\n\n"
-			"Use Control \xe2\x86\x92 Force Stop to safely stop the preview,\n"
-			"or close the application (it will exit cleanly).",
-			"OK", NULL, NULL, B_WIDTH_AS_USUAL, B_WARNING_ALERT);
+		BAlert* alert = new BAlert(B_TRANSLATE("Driver Frozen"),
+			B_TRANSLATE("The webcam driver appears to be frozen.\n\nNo video "
+			"frames have been received for several seconds.\n\nUse Control "
+			"\xe2\x86\x92 Force Stop to safely stop the preview,\nor close the "
+			"application (it will exit cleanly)."),
+			B_TRANSLATE("OK"), NULL, NULL, B_WIDTH_AS_USUAL, B_WARNING_ALERT);
 		alert->Go(NULL);
 	}
 }
@@ -2823,8 +2832,9 @@ void
 MainWindow::_FactoryResetControls()
 {
 	if (fCurrentWebcam == NULL || !fCurrentWebcam->IsNodeInstantiated()) {
-		BAlert* alert = new BAlert("Error",
-			"No active webcam.\nStart the preview first.", "OK");
+		BAlert* alert = new BAlert(B_TRANSLATE("Error"),
+			B_TRANSLATE("No active webcam.\nStart the preview first."),
+			B_TRANSLATE("OK"));
 		alert->Go();
 		return;
 	}
@@ -2870,7 +2880,7 @@ MainWindow::_FactoryResetControls()
 	fWebcamControls->RefreshControls();
 
 	BString msg;
-	msg.SetToFormat("Reset %d parameters to factory defaults.", (int)resetCount);
+	msg.SetToFormat(B_TRANSLATE("Reset %d parameters to factory defaults."), (int)resetCount);
 	fStatusBar->SetText(msg.String());
 }
 
@@ -2910,7 +2920,7 @@ MainWindow::_EnterVideoFullscreen()
 	fFullscreenPreview->SetShowGrid(fVideoPreview->ShowGrid());
 	fFullscreenPreview->SetGridMode(fVideoPreview->GridMode());
 
-	fStatusBar->SetText("Fullscreen video - press Escape to exit");
+	fStatusBar->SetText(B_TRANSLATE("Fullscreen video - press Escape to exit"));
 }
 
 
@@ -2928,7 +2938,7 @@ MainWindow::_ExitVideoFullscreen()
 	}
 
 	fIsFullscreen = false;
-	fStatusBar->SetText("Fullscreen exited");
+	fStatusBar->SetText(B_TRANSLATE("Fullscreen exited"));
 }
 
 
@@ -2991,13 +3001,13 @@ MainWindow::_ForceStop()
 	fVUMeter->SetLevel(0.0f, 0.0f);
 	fStatsResolution->SetText("---");
 	fStatsFPS->SetText("--- fps");
-	fStatsFrames->SetText("0 frames");
-	fStatsDropped->SetText("0 dropped");
+	fStatsFrames->SetText(B_TRANSLATE("0 frames"));
+	fStatsDropped->SetText(B_TRANSLATE("0 dropped"));
 	fStatsDropped->SetHighUIColor(B_PANEL_TEXT_COLOR);
 
 	_UpdateToolbarState();
 
-	fStatusBar->SetText("Preview force-stopped (driver was frozen)");
+	fStatusBar->SetText(B_TRANSLATE("Preview force-stopped (driver was frozen)"));
 
 	// Only send system notification if not already shown recently
 	static bigtime_t sLastFrozenNotification = 0;
@@ -3061,13 +3071,13 @@ MainWindow::_StopPreviewAsync()
 	fCamLED->SetState(LED_RED);
 	fStatsResolution->SetText("---");
 	fStatsFPS->SetText("--- fps");
-	fStatsFrames->SetText("0 frames");
-	fStatsDropped->SetText("0 dropped");
+	fStatsFrames->SetText(B_TRANSLATE("0 frames"));
+	fStatsDropped->SetText(B_TRANSLATE("0 dropped"));
 	fStatsDropped->SetHighUIColor(B_PANEL_TEXT_COLOR);
 	_UpdateToolbarState();
 
 	BString status;
-	status.SetToFormat("Stopped: %s",
+	status.SetToFormat(B_TRANSLATE("Stopped: %s"),
 		deviceToStop != NULL ? deviceToStop->Name() : "");
 	fStatusBar->SetText(status.String());
 }
@@ -3079,7 +3089,7 @@ MainWindow::_RestartMediaServices()
 	// Don't tear down media services while a preview start is in flight: the
 	// background thread is inside StartCapture(). Defer; it settles in a moment.
 	if (fPreviewStarting) {
-		fStatusBar->SetText("Busy starting preview, try again in a moment");
+		fStatusBar->SetText(B_TRANSLATE("Busy starting preview, try again in a moment"));
 		return;
 	}
 	_DoRestartMediaServices(true);  // With confirmation
@@ -3091,11 +3101,12 @@ MainWindow::_DoRestartMediaServices(bool askConfirmation)
 {
 	if (askConfirmation) {
 		// Confirm with user
-		BAlert* alert = new BAlert("Restart Media Services",
-			"This will restart the media_server and media_addon_server.\n\n"
-			"Use this if you get 'Name not found' errors when selecting a webcam.\n\n"
-			"The application will refresh after restart.",
-			"Cancel", "Restart", NULL,
+		BAlert* alert = new BAlert(B_TRANSLATE("Restart Media Services"),
+			B_TRANSLATE("This will restart the media_server and "
+			"media_addon_server.\n\nUse this if you get 'Name not found' "
+			"errors when selecting a webcam.\n\nThe application will refresh "
+			"after restart."),
+			B_TRANSLATE("Cancel"), B_TRANSLATE("Restart"), NULL,
 			B_WIDTH_AS_USUAL, B_WARNING_ALERT);
 		alert->SetShortcut(0, B_ESCAPE);
 
@@ -3106,7 +3117,7 @@ MainWindow::_DoRestartMediaServices(bool askConfirmation)
 	// Stop preview first if active
 	_StopPreview();
 
-	fStatusBar->SetText("Restarting media services...");
+	fStatusBar->SetText(B_TRANSLATE("Restarting media services..."));
 	UpdateIfNeeded();
 
 	// First, try the clean Haiku way
@@ -3130,14 +3141,14 @@ MainWindow::_DoRestartMediaServices(bool askConfirmation)
 	}
 
 	// Wait for media_server to restart automatically
-	fStatusBar->SetText("Waiting for media services...");
+	fStatusBar->SetText(B_TRANSLATE("Waiting for media services..."));
 	UpdateIfNeeded();
 	snooze(2000000);  // 2 seconds
 
 	// Refresh device list
 	_PopulateWebcamMenu();
 
-	fStatusBar->SetText("Media services restarted - select a webcam");
+	fStatusBar->SetText(B_TRANSLATE("Media services restarted - select a webcam"));
 }
 
 
@@ -3168,8 +3179,9 @@ MainWindow::_ToggleFaceAutofocus()
 {
 	BPath path;
 	if (_FaceSettingsPath(path) != B_OK) {
-		(new BAlert("Face-Tracking Autofocus",
-			"Could not locate the user settings directory.", "OK",
+		(new BAlert(B_TRANSLATE("Face-Tracking Autofocus"),
+			B_TRANSLATE("Could not locate the user settings directory."),
+			B_TRANSLATE("OK"),
 			NULL, NULL, B_WIDTH_AS_USUAL, B_WARNING_ALERT))->Go();
 		return;
 	}
@@ -3181,8 +3193,9 @@ MainWindow::_ToggleFaceAutofocus()
 		// the tracking box so the effect is visible (overlay 1).
 		BFile file(path.Path(), B_WRITE_ONLY | B_CREATE_FILE | B_ERASE_FILE);
 		if (file.InitCheck() != B_OK) {
-			(new BAlert("Face-Tracking Autofocus",
-				"Could not write the driver settings file.", "OK",
+			(new BAlert(B_TRANSLATE("Face-Tracking Autofocus"),
+				B_TRANSLATE("Could not write the driver settings file."),
+				B_TRANSLATE("OK"),
 				NULL, NULL, B_WIDTH_AS_USUAL, B_WARNING_ALERT))->Go();
 			return;
 		}
@@ -3206,14 +3219,14 @@ MainWindow::_ToggleFaceAutofocus()
 
 	// The driver reads this file only when its media node is constructed, so the
 	// change takes effect after the media server restarts.
-	BString message;
-	message << "Face-tracking autofocus "
-		<< (enabling ? "enabled" : "disabled") << ".\n\n"
-		<< "The webcam driver reads this setting only when its media node "
-		   "starts, so it takes effect after the media server restarts. "
-		   "Restart now?";
-	BAlert* alert = new BAlert("Face-Tracking Autofocus", message.String(),
-		"Later", "Restart Media Services", NULL,
+	BString message(enabling
+		? B_TRANSLATE("Face-tracking autofocus enabled.\n\n")
+		: B_TRANSLATE("Face-tracking autofocus disabled.\n\n"));
+	message << B_TRANSLATE("The webcam driver reads this setting only when its "
+		"media node starts, so it takes effect after the media server "
+		"restarts. Restart now?");
+	BAlert* alert = new BAlert(B_TRANSLATE("Face-Tracking Autofocus"), message.String(),
+		B_TRANSLATE("Later"), B_TRANSLATE("Restart Media Services"), NULL,
 		B_WIDTH_AS_USUAL, B_INFO_ALERT);
 	alert->SetShortcut(0, B_ESCAPE);
 	if (alert->Go() == 1)
@@ -3225,8 +3238,8 @@ void
 MainWindow::_StartRecording()
 {
 	if (!fIsPreviewActive || fLastFrame == NULL) {
-		BAlert* alert = new BAlert("Error",
-			"Start the video preview first.", "OK");
+		BAlert* alert = new BAlert(B_TRANSLATE("Error"),
+			B_TRANSLATE("Start the video preview first."), B_TRANSLATE("OK"));
 		alert->Go();
 		return;
 	}
@@ -3279,8 +3292,9 @@ MainWindow::_StartRecording()
 
 	if (status != B_OK) {
 		BString error;
-		error.SetToFormat("Failed to start recording:\n%s", strerror(status));
-		BAlert* alert = new BAlert("Error", error.String(), "OK");
+		error.SetToFormat(B_TRANSLATE("Failed to start recording:\n%s"), strerror(status));
+		BAlert* alert = new BAlert(B_TRANSLATE("Error"), error.String(),
+			B_TRANSLATE("OK"));
 		alert->Go();
 		return;
 	}
@@ -3293,8 +3307,9 @@ MainWindow::_StartRecording()
 	}
 
 	BString statusMsg;
-	statusMsg.SetToFormat("Recording%s to %s",
-		hasAudio ? " (with audio)" : "", filename.String());
+	statusMsg.SetToFormat(hasAudio
+		? B_TRANSLATE("Recording (with audio) to %s")
+		: B_TRANSLATE("Recording to %s"), filename.String());
 	fStatusBar->SetText(statusMsg.String());
 
 	_UpdateToolbarState();
@@ -3323,7 +3338,7 @@ MainWindow::_StopRecording()
 	fRecorder->Stop();
 
 	BString statusMsg;
-	statusMsg.SetToFormat("Recording saved: %u frames, %.1f seconds",
+	statusMsg.SetToFormat(B_TRANSLATE("Recording saved: %u frames, %.1f seconds"),
 		(unsigned)frames, duration / 1000000.0);
 	fStatusBar->SetText(statusMsg.String());
 	NotificationUtils::Info("Recording Saved", statusMsg.String());
@@ -3340,16 +3355,16 @@ void
 MainWindow::_StartTimelapse()
 {
 	if (!fIsPreviewActive || fLastFrame == NULL) {
-		BAlert* alert = new BAlert("Error",
-			"Start the video preview first.", "OK");
+		BAlert* alert = new BAlert(B_TRANSLATE("Error"),
+			B_TRANSLATE("Start the video preview first."), B_TRANSLATE("OK"));
 		alert->Go();
 		return;
 	}
 
 	// Ask user for interval
-	BAlert* alert = new BAlert("Time-Lapse Interval",
-		"Choose capture interval:",
-		"1 sec", "5 sec", "30 sec",
+	BAlert* alert = new BAlert(B_TRANSLATE("Time-Lapse Interval"),
+		B_TRANSLATE("Choose capture interval:"),
+		B_TRANSLATE("1 sec"), B_TRANSLATE("5 sec"), B_TRANSLATE("30 sec"),
 		B_WIDTH_AS_USUAL, B_INFO_ALERT);
 	int32 choice = alert->Go();
 	if (choice < 0)
@@ -3380,12 +3395,12 @@ MainWindow::_StartTimelapse()
 	// Update menu item
 	BMenuItem* item = fToolsMenu->FindItem(MSG_TIMELAPSE_START);
 	if (item != NULL) {
-		item->SetLabel("Stop Time-Lapse");
+		item->SetLabel(B_TRANSLATE("Stop Time-Lapse"));
 		item->SetMarked(true);
 	}
 
 	BString statusMsg;
-	statusMsg.SetToFormat("Time-lapse started (every %d sec) to %s",
+	statusMsg.SetToFormat(B_TRANSLATE("Time-lapse started (every %d sec) to %s"),
 		(int)(fTimelapseInterval / 1000000), folderName.String());
 	fStatusBar->SetText(statusMsg.String());
 }
@@ -3399,12 +3414,12 @@ MainWindow::_StopTimelapse()
 
 	BMenuItem* item = fToolsMenu->FindItem(MSG_TIMELAPSE_START);
 	if (item != NULL) {
-		item->SetLabel("Start Time-Lapse" B_UTF8_ELLIPSIS);
+		item->SetLabel(B_TRANSLATE("Start Time-Lapse" B_UTF8_ELLIPSIS));
 		item->SetMarked(false);
 	}
 
 	BString statusMsg;
-	statusMsg.SetToFormat("Time-lapse stopped: %u frames captured",
+	statusMsg.SetToFormat(B_TRANSLATE("Time-lapse stopped: %u frames captured"),
 		(unsigned)fTimelapseCount);
 	fStatusBar->SetText(statusMsg.String());
 }
@@ -3429,7 +3444,7 @@ MainWindow::_TimelapseTick()
 	fTimelapseCount++;
 
 	BString statusMsg;
-	statusMsg.SetToFormat("Time-lapse: %u frames (every %d sec)",
+	statusMsg.SetToFormat(B_TRANSLATE("Time-lapse: %u frames (every %d sec)"),
 		(unsigned)fTimelapseCount, (int)(fTimelapseInterval / 1000000));
 	fStatusBar->SetText(statusMsg.String());
 }
@@ -3450,7 +3465,7 @@ MainWindow::_ToggleCircularBuffer()
 
 	if (fCircularBufferActive) {
 		BString statusMsg;
-		statusMsg.SetToFormat("Circular buffer active (keeping last %d sec)",
+		statusMsg.SetToFormat(B_TRANSLATE("Circular buffer active (keeping last %d sec)"),
 			(int)fCircularBufferSeconds);
 		fStatusBar->SetText(statusMsg.String());
 	} else {
@@ -3458,7 +3473,7 @@ MainWindow::_ToggleCircularBuffer()
 		for (int32 i = 0; i < fCircularBuffer.CountItems(); i++)
 			delete fCircularBuffer.ItemAt(i);
 		fCircularBuffer.MakeEmpty();
-		fStatusBar->SetText("Circular buffer disabled");
+		fStatusBar->SetText(B_TRANSLATE("Circular buffer disabled"));
 	}
 }
 
@@ -3470,7 +3485,7 @@ MainWindow::_SaveCircularBuffer()
 
 	int32 count = fCircularBuffer.CountItems();
 	if (count == 0) {
-		fStatusBar->SetText("Buffer empty - enable buffer and capture first");
+		fStatusBar->SetText(B_TRANSLATE("Buffer empty - enable buffer and capture first"));
 		return;
 	}
 
@@ -3499,7 +3514,7 @@ MainWindow::_SaveCircularBuffer()
 	VideoRecorder recorder;
 	status_t status = recorder.Start(filePath.Path(), width, height, fps);
 	if (status != B_OK) {
-		fStatusBar->SetText("Failed to save buffer");
+		fStatusBar->SetText(B_TRANSLATE("Failed to save buffer"));
 		return;
 	}
 
@@ -3546,7 +3561,7 @@ MainWindow::_SaveCircularBuffer()
 	recorder.Stop();
 
 	BString statusMsg;
-	statusMsg.SetToFormat("Buffer saved: %d frames (%.1f sec) to %s",
+	statusMsg.SetToFormat(B_TRANSLATE("Buffer saved: %d frames (%.1f sec) to %s"),
 		(int)count, span / 1000000.0, filename.String());
 	fStatusBar->SetText(statusMsg.String());
 }
@@ -3598,7 +3613,7 @@ MainWindow::_UpdateRecordingStatus()
 		return;
 
 	BString statusMsg;
-	statusMsg.SetToFormat("REC: %u frames (%.1f s, %.1f MB)",
+	statusMsg.SetToFormat(B_TRANSLATE("REC: %u frames (%.1f s, %.1f MB)"),
 		(unsigned)fRecorder->FramesRecorded(),
 		fRecorder->Duration() / 1000000.0,
 		fRecorder->FileSize() / (1024.0 * 1024.0));
@@ -3971,11 +3986,11 @@ MainWindow::_ExportDebugState()
 	if (file.InitCheck() == B_OK) {
 		file.Write(report.String(), report.Length());
 		BString msg;
-		msg.SetToFormat("Debug state exported to:\n%s", path.Path());
-		fStatusBar->SetText("Debug state exported");
+		msg.SetToFormat(B_TRANSLATE("Debug state exported to:\n%s"), path.Path());
+		fStatusBar->SetText(B_TRANSLATE("Debug state exported"));
 		NotificationUtils::Info("Debug Export", path.Path());
 	} else {
-		fStatusBar->SetText("Failed to export debug state");
+		fStatusBar->SetText(B_TRANSLATE("Failed to export debug state"));
 	}
 }
 
@@ -3984,7 +3999,7 @@ void
 MainWindow::_ExportRawFrame()
 {
 	if (fCurrentWebcam == NULL || !fIsPreviewActive) {
-		fStatusBar->SetText("No active capture to export raw frame from");
+		fStatusBar->SetText(B_TRANSLATE("No active capture to export raw frame from"));
 		return;
 	}
 
@@ -4021,7 +4036,7 @@ MainWindow::_ExportRawFrame()
 	}
 
 	if (!gotRaw || rawData == NULL) {
-		fStatusBar->SetText("No frame available to export");
+		fStatusBar->SetText(B_TRANSLATE("No frame available to export"));
 		return;
 	}
 
@@ -4091,10 +4106,10 @@ MainWindow::_ExportRawFrame()
 		}
 
 		BString msg;
-		msg.SetToFormat("Raw frame exported: %s", rawPath.Path());
+		msg.SetToFormat(B_TRANSLATE("Raw frame exported: %s"), rawPath.Path());
 		fStatusBar->SetText(msg.String());
 	} else {
-		fStatusBar->SetText("Failed to export raw frame");
+		fStatusBar->SetText(B_TRANSLATE("Failed to export raw frame"));
 	}
 
 	free(rawData);
@@ -4170,7 +4185,7 @@ MainWindow::_HandleDeviceNodeMonitor(BMessage* message)
 					fMCPServer->SetWebcamDevice(NULL);
 				fDriverTestView->SetDevice(NULL);
 
-				fStatusBar->SetText("Webcam disconnected");
+				fStatusBar->SetText(B_TRANSLATE("Webcam disconnected"));
 
 				// Schedule a device list refresh after the USB stack
 				// finishes cleanup

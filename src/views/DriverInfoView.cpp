@@ -8,8 +8,13 @@
 #include "WebcamDevice.h"
 #include "USBVideoParser.h"
 
+#include <Catalog.h>
+
 #include <math.h>
 #include <stdio.h>
+
+#undef B_TRANSLATION_CONTEXT
+#define B_TRANSLATION_CONTEXT "DriverInfoView"
 
 
 DriverInfoView::DriverInfoView(const char* name)
@@ -56,7 +61,7 @@ DriverInfoView::SetDevice(WebcamDevice* device, bool isCapturing)
 	SetText("");
 
 	if (device == NULL) {
-		SetText("No device selected");
+		SetText(B_TRANSLATE("No device selected"));
 		return;
 	}
 

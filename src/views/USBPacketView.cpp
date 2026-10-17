@@ -17,9 +17,13 @@
 #include <Path.h>
 #include <FindDirectory.h>
 #include <Alert.h>
+#include <Catalog.h>
 #include <stdio.h>
 #include <stdarg.h>
 #include <ctype.h>
+
+#undef B_TRANSLATION_CONTEXT
+#define B_TRANSLATION_CONTEXT "USBPacketView"
 
 
 // #pragma mark - HexDumpView
@@ -52,7 +56,7 @@ void
 HexDumpView::Draw(BRect updateRect)
 {
 	if (fData == NULL || fDataLength == 0) {
-		DrawString("No data", BPoint(10, fLineHeight));
+		DrawString(B_TRANSLATE("No data"), BPoint(10, fLineHeight));
 		return;
 	}
 
@@ -507,7 +511,7 @@ USBPacketView::_BuildLayout()
 	fSummaryScroll = new BScrollView("summaryScroll", fSummaryView,
 		B_WILL_DRAW | B_SUPPORTS_LAYOUT, true, true);
 	fTabView->AddTab(fSummaryScroll, new BTab());
-	fTabView->TabAt(0)->SetLabel("Summary");
+	fTabView->TabAt(0)->SetLabel(B_TRANSLATE("Summary"));
 
 	// Tab 2: Descriptor tree - limit size to prevent layout overflow
 	fTreeView = new DescriptorTreeView("tree");
@@ -516,7 +520,7 @@ USBPacketView::_BuildLayout()
 	fTreeScroll = new BScrollView("treeScroll", fTreeView,
 		B_WILL_DRAW | B_SUPPORTS_LAYOUT, false, true);
 	fTabView->AddTab(fTreeScroll, new BTab());
-	fTabView->TabAt(1)->SetLabel("Descriptors");
+	fTabView->TabAt(1)->SetLabel(B_TRANSLATE("Descriptors"));
 
 	// Tab 3: Hex dump - limit size to prevent layout overflow
 	fHexView = new HexDumpView("hex");
@@ -525,12 +529,15 @@ USBPacketView::_BuildLayout()
 	fHexScroll = new BScrollView("hexScroll", fHexView,
 		B_WILL_DRAW | B_SUPPORTS_LAYOUT, true, true);
 	fTabView->AddTab(fHexScroll, new BTab());
-	fTabView->TabAt(2)->SetLabel("Hex Dump");
+	fTabView->TabAt(2)->SetLabel(B_TRANSLATE("Hex Dump"));
 
 	// Buttons
-	fRefreshButton = new BButton("refresh", "Refresh", new BMessage(MSG_USB_REFRESH));
-	fCopyButton = new BButton("copy", "Copy Hex", new BMessage(MSG_USB_COPY_HEX));
-	fExportButton = new BButton("export", "Export...", new BMessage(MSG_USB_EXPORT));
+	fRefreshButton = new BButton("refresh", B_TRANSLATE("Refresh"),
+		new BMessage(MSG_USB_REFRESH));
+	fCopyButton = new BButton("copy", B_TRANSLATE("Copy Hex"),
+		new BMessage(MSG_USB_COPY_HEX));
+	fExportButton = new BButton("export", B_TRANSLATE("Export" B_UTF8_ELLIPSIS),
+		new BMessage(MSG_USB_EXPORT));
 
 	// Layout
 	BLayoutBuilder::Group<>(this, B_VERTICAL, B_USE_SMALL_SPACING)
@@ -857,8 +864,9 @@ USBPacketView::_ExportDescriptors()
 
 	BFile file(path.Path(), B_WRITE_ONLY | B_CREATE_FILE | B_ERASE_FILE);
 	if (file.InitCheck() != B_OK) {
-		BAlert* alert = new BAlert("Error", "Failed to create export file.",
-			"OK", NULL, NULL, B_WIDTH_AS_USUAL, B_STOP_ALERT);
+		BAlert* alert = new BAlert(B_TRANSLATE("Error"),
+			B_TRANSLATE("Failed to create export file."),
+			B_TRANSLATE("OK"), NULL, NULL, B_WIDTH_AS_USUAL, B_STOP_ALERT);
 		alert->Go();
 		return;
 	}
@@ -874,8 +882,8 @@ USBPacketView::_ExportDescriptors()
 	file.Write(hexStr.String(), hexStr.Length());
 
 	BString message;
-	message.SetToFormat("Descriptors exported to:\n%s", path.Path());
-	BAlert* alert = new BAlert("Export Complete", message.String(),
-		"OK", NULL, NULL, B_WIDTH_AS_USUAL, B_INFO_ALERT);
+	message.SetToFormat(B_TRANSLATE("Descriptors exported to:\n%s"), path.Path());
+	BAlert* alert = new BAlert(B_TRANSLATE("Export complete"), message.String(),
+		B_TRANSLATE("OK"), NULL, NULL, B_WIDTH_AS_USUAL, B_INFO_ALERT);
 	alert->Go();
 }

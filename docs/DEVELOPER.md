@@ -110,9 +110,19 @@ make package
 `make` entra ricorsivamente in `lib/libwebcam`, quindi l'app viene sempre
 collegata a una `libwebcam.so` appena costruita. `make package` lega inoltre
 i cataloghi di localizzazione nelle risorse dell'eseguibile e genera il
-pacchetto da `packaging/bubicam.PackageInfo`: la versione del pacchetto sta in
-`PACKAGE_VERSION`/`PACKAGE_REVISION` nel `Makefile` e va tenuta allineata a
-`app_version` in `resources/BubiCam.rdef`.
+pacchetto da `packaging/bubicam.PackageInfo`.
+
+### Versione
+
+`PACKAGE_VERSION` nel `Makefile` è l'unico posto in cui si scrive la versione.
+Il `Makefile` la scompone in `APP_VERSION_MAJOR/MIDDLE/MINOR` e in
+`APP_VERSION_STRING` e li passa come `-D` al preprocessore: il `.rdef` passa
+dal preprocessore, quindi `app_version` in `resources/BubiCam.rdef` ne esce
+generato, mentre `src/Version.h` rende `APP_VERSION_STRING` disponibile al
+codice (finestra About, `serverInfo` dell'MCP). Il nome del pacchetto e il
+`.PackageInfo` vengono dalla stessa variabile. Per rilasciare una nuova
+versione basta cambiare `PACKAGE_VERSION` (e `PACKAGE_REVISION` se si
+ricostruisce lo stesso codice).
 
 ### Localizzazione
 
@@ -120,8 +130,20 @@ I file `locales/*.catkeys` vanno rigenerati con `make catkeys` (produce
 `locales/en.catkeys`): l'header contiene un *fingerprint* calcolato
 sull'insieme delle chiavi, e `linkcatkeys` rifiuta il file con "Bad data" se
 non corrisponde. Quando si aggiunge o rimuove una stringa `B_TRANSLATE`,
-rigenerare `en.catkeys` e riportare lo stesso fingerprint (e le stesse chiavi)
-negli altri file di lingua, altrimenti i cataloghi non vengono caricati.
+rigenerare `en.catkeys` e riportare lo stesso fingerprint **e le stesse
+chiavi, nello stesso ordine** negli altri file di lingua, altrimenti i
+cataloghi non vengono caricati e la UI resta in inglese senza alcun errore.
+Verifica rapida dopo una modifica:
+
+```
+for l in en it de zh ja; do linkcatkeys -o /tmp/t -s application/x-vnd.BubiCam -tr -l $l locales/$l.catkeys; done
+```
+
+Cosa si traduce: menu, pulsanti, tab, tooltip, avvisi e barra di stato. Cosa
+resta in inglese per scelta: i report diagnostici (Info driver, traccia
+probe, dump USB, export CSV/JSON e intestazioni dei file esportati), perché
+finiscono nelle segnalazioni di bug, e le etichette dei controlli webcam, che
+arrivano dal driver via `BParameterWeb`.
 
 ### Dipendenze (Librerie)
 

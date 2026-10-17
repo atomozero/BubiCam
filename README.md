@@ -9,11 +9,11 @@ If BubiCam saves you time, consider supporting development: [![Buy Me A Coffee](
 
 ## Install
 
-Grab `bubicam-2.1.0-1-x86_64.hpkg` from the [latest release](https://github.com/atomozero/BubiCam/releases/latest)
+Grab `bubicam-2.1.1-1-x86_64.hpkg` from the [latest release](https://github.com/atomozero/BubiCam/releases/latest)
 and double-click it in Tracker, or from a Terminal:
 
 ```
-pkgman install bubicam-2.1.0-1-x86_64.hpkg
+pkgman install bubicam-2.1.1-1-x86_64.hpkg
 ```
 
 It needs Haiku R1/beta5 or newer (x86_64) and installs BubiCam into

@@ -14,6 +14,7 @@
 #include <GroupView.h>
 #include <SeparatorView.h>
 #include <Box.h>
+#include <Catalog.h>
 #include <Autolock.h>
 #include <OS.h>
 #include <Path.h>
@@ -25,6 +26,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+#undef B_TRANSLATION_CONTEXT
+#define B_TRANSLATION_CONTEXT "DriverTestView"
 
 // Logging macros
 #define LOG_MODULE "DriverTestView"
@@ -266,47 +270,52 @@ void
 DriverTestView::_BuildLayout()
 {
 	// Test buttons
-	fStressTestButton = new BButton("stressTest", "Stress Test",
+	fStressTestButton = new BButton("stressTest", B_TRANSLATE("Stress Test"),
 		new BMessage(MSG_TEST_START_STRESS));
-	fStressTestButton->SetToolTip("Repeated start/stop cycles to test driver stability");
+	fStressTestButton->SetToolTip(
+		B_TRANSLATE("Repeated start/stop cycles to test driver stability"));
 
-	fLatencyTestButton = new BButton("latencyTest", "Latency Test",
+	fLatencyTestButton = new BButton("latencyTest", B_TRANSLATE("Latency Test"),
 		new BMessage(MSG_TEST_START_LATENCY));
-	fLatencyTestButton->SetToolTip("Measure capture-to-display latency");
+	fLatencyTestButton->SetToolTip(B_TRANSLATE("Measure capture-to-display latency"));
 
-	fFormatTestButton = new BButton("formatTest", "Format Benchmark",
+	fFormatTestButton = new BButton("formatTest", B_TRANSLATE("Format Benchmark"),
 		new BMessage(MSG_TEST_START_FORMAT));
-	fFormatTestButton->SetToolTip("Compare performance across all formats");
+	fFormatTestButton->SetToolTip(B_TRANSLATE("Compare performance across all formats"));
 
-	fMemoryTestButton = new BButton("memoryTest", "Memory Test",
+	fMemoryTestButton = new BButton("memoryTest", B_TRANSLATE("Memory Test"),
 		new BMessage(MSG_TEST_START_MEMORY));
-	fMemoryTestButton->SetToolTip("Check for memory leaks during extended capture");
+	fMemoryTestButton->SetToolTip(
+		B_TRANSLATE("Check for memory leaks during extended capture"));
 
-	fCycleTestButton = new BButton("cycleTest", "Cycle Test",
+	fCycleTestButton = new BButton("cycleTest", B_TRANSLATE("Cycle Test"),
 		new BMessage(MSG_TEST_START_CYCLE));
-	fCycleTestButton->SetToolTip("Simulate connect/disconnect cycles to test hot-plug robustness");
+	fCycleTestButton->SetToolTip(B_TRANSLATE(
+		"Simulate connect/disconnect cycles to test hot-plug robustness"));
 
-	fExportReportButton = new BButton("exportReport", "Export Report",
+	fExportReportButton = new BButton("exportReport", B_TRANSLATE("Export Report"),
 		new BMessage(MSG_TEST_EXPORT_REPORT));
-	fExportReportButton->SetToolTip("Generate diagnostic report for bug reports");
+	fExportReportButton->SetToolTip(
+		B_TRANSLATE("Generate diagnostic report for bug reports"));
 
-	fExportCSVButton = new BButton("exportCSV", "Export CSV",
+	fExportCSVButton = new BButton("exportCSV", B_TRANSLATE("Export CSV"),
 		new BMessage(MSG_TEST_EXPORT_CSV));
-	fExportCSVButton->SetToolTip("Export test results as CSV for spreadsheet analysis");
+	fExportCSVButton->SetToolTip(
+		B_TRANSLATE("Export test results as CSV for spreadsheet analysis"));
 
-	fExportJSONButton = new BButton("exportJSON", "Export JSON",
+	fExportJSONButton = new BButton("exportJSON", B_TRANSLATE("Export JSON"),
 		new BMessage(MSG_TEST_EXPORT_JSON));
-	fExportJSONButton->SetToolTip("Export test results as structured JSON");
+	fExportJSONButton->SetToolTip(B_TRANSLATE("Export test results as structured JSON"));
 
-	fStopButton = new BButton("stop", "Stop Test",
+	fStopButton = new BButton("stop", B_TRANSLATE("Stop Test"),
 		new BMessage(MSG_TEST_STOP));
 	fStopButton->SetEnabled(false);
 
 	// Options
 	fStressIterationsCheck = new BCheckBox("iterations",
-		"Extended (100 cycles)", NULL);
+		B_TRANSLATE("Extended (100 cycles)"), NULL);
 	fIncludeResolutionChange = new BCheckBox("resChange",
-		"Include resolution changes", NULL);
+		B_TRANSLATE("Include resolution changes"), NULL);
 	fIncludeResolutionChange->SetValue(B_CONTROL_ON);
 
 	// Progress
@@ -314,7 +323,7 @@ DriverTestView::_BuildLayout()
 	fProgressBar->SetMaxValue(100.0f);
 	fProgressBar->SetBarHeight(12.0f);
 
-	fStatusLabel = new BStringView("status", "Ready");
+	fStatusLabel = new BStringView("status", B_TRANSLATE("Ready"));
 
 	// Drop frame graph
 	fDropGraph = new DropFrameGraphView("dropGraph");
@@ -347,7 +356,7 @@ DriverTestView::_BuildLayout()
 
 	// Buttons box
 	BBox* testBox = new BBox("testBox");
-	testBox->SetLabel("Driver Tests");
+	testBox->SetLabel(B_TRANSLATE("Driver Tests"));
 	testBox->AddChild(BLayoutBuilder::Group<>(B_VERTICAL, B_USE_HALF_ITEM_SPACING)
 		.SetInsets(B_USE_SMALL_INSETS)
 		.AddGrid(B_USE_HALF_ITEM_SPACING, B_USE_HALF_ITEM_SPACING)
@@ -372,7 +381,7 @@ DriverTestView::_BuildLayout()
 
 	// Graph box
 	BBox* graphBox = new BBox("graphBox");
-	graphBox->SetLabel("Frame Rate / Drops");
+	graphBox->SetLabel(B_TRANSLATE("Frame Rate / Drops"));
 	graphBox->AddChild(BLayoutBuilder::Group<>(B_VERTICAL, 0)
 		.SetInsets(B_USE_SMALL_INSETS)
 		.Add(fDropGraph)
@@ -380,7 +389,7 @@ DriverTestView::_BuildLayout()
 
 	// Progress box
 	BBox* progressBox = new BBox("progressBox");
-	progressBox->SetLabel("Progress");
+	progressBox->SetLabel(B_TRANSLATE("Progress"));
 	progressBox->AddChild(BLayoutBuilder::Group<>(B_VERTICAL, B_USE_HALF_ITEM_SPACING)
 		.SetInsets(B_USE_SMALL_INSETS)
 		.Add(fProgressBar)
@@ -647,7 +656,7 @@ DriverTestView::StopCurrentTest()
 	fTestRunning = false;
 	fStopRequested = false;
 	_UpdateButtonStates();
-	fStatusLabel->SetText("Test stopped");
+	fStatusLabel->SetText(B_TRANSLATE("Test stopped"));
 }
 
 
@@ -746,7 +755,8 @@ DriverTestView::_TestComplete(TestResult* result)
 	fTestThread = -1;
 	_UpdateButtonStates();
 	fProgressBar->SetTo(100.0f);
-	fStatusLabel->SetText(result->passed ? "Test passed" : "Test failed");
+	fStatusLabel->SetText(result->passed
+		? B_TRANSLATE("Test passed") : B_TRANSLATE("Test failed"));
 }
 
 
@@ -817,7 +827,7 @@ DriverTestView::_StressTestThread(void* data)
 	BString status;
 
 	for (int32 i = 0; i < iterations && !view->fStopRequested; i++) {
-		status.SetToFormat("Cycle %d/%d", (int)(i + 1), (int)iterations);
+		status.SetToFormat(B_TRANSLATE("Cycle %d/%d"), (int)(i + 1), (int)iterations);
 		view->_UpdateProgress((i * 100.0f) / iterations, status.String());
 
 		// Start capture
@@ -957,7 +967,7 @@ DriverTestView::_LatencyTestThread(void* data)
 
 		float progress = (elapsed * 100.0f) / testDuration;
 		BString status;
-		status.SetToFormat("Collecting data: %.0f%%", progress);
+		status.SetToFormat(B_TRANSLATE("Collecting data: %.0f%%"), progress);
 		view->_UpdateProgress(progress, status.String());
 
 		// Update graph with current FPS
@@ -1069,7 +1079,7 @@ DriverTestView::_FormatTestThread(void* data)
 			continue;
 
 		BString status;
-		status.SetToFormat("Testing %dx%d %s",
+		status.SetToFormat(B_TRANSLATE("Testing %dx%d %s"),
 			format->width, format->height, format->colorSpace);
 		view->_UpdateProgress((i * 100.0f) / formatCount, status.String());
 
@@ -1206,7 +1216,7 @@ DriverTestView::_MemoryTestThread(void* data)
 				maxUsedPages = sysInfo.used_pages;
 
 			BString status;
-			status.SetToFormat("Running: %.0f%% - Memory: %llu pages",
+			status.SetToFormat(B_TRANSLATE("Running: %.0f%% - Memory: %llu pages"),
 				progress, (unsigned long long)sysInfo.used_pages);
 			view->_UpdateProgress(progress, status.String());
 
@@ -1452,7 +1462,8 @@ DriverTestView::_CycleTestThread(void* data)
 	BString logMsg;
 
 	for (int32 i = 0; i < cycles && !view->fStopRequested; i++) {
-		status.SetToFormat("Cycle %d/%d: connecting...", (int)(i + 1), (int)cycles);
+		status.SetToFormat(B_TRANSLATE("Cycle %d/%d: connecting" B_UTF8_ELLIPSIS),
+			(int)(i + 1), (int)cycles);
 		view->_UpdateProgress((i * 100.0f) / cycles, status.String());
 
 		// Phase 1: Start capture (simulate connect)
@@ -1505,7 +1516,8 @@ DriverTestView::_CycleTestThread(void* data)
 		}
 
 		// Phase 3: Stop capture (simulate disconnect)
-		status.SetToFormat("Cycle %d/%d: disconnecting...", (int)(i + 1), (int)cycles);
+		status.SetToFormat(B_TRANSLATE("Cycle %d/%d: disconnecting" B_UTF8_ELLIPSIS),
+			(int)(i + 1), (int)cycles);
 		view->_UpdateProgress(((i * 2 + 1) * 50.0f) / cycles, status.String());
 
 		device->StopCapture();

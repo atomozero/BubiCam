@@ -1,26 +1,299 @@
-1	Italian	application/x-vnd.BubiCam	914899162
-File	MainWindow		File
-About BubiCam…	MainWindow		Informazioni su BubiCam…
-Take Screenshot	MainWindow		Cattura schermata
-Start Recording	MainWindow		Avvia registrazione
-Stop Recording	MainWindow		Ferma registrazione
-Export Info as Text…	MainWindow		Esporta info come testo…
-Export Info as JSON…	MainWindow		Esporta info come JSON…
-Quit	MainWindow		Esci
-Webcam	MainWindow		Webcam
-Refresh Devices	MainWindow		Aggiorna dispositivi
-Format	MainWindow		Formato
-Control	MainWindow		Controllo
-Start Preview	MainWindow		Avvia anteprima
-Stop Preview	MainWindow		Ferma anteprima
-Force Stop (Driver Frozen)	MainWindow		Arresto forzato (driver bloccato)
-Reconnect	MainWindow		Riconnetti
-Show Controls Panel	MainWindow		Mostra pannello controlli
-Restore Factory Defaults	MainWindow		Ripristina impostazioni predefinite
-Auto-start Preview on Launch	MainWindow		Avvio automatico anteprima
-Audio	MainWindow		Audio
-Tools	MainWindow		Strumenti
-No webcams found	MainWindow		Nessuna webcam trovata
+1	Italian	application/x-vnd.BubiCam	1797333466
+Load Preset	WebcamControlsView		Carica preset
+Controls preset loaded.	WebcamControlsView		Preset dei controlli caricato.
+Busy starting preview, try again in a moment	MainWindow		Avvio dell'anteprima in corso, riprova tra un momento
+Buffer saved: %d frames (%.1f sec) to %s	MainWindow		Buffer salvato: %d fotogrammi (%.1f sec) in %s
+Failed to start recording:\n%s	MainWindow		Avvio della registrazione non riuscito:\n%s
+About BubiCam	BubiCamApp		Informazioni su BubiCam
+Recording codec: Motion JPEG	MainWindow		Codec di registrazione: Motion JPEG
+Webcam disconnected	MainWindow		Webcam disconnessa
+Auto (Webcam Mic)	MainWindow		Auto (mic. webcam)
+Idle	DeskbarReplicant		Inattivo
+WARNING: Audio input connection may crash the media_addon_server due to bugs in some Haiku audio drivers (divide-by-zero in Connect()).\n\nThis can kill all audio on the system until reboot.\n\nContinue at your own risk?	MainWindow		ATTENZIONE: la connessione dell'ingresso audio può far crashare media_addon_server a causa di bug in alcuni driver audio di Haiku (divisione per zero in Connect()).\n\nQuesto può azzerare tutto l'audio del sistema fino al riavvio.\n\nContinuare a tuo rischio?
+Latest: [%s] %dx%d	ProbeTraceView		Ultima: [%s] %dx%d
 No webcams detected	MainWindow		Nessuna webcam rilevata
-Select a webcam from the menu	MainWindow		Seleziona una webcam dal menu
+Face-Tracking Autofocus	MainWindow		Autofocus con face tracking
+Video Preview	MainWindow		Anteprima video
+Start recording (Cmd+G)	MainWindow		Avvia la registrazione (Cmd+G)
+Export Info as Text…	MainWindow		Esporta info come testo…
+Latency Test	DriverTestView		Test di latenza
+No formats available	MainWindow		Nessun formato disponibile
+Take screenshot (Cmd+P)	MainWindow		Cattura una schermata (Cmd+P)
+Descriptors exported to:\n%s	USBPacketView		Descrittori esportati in:\n%s
+Load Controls	WebcamControlsView		Carica controlli
+Cycle %d/%d: disconnecting…	DriverTestView		Ciclo %d/%d: disconnessione…
+Auto-connected: %s	MainWindow		Connesso automaticamente: %s
+Repeated start/stop cycles to test driver stability	DriverTestView		Cicli ripetuti di avvio/arresto per testare la stabilità del driver
+The webcam appears to be blocked by a previous session.\n\nThis usually happens when an application didn't release the webcam properly.\n\nWould you like to restart the Media Services to fix this?	MainWindow		La webcam sembra bloccata da una sessione precedente.\n\nSuccede di solito quando un'applicazione non ha rilasciato la webcam correttamente.\n\nVuoi riavviare i servizi media per risolvere?
+◉ Stream :%d (%s) · %d viewer	MainWindow		◉ Stream :%d (%s) · %d spettatore
+WARNING: No frames for %.0f seconds - driver may be frozen!	MainWindow		ATTENZIONE: nessun fotogramma da %.0f secondi - il driver potrebbe essere bloccato!
+Busy starting preview, refresh again in a moment	MainWindow		Avvio dell'anteprima in corso, aggiorna tra un momento
+Auto-start Preview on Launch	MainWindow		Avvio automatico anteprima
+MJPEG stream stopped	MainWindow		Stream MJPEG arrestato
+Hex Dump	USBPacketView		Dump esadecimale
+Circular buffer active (keeping last %d sec)	MainWindow		Buffer circolare attivo (conserva gli ultimi %d sec)
+Error	MainWindow		Errore
+Measure capture-to-display latency	DriverTestView		Misura la latenza dalla cattura alla visualizzazione
+Rule of Thirds	MainWindow		Regola dei terzi
+BubiCam Preview	MainWindow		Anteprima BubiCam
+Time-lapse: %u frames (every %d sec)	MainWindow		Time-lapse: %u fotogrammi (ogni %d sec)
+Media services restarted - select a webcam	MainWindow		Servizi media riavviati - seleziona una webcam
+Retrying previous format...	MainWindow		Nuovo tentativo con il formato precedente...
+Export Info as JSON…	MainWindow		Esporta info come JSON…
+Test passed	DriverTestView		Test superato
+Low frame rate: %.1f fps (expected 15-30). USB bandwidth may be limited - try a lower resolution.	MainWindow		Frame rate basso: %.1f fps (attesi 15-30). La banda USB potrebbe essere limitata - prova una risoluzione inferiore.
+Toggle Syslog Panel	MainWindow		Mostra/nascondi pannello syslog
+%u dropped	MainWindow		%u persi
+This will restart the media_server and media_addon_server.\n\nUse this if you get 'Name not found' errors when selecting a webcam.\n\nThe application will refresh after restart.	MainWindow		Questo riavvierà media_server e media_addon_server.\n\nUsalo se ottieni errori 'Name not found' quando selezioni una webcam.\n\nL'applicazione si aggiornerà dopo il riavvio.
+No adjustable parameters found.	WebcamControlsView		Nessun parametro regolabile trovato.
+Restart Media Services…	MainWindow		Riavvia i servizi media…
+Start MJPEG Stream (Port 8080)	MainWindow		Avvia stream MJPEG (porta 8080)
+Preview on Desktop	MainWindow		Anteprima sul Desktop
+Reconnect	MainWindow		Riconnetti
+Refresh Devices	MainWindow		Aggiorna dispositivi
+REFUSED	ProbeTraceView		RIFIUTATO
+Recording saved: %u frames, %.1f seconds	MainWindow		Registrazione salvata: %u fotogrammi, %.1f secondi
+No negotiation traced yet	ProbeTraceView		Nessuna negoziazione tracciata
+Choose capture interval:	MainWindow		Scegli l'intervallo di cattura:
+Restore Factory Defaults	MainWindow		Ripristina impostazioni predefinite
+Export CSV	DriverTestView		Esporta CSV
+Driver Frozen	MainWindow		Driver bloccato
+Enable MCP Server (Port 9847)	MainWindow		Attiva server MCP (porta 9847)
+Export Debug State…	MainWindow		Esporta stato di debug…
+Preset	WebcamControlsView		Preset
+Failed to create export file.	USBPacketView		Impossibile creare il file di esportazione.
+Refresh webcam list (Cmd+R)	MainWindow		Aggiorna l'elenco delle webcam (Cmd+R)
+Preview active	MainWindow		Anteprima attiva
+MCP Server stopped	MainWindow		Server MCP arrestato
+Start Recording	MainWindow		Avvia registrazione
+MJPEG stream: %d clients connected	MainWindow		Stream MJPEG: %d client connessi
+Audio	MainWindow		Audio
+Clear Reference	MainWindow		Cancella riferimento
+Testing	MainWindow		Test
+Export Report	DriverTestView		Esporta report
+Face-tracking autofocus enabled.\n\n	MainWindow		Autofocus con face tracking attivato.\n\n
+Format	MainWindow		Formato
+Save Buffer Now	MainWindow		Salva il buffer adesso
+No Video Signal	MainWindow		Nessun segnale video
+No webcam selected.\nSelect a webcam first.	MainWindow		Nessuna webcam selezionata.\nSeleziona prima una webcam.
+Installed in Deskbar	MainWindow		Installato nel Deskbar
+USB Descriptors…	MainWindow		Descrittori USB…
+Screenshot	MainWindow		Schermata
+Time-lapse stopped: %u frames captured	MainWindow		Time-lapse interrotto: %u fotogrammi catturati
+No data	USBPacketView		Nessun dato
+Syslog	MainWindow		Syslog
+Start the video preview first.	MainWindow		Avvia prima l'anteprima video.
+New device detected (preview still active)	MainWindow		Rilevato un nuovo dispositivo (anteprima ancora attiva)
+Probe Trace	MainWindow		Traccia probe
+Disabled	MainWindow		Disattivato
+Please select a webcam first.	MainWindow		Seleziona prima una webcam.
+Cancel	MainWindow		Annulla
+Stop	MainWindow		Ferma
+Selected: %s (preview disabled)	MainWindow		Selezionata: %s (anteprima disattivata)
+MJPEG stream at http://localhost:8080/	MainWindow		Stream MJPEG su http://localhost:8080/
+Stopping capture (waiting for USB settle)...	MainWindow		Arresto della cattura (attesa stabilizzazione USB)...
+Allow LAN Access	MainWindow		Consenti accesso dalla LAN
+Media Kit not available.	WebcamControlsView		Media Kit non disponibile.
+Allow LAN Access to Stream (Insecure)	MainWindow		Consenti accesso LAN allo stream (non sicuro)
+OK	BubiCamApp		OK
+Toggle VU Meter	MainWindow		Mostra/nascondi VU meter
+Summary	USBPacketView		Riepilogo
+No frame available to export	MainWindow		Nessun fotogramma disponibile da esportare
+Failed to start capture: %s (0x%08x)	MainWindow		Avvio della cattura non riuscito: %s (0x%08x)
+Expose Stream to LAN	MainWindow		Esponi lo stream alla LAN
+Extended (100 cycles)	DriverTestView		Esteso (100 cicli)
+USB	MainWindow		USB
+disabled	MainWindow		disattivato
+Failed to start stream server	MainWindow		Avvio del server di streaming non riuscito
+Failed to install in Deskbar	MainWindow		Installazione nel Deskbar non riuscita
+5 sec	MainWindow		5 sec
+Start Preview	MainWindow		Avvia anteprima
+Test stopped	DriverTestView		Test interrotto
+Stopped: %s	MainWindow		Arrestata: %s
+USB bus failure detected - forcing emergency exit in 5 seconds	MainWindow		Rilevato un errore del bus USB - uscita di emergenza forzata tra 5 secondi
+Recording (with audio) to %s	MainWindow		Registrazione (con audio) in %s
+◉ Stream :%d (%s) · %d viewers	MainWindow		◉ Stream :%d (%s) · %d spettatori
+Hot-plug: %d webcams found	MainWindow		Hot-plug: trovate %d webcam
+Recording to %s	MainWindow		Registrazione in %s
+Raw frame exported: %s	MainWindow		Fotogramma raw esportato: %s
+Audio Warning	MainWindow		Avviso audio
+Start video preview (Cmd+S)	MainWindow		Avvia l'anteprima video (Cmd+S)
+Stop Recording	MainWindow		Ferma registrazione
+Start Time-Lapse…	MainWindow		Avvia time-lapse…
+Collecting data: %.0f%%	DriverTestView		Raccolta dati: %.0f%%
+No webcam selected	MainWindow		Nessuna webcam selezionata
+About BubiCam…	MainWindow		Informazioni su BubiCam…
+OK	USBPacketView		OK
+Simulate connect/disconnect cycles to test hot-plug robustness	DriverTestView		Simula cicli di connessione/disconnessione per testare la robustezza dell'hot-plug
+Driver Info	MainWindow		Info driver
+No controls available.\nSelect a webcam to see its controls.	WebcamControlsView		Nessun controllo disponibile.\nSeleziona una webcam per vedere i suoi controlli.
+Error	USBPacketView		Errore
+Buffer empty - enable buffer and capture first	MainWindow		Buffer vuoto - attiva il buffer e cattura prima
+Center Crosshair	MainWindow		Mirino centrale
+Grid Style	MainWindow		Stile griglia
+Error: Invalid webcam selection	MainWindow		Errore: selezione della webcam non valida
+This binds the MJPEG stream to ALL network interfaces, so anyone on your local network can watch the webcam at http://<this-computer>:8080/ with no password.\n\nOnly enable this on a network you trust.	MainWindow		Questo collega lo stream MJPEG a TUTTE le interfacce di rete: chiunque sulla tua rete locale potrà guardare la webcam su http://<questo-computer>:8080/ senza password.\n\nAttivalo solo su una rete di cui ti fidi.
+The webcam driver reads this setting only when its media node starts, so it takes effect after the media server restarts. Restart now?	MainWindow		Il driver della webcam legge questa impostazione solo all'avvio del suo nodo media, quindi ha effetto dopo il riavvio del media server. Riavviare adesso?
+Controls preset saved.	WebcamControlsView		Preset dei controlli salvato.
+Capture Reference Frame	MainWindow		Cattura fotogramma di riferimento
+Record	MainWindow		Registra
+Stop recording (Cmd+Shift+G)	MainWindow		Ferma la registrazione (Cmd+Shift+G)
+No active webcam.\nStart the preview first.	MainWindow		Nessuna webcam attiva.\nAvvia prima l'anteprima.
+Show in Deskbar	MainWindow		Mostra nel Deskbar
+No active capture to export raw frame from	MainWindow		Nessuna cattura attiva da cui esportare un fotogramma raw
+No device selected	DriverInfoView		Nessun dispositivo selezionato
+Layout reset to defaults	MainWindow		Layout ripristinato ai valori predefiniti
+Export JSON	DriverTestView		Esporta JSON
+Start	MainWindow		Avvia
+0 frames	MainWindow		0 fotogrammi
+Drag to Desktop	MainWindow		Trascina sul Desktop
+Could not locate the user settings directory.	MainWindow		Impossibile trovare la cartella delle impostazioni utente.
+Show Controls Panel	MainWindow		Mostra pannello controlli
+No frames received - possible USB bandwidth issue. Try a lower resolution.	MainWindow		Nessun fotogramma ricevuto - possibile problema di banda USB. Prova una risoluzione inferiore.
+Removed from Deskbar	MainWindow		Rimosso dal Deskbar
+Export complete	USBPacketView		Esportazione completata
+A/B Compare Mode	MainWindow		Modalità confronto A/B
+Debug state exported	MainWindow		Stato di debug esportato
+Controls	MainWindow		Controlli
+Stop Time-Lapse	MainWindow		Ferma time-lapse
+Disconnected: %s	MainWindow		Disconnesso: %s
+Remove from Deskbar	DeskbarReplicant		Rimuovi dal Deskbar
+Resolution changed to %dx%d	MainWindow		Risoluzione cambiata in %dx%d
+Export Raw Frame	MainWindow		Esporta fotogramma raw
+STEP DOWN	ProbeTraceView		RISOLUZIONE RIDOTTA
+Screenshot saved	MainWindow		Schermata salvata
+Starting preview…	MainWindow		Avvio dell'anteprima…
+Time-Lapse Interval	MainWindow		Intervallo time-lapse
+Screenshot saved:\n%s	MainWindow		Schermata salvata:\n%s
+Running: %.0f%% - Memory: %llu pages	DriverTestView		In corso: %.0f%% - Memoria: %llu pagine
+30 sec	MainWindow		30 sec
+Reset %d parameters to factory defaults.	MainWindow		Ripristinati %d parametri ai valori di fabbrica.
+0 dropped	MainWindow		0 persi
+Error	DeskbarReplicant		Errore
+Clear	ProbeTraceView		Pulisci
+Reload	WebcamControlsView		Ricarica
+Face-Tracking Autofocus (driver)	MainWindow		Autofocus con face tracking (driver)
+REC: %u frames (%.1f s, %.1f MB)	MainWindow		REC: %u fotogrammi (%.1f s, %.1f MB)
+Failed to export debug state	MainWindow		Esportazione dello stato di debug non riuscita
+Debug state exported to:\n%s	MainWindow		Stato di debug esportato in:\n%s
+Progress	DriverTestView		Avanzamento
+Time-lapse started (every %d sec) to %s	MainWindow		Time-lapse avviato (ogni %d sec) in %s
+Cycle %d/%d	DriverTestView		Ciclo %d/%d
+Reset Layout	MainWindow		Ripristina layout
+Driver Tests…	MainWindow		Test driver…
+Driver Tests	DriverTestView		Test driver
+Restarting media services...	MainWindow		Riavvio dei servizi media...
+Drag the handle to the Desktop (enable Show Replicants in Deskbar first)	MainWindow		Trascina la maniglia sul Desktop (attiva prima "Mostra replicanti" nel Deskbar)
+Clear Syslog	MainWindow		Pulisci syslog
+Floating preview closed	MainWindow		Anteprima flottante chiusa
+Hot-plug: %d webcam found	MainWindow		Hot-plug: trovata %d webcam
+Selected: %s (stopped)	MainWindow		Selezionata: %s (arrestata)
+Failed to export raw frame	MainWindow		Esportazione del fotogramma raw non riuscita
+Circular Buffer (10 sec)	MainWindow		Buffer circolare (10 sec)
+MJPEG stream: %d client connected	MainWindow		Stream MJPEG: %d client connesso
+◉ Stream :%d (%s)	MainWindow		◉ Stream :%d (%s)
+Face-tracking autofocus disabled.\n\n	MainWindow		Autofocus con face tracking disattivato.\n\n
+Recovered with previous resolution	MainWindow		Ripristinato con la risoluzione precedente
+Refresh	MainWindow		Aggiorna
+LAN	MainWindow		LAN
+enabled	MainWindow		attivato
+Stop Preview	MainWindow		Ferma anteprima
+local	MainWindow		locale
+Device change detected, refreshing...	MainWindow		Rilevata una modifica dei dispositivi, aggiornamento...
+MCP Server running on port 9847	MainWindow		Server MCP in esecuzione sulla porta 9847
+Fullscreen video - press Escape to exit	MainWindow		Video a schermo intero - premi Esc per uscire
+Fullscreen exited	MainWindow		Uscita dallo schermo intero
+Resolution change failed. Select webcam again.	MainWindow		Cambio di risoluzione non riuscito. Seleziona di nuovo la webcam.
+Include resolution changes	DriverTestView		Includi i cambi di risoluzione
+Enable Audio	MainWindow		Attiva audio
+Fullscreen	MainWindow		Schermo intero
 Recording Codec	MainWindow		Codec di registrazione
+Reset Zoom	MainWindow		Reimposta zoom
+streaming candidate	ProbeTraceView		candidata allo streaming
+Testing %dx%d %s	DriverTestView		Test di %dx%d %s
+OK	MainWindow		OK
+No video frame available.\nStart the preview first.	MainWindow		Nessun fotogramma video disponibile.\nAvvia prima l'anteprima.
+Filters	MainWindow		Filtri
+Uncompressed RGB32	MainWindow		RGB32 non compresso
+Export test results as CSV for spreadsheet analysis	DriverTestView		Esporta i risultati dei test in CSV per l'analisi con un foglio di calcolo
+Streaming (%.1f fps)	DeskbarReplicant		Streaming (%.1f fps)
+Quit	MainWindow		Esci
+Stop MJPEG Stream (Port 8080)	MainWindow		Ferma stream MJPEG (porta 8080)
+Restart Media Services	MainWindow		Riavvia i servizi media
+Failed to start MCP Server	MainWindow		Avvio del server MCP non riuscito
+Toggle Grid Overlay	MainWindow		Mostra/nascondi griglia
+Webcam	MainWindow		Webcam
+Driver info exported	MainWindow		Info driver esportate
+No webcam selected.	WebcamControlsView		Nessuna webcam selezionata.
+BubiCam - Webcam Driver Tester	MainWindow		BubiCam - Tester per driver webcam
+OK	WebcamControlsView		OK
+Ready	DriverTestView		Pronto
+Disable MCP Server (Port 9847)	MainWindow		Disattiva server MCP (porta 9847)
+No video frames have been received from the webcam.\n\nThis is likely caused by insufficient USB bandwidth.\nThe driver may have selected a transfer mode that is\ntoo slow for the current resolution.\n\nCheck the syslog for 'WaitFrame TIMEOUT' messages.\n\n	MainWindow		Non è stato ricevuto nessun fotogramma video dalla webcam.\n\nLa causa probabile è una banda USB insufficiente.\nIl driver potrebbe aver scelto una modalità di trasferimento\ntroppo lenta per la risoluzione attuale.\n\nControlla nel syslog i messaggi 'WaitFrame TIMEOUT'.\n\n
+Stop Rec	MainWindow		Ferma reg.
+%u frames	MainWindow		%u fotogrammi
+Memory Test	DriverTestView		Test della memoria
+Filter Syslog Noise	MainWindow		Filtra il rumore del syslog
+Force Stop (Driver Frozen)	MainWindow		Arresto forzato (driver bloccato)
+Generate diagnostic report for bug reports	DriverTestView		Genera un report diagnostico per le segnalazioni di bug
+Stop video preview (Cmd+T)	MainWindow		Ferma l'anteprima video (Cmd+T)
+Suggested fixes:\n  - Select a lower resolution from the Format menu\n  - Disconnect other USB devices\n  - Use a different USB port	MainWindow		Possibili soluzioni:\n  - Scegli una risoluzione inferiore dal menu Formato\n  - Scollega gli altri dispositivi USB\n  - Usa un'altra porta USB
+File	MainWindow		File
+BubiCam %version% - Webcam Driver Tester\n\nA tool for testing USB webcam drivers on Haiku OS.\n\nFeatures:\n• Live preview, recording and screenshots\n• Driver tests, UVC probe trace and USB descriptors\n• MJPEG streaming and virtual webcam\n• Filtered syslog monitor and audio VU meter\n\nCopyright © 2024-2026 BubiCam Contributors\nMIT License	BubiCamApp		BubiCam %version% - Tester per driver webcam\n\nUno strumento per testare i driver delle webcam USB su Haiku OS.\n\nFunzioni:\n• Anteprima live, registrazione e schermate\n• Test dei driver, traccia probe UVC e descrittori USB\n• Streaming MJPEG e webcam virtuale\n• Monitor syslog filtrato e VU meter audio\n\nCopyright © 2024-2026 BubiCam Contributors\nLicenza MIT
+Tools	MainWindow		Strumenti
+Recording (%.1f fps)	DeskbarReplicant		Registrazione (%.1f fps)
+Waiting for media services...	MainWindow		Attesa dei servizi media...
+No webcams found	MainWindow		Nessuna webcam trovata
+Lock AWB	WebcamControlsView		Blocca AWB
+1 sec	MainWindow		1 sec
+No negotiation traced yet - start a preview, then Rescan	ProbeTraceView		Nessuna negoziazione tracciata - avvia un'anteprima, poi premi Riesamina
+Failed to save screenshot:\n%s	MainWindow		Salvataggio della schermata non riuscito:\n%s
+Format Benchmark	DriverTestView		Benchmark formati
+Floating Preview	MainWindow		Anteprima flottante
+Filter '%s': %s	MainWindow		Filtro '%s': %s
+Auto-stopped: USB transfer failures (>80% packet loss). Try a lower resolution or different USB port.	MainWindow		Arresto automatico: errori di trasferimento USB (>80% di pacchetti persi). Prova una risoluzione inferiore o un'altra porta USB.
+Webcam Blocked	MainWindow		Webcam bloccata
+Frame Rate / Drops	DriverTestView		Frame rate / perdite
+Export test results as structured JSON	DriverTestView		Esporta i risultati dei test in JSON strutturato
+Failed to export:\n%s	MainWindow		Esportazione non riuscita:\n%s
+Webcam not active.\nStart preview to see controls.	WebcamControlsView		Webcam non attiva.\nAvvia l'anteprima per vedere i controlli.
+Later	MainWindow		Più tardi
+Cycle Test	DriverTestView		Test di ciclo
+Cycle %d/%d: connecting…	DriverTestView		Ciclo %d/%d: connessione…
+Pixel Inspector	MainWindow		Ispettore pixel
+Preview force-stopped (driver was frozen)	MainWindow		Anteprima arrestata forzatamente (il driver era bloccato)
+Restart	MainWindow		Riavvia
+Take Screenshot	MainWindow		Cattura schermata
+Could not write the driver settings file.	MainWindow		Impossibile scrivere il file di impostazioni del driver.
+Stress Test	DriverTestView		Stress test
+Refresh	USBPacketView		Aggiorna
+Circular buffer disabled	MainWindow		Buffer circolare disattivato
+Control	MainWindow		Controllo
+Test failed	DriverTestView		Test non superato
+Motion JPEG	MainWindow		Motion JPEG
+Toggle Histogram	MainWindow		Mostra/nascondi histogram
+Check for memory leaks during extended capture	DriverTestView		Cerca memory leak durante una cattura prolungata
+Compare performance across all formats	DriverTestView		Confronta le prestazioni di tutti i formati
+The webcam driver appears to be frozen.\n\nNo video frames have been received for several seconds.\n\nUse Control → Force Stop to safely stop the preview,\nor close the application (it will exit cleanly).	MainWindow		Il driver della webcam sembra bloccato.\n\nDa diversi secondi non arriva nessun fotogramma video.\n\nUsa Controllo → Arresto forzato per fermare l'anteprima in sicurezza,\noppure chiudi l'applicazione (terminerà in modo pulito).
+Open BubiCam	DeskbarReplicant		Apri BubiCam
+Descriptors	USBPacketView		Descrittori
+Failed to save buffer	MainWindow		Salvataggio del buffer non riuscito
+Recording codec: Uncompressed RGB32	MainWindow		Codec di registrazione: RGB32 non compresso
+Reference frame captured for A/B comparison	MainWindow		Fotogramma di riferimento catturato per il confronto A/B
+Rescan	ProbeTraceView		Riesamina
+Mic Level	MainWindow		Livello microfono
+Export…	USBPacketView		Esporta…
+Save Preset	WebcamControlsView		Salva preset
+negotiating	ProbeTraceView		negoziazione in corso
+Reference frame cleared	MainWindow		Fotogramma di riferimento cancellato
+Lock AE	WebcamControlsView		Blocca AE
+Select a webcam from the menu	MainWindow		Seleziona una webcam dal menu
+Video	MainWindow		Video
+Copy Hex	USBPacketView		Copia hex
+Reset	WebcamControlsView		Ripristina
+Changing to %dx%d...	MainWindow		Passaggio a %dx%d...
+Audio disabled, preview restarted	MainWindow		Audio disattivato, anteprima riavviata
+Stop Test	DriverTestView		Ferma il test
+Audio source changed, preview restarted	MainWindow		Sorgente audio cambiata, anteprima riavviata
+Both	MainWindow		Entrambi
+MCP Server running on port %d	MainWindow		Server MCP in esecuzione sulla porta %d

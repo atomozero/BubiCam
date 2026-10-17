@@ -1,26 +1,299 @@
-1	Japanese	application/x-vnd.BubiCam	914899162
-File	MainWindow		ファイル
-About BubiCam…	MainWindow		BubiCam について…
-Take Screenshot	MainWindow		スクリーンショット撮影
-Start Recording	MainWindow		録画開始
-Stop Recording	MainWindow		録画停止
-Export Info as Text…	MainWindow		情報をテキストとしてエクスポート…
-Export Info as JSON…	MainWindow		情報を JSON としてエクスポート…
-Quit	MainWindow		終了
-Webcam	MainWindow		ウェブカメラ
-Refresh Devices	MainWindow		デバイス更新
-Format	MainWindow		フォーマット
-Control	MainWindow		操作
-Start Preview	MainWindow		プレビュー開始
-Stop Preview	MainWindow		プレビュー停止
-Force Stop (Driver Frozen)	MainWindow		強制停止（ドライバーフリーズ）
-Reconnect	MainWindow		再接続
-Show Controls Panel	MainWindow		コントロールパネル表示
-Restore Factory Defaults	MainWindow		初期設定に戻す
-Auto-start Preview on Launch	MainWindow		起動時にプレビューを自動開始
-Audio	MainWindow		オーディオ
-Tools	MainWindow		ツール
-No webcams found	MainWindow		ウェブカメラが見つかりません
+1	Japanese	application/x-vnd.BubiCam	1797333466
+Load Preset	WebcamControlsView		プリセットを読み込む
+Controls preset loaded.	WebcamControlsView		コントロールのプリセットを読み込みました。
+Busy starting preview, try again in a moment	MainWindow		プレビュー起動中です。少し待って再試行してください
+Buffer saved: %d frames (%.1f sec) to %s	MainWindow		バッファを保存: %d フレーム（%.1f 秒）→ %s
+Failed to start recording:\n%s	MainWindow		録画の開始に失敗しました:\n%s
+About BubiCam	BubiCamApp		BubiCam について
+Recording codec: Motion JPEG	MainWindow		録画コーデック: Motion JPEG
+Webcam disconnected	MainWindow		ウェブカメラが切断されました
+Auto (Webcam Mic)	MainWindow		自動（ウェブカメラのマイク）
+Idle	DeskbarReplicant		待機中
+WARNING: Audio input connection may crash the media_addon_server due to bugs in some Haiku audio drivers (divide-by-zero in Connect()).\n\nThis can kill all audio on the system until reboot.\n\nContinue at your own risk?	MainWindow		警告: 一部の Haiku オーディオドライバーの不具合（Connect() 内のゼロ除算）により、オーディオ入力の接続で media_addon_server がクラッシュする場合があります。\n\n再起動までシステム全体の音が出なくなる可能性があります。\n\n自己責任で続行しますか？
+Latest: [%s] %dx%d	ProbeTraceView		最新: [%s] %dx%d
 No webcams detected	MainWindow		ウェブカメラが検出されません
-Select a webcam from the menu	MainWindow		メニューからウェブカメラを選択
+Face-Tracking Autofocus	MainWindow		顔追尾オートフォーカス
+Video Preview	MainWindow		ビデオプレビュー
+Start recording (Cmd+G)	MainWindow		録画を開始（Cmd+G）
+Export Info as Text…	MainWindow		情報をテキストとしてエクスポート…
+Latency Test	DriverTestView		遅延テスト
+No formats available	MainWindow		利用できるフォーマットがありません
+Take screenshot (Cmd+P)	MainWindow		スクリーンショットを撮影（Cmd+P）
+Descriptors exported to:\n%s	USBPacketView		ディスクリプタのエクスポート先:\n%s
+Load Controls	WebcamControlsView		コントロールを読み込む
+Cycle %d/%d: disconnecting…	DriverTestView		サイクル %d/%d: 切断中…
+Auto-connected: %s	MainWindow		自動接続しました: %s
+Repeated start/stop cycles to test driver stability	DriverTestView		開始・停止を繰り返してドライバーの安定性を試験
+The webcam appears to be blocked by a previous session.\n\nThis usually happens when an application didn't release the webcam properly.\n\nWould you like to restart the Media Services to fix this?	MainWindow		ウェブカメラが以前のセッションに占有されているようです。\n\nアプリケーションがウェブカメラを正しく解放しなかった場合に起こります。\n\nメディアサービスを再起動して解決しますか？
+◉ Stream :%d (%s) · %d viewer	MainWindow		◉ ストリーム :%d (%s) · 視聴者 %d 人
+WARNING: No frames for %.0f seconds - driver may be frozen!	MainWindow		警告: %.0f 秒間フレームがありません - ドライバーがフリーズしている可能性があります！
+Busy starting preview, refresh again in a moment	MainWindow		プレビュー起動中です。少し待って再読み込みしてください
+Auto-start Preview on Launch	MainWindow		起動時にプレビューを自動開始
+MJPEG stream stopped	MainWindow		MJPEG ストリームを停止しました
+Hex Dump	USBPacketView		16 進ダンプ
+Circular buffer active (keeping last %d sec)	MainWindow		リングバッファ有効（直近 %d 秒を保持）
+Error	MainWindow		エラー
+Measure capture-to-display latency	DriverTestView		キャプチャから表示までの遅延を測定
+Rule of Thirds	MainWindow		三分割法
+BubiCam Preview	MainWindow		BubiCam プレビュー
+Time-lapse: %u frames (every %d sec)	MainWindow		タイムラプス: %u フレーム（%d 秒ごと）
+Media services restarted - select a webcam	MainWindow		メディアサービスを再起動しました - ウェブカメラを選択してください
+Retrying previous format...	MainWindow		以前のフォーマットで再試行中...
+Export Info as JSON…	MainWindow		情報を JSON としてエクスポート…
+Test passed	DriverTestView		テスト合格
+Low frame rate: %.1f fps (expected 15-30). USB bandwidth may be limited - try a lower resolution.	MainWindow		フレームレートが低い: %.1f fps（想定 15-30）。USB 帯域が不足している可能性があります - 解像度を下げてみてください。
+Toggle Syslog Panel	MainWindow		syslog パネルを切り替え
+%u dropped	MainWindow		%u ドロップ
+This will restart the media_server and media_addon_server.\n\nUse this if you get 'Name not found' errors when selecting a webcam.\n\nThe application will refresh after restart.	MainWindow		media_server と media_addon_server を再起動します。\n\nウェブカメラ選択時に 'Name not found' エラーが出る場合に使用してください。\n\n再起動後にアプリケーションが更新されます。
+No adjustable parameters found.	WebcamControlsView		調整可能なパラメーターが見つかりません。
+Restart Media Services…	MainWindow		メディアサービスを再起動…
+Start MJPEG Stream (Port 8080)	MainWindow		MJPEG ストリームを開始（ポート 8080）
+Preview on Desktop	MainWindow		デスクトップにプレビュー
+Reconnect	MainWindow		再接続
+Refresh Devices	MainWindow		デバイスを更新
+REFUSED	ProbeTraceView		拒否
+Recording saved: %u frames, %.1f seconds	MainWindow		録画を保存: %u フレーム、%.1f 秒
+No negotiation traced yet	ProbeTraceView		ネゴシエーションの記録はまだありません
+Choose capture interval:	MainWindow		撮影間隔を選択:
+Restore Factory Defaults	MainWindow		初期設定に戻す
+Export CSV	DriverTestView		CSV をエクスポート
+Driver Frozen	MainWindow		ドライバーが応答しません
+Enable MCP Server (Port 9847)	MainWindow		MCP サーバーを有効化（ポート 9847）
+Export Debug State…	MainWindow		デバッグ状態をエクスポート…
+Preset	WebcamControlsView		プリセット
+Failed to create export file.	USBPacketView		エクスポートファイルを作成できませんでした。
+Refresh webcam list (Cmd+R)	MainWindow		ウェブカメラ一覧を更新（Cmd+R）
+Preview active	MainWindow		プレビュー実行中
+MCP Server stopped	MainWindow		MCP サーバーを停止しました
+Start Recording	MainWindow		録画開始
+MJPEG stream: %d clients connected	MainWindow		MJPEG ストリーム: クライアント %d 台が接続中
+Audio	MainWindow		オーディオ
+Clear Reference	MainWindow		参照フレームを消去
+Testing	MainWindow		テスト
+Export Report	DriverTestView		レポートをエクスポート
+Face-tracking autofocus enabled.\n\n	MainWindow		顔追尾オートフォーカスを有効にしました。\n\n
+Format	MainWindow		フォーマット
+Save Buffer Now	MainWindow		今すぐバッファを保存
+No Video Signal	MainWindow		ビデオ信号がありません
+No webcam selected.\nSelect a webcam first.	MainWindow		ウェブカメラが選択されていません。\n先にウェブカメラを選択してください。
+Installed in Deskbar	MainWindow		Deskbar に追加しました
+USB Descriptors…	MainWindow		USB ディスクリプタ…
+Screenshot	MainWindow		スクリーンショット
+Time-lapse stopped: %u frames captured	MainWindow		タイムラプスを停止: %u フレームを撮影
+No data	USBPacketView		データなし
+Syslog	MainWindow		syslog
+Start the video preview first.	MainWindow		先にビデオプレビューを開始してください。
+New device detected (preview still active)	MainWindow		新しいデバイスを検出（プレビューは継続中）
+Probe Trace	MainWindow		プローブトレース
+Disabled	MainWindow		無効
+Please select a webcam first.	MainWindow		先にウェブカメラを選択してください。
+Cancel	MainWindow		キャンセル
+Stop	MainWindow		停止
+Selected: %s (preview disabled)	MainWindow		選択: %s（プレビューは無効）
+MJPEG stream at http://localhost:8080/	MainWindow		MJPEG ストリーム: http://localhost:8080/
+Stopping capture (waiting for USB settle)...	MainWindow		キャプチャを停止中（USB の安定待ち）...
+Allow LAN Access	MainWindow		LAN アクセスを許可
+Media Kit not available.	WebcamControlsView		Media Kit を利用できません。
+Allow LAN Access to Stream (Insecure)	MainWindow		ストリームへの LAN アクセスを許可（安全でない）
+OK	BubiCamApp		OK
+Toggle VU Meter	MainWindow		VU メーターを切り替え
+Summary	USBPacketView		概要
+No frame available to export	MainWindow		書き出せるフレームがありません
+Failed to start capture: %s (0x%08x)	MainWindow		キャプチャの開始に失敗しました: %s (0x%08x)
+Expose Stream to LAN	MainWindow		ストリームを LAN に公開
+Extended (100 cycles)	DriverTestView		拡張（100 サイクル）
+USB	MainWindow		USB
+disabled	MainWindow		無効
+Failed to start stream server	MainWindow		ストリームサーバーの起動に失敗しました
+Failed to install in Deskbar	MainWindow		Deskbar への追加に失敗しました
+5 sec	MainWindow		5 秒
+Start Preview	MainWindow		プレビュー開始
+Test stopped	DriverTestView		テストを停止しました
+Stopped: %s	MainWindow		停止: %s
+USB bus failure detected - forcing emergency exit in 5 seconds	MainWindow		USB バスの障害を検出 - 5 秒後に強制終了します
+Recording (with audio) to %s	MainWindow		録画中（音声あり）→ %s
+◉ Stream :%d (%s) · %d viewers	MainWindow		◉ ストリーム :%d (%s) · 視聴者 %d 人
+Hot-plug: %d webcams found	MainWindow		ホットプラグ: ウェブカメラ %d 台を検出
+Recording to %s	MainWindow		録画中 → %s
+Raw frame exported: %s	MainWindow		RAW フレームをエクスポートしました: %s
+Audio Warning	MainWindow		オーディオの警告
+Start video preview (Cmd+S)	MainWindow		ビデオプレビューを開始（Cmd+S）
+Stop Recording	MainWindow		録画停止
+Start Time-Lapse…	MainWindow		タイムラプスを開始…
+Collecting data: %.0f%%	DriverTestView		データ収集中: %.0f%%
+No webcam selected	MainWindow		ウェブカメラが選択されていません
+About BubiCam…	MainWindow		BubiCam について…
+OK	USBPacketView		OK
+Simulate connect/disconnect cycles to test hot-plug robustness	DriverTestView		接続・切断を繰り返してホットプラグの堅牢性を試験
+Driver Info	MainWindow		ドライバー情報
+No controls available.\nSelect a webcam to see its controls.	WebcamControlsView		利用できるコントロールがありません。\nウェブカメラを選択するとコントロールが表示されます。
+Error	USBPacketView		エラー
+Buffer empty - enable buffer and capture first	MainWindow		バッファが空です - バッファを有効にしてから撮影してください
+Center Crosshair	MainWindow		中央クロスヘア
+Grid Style	MainWindow		グリッドのスタイル
+Error: Invalid webcam selection	MainWindow		エラー: ウェブカメラの選択が無効です
+This binds the MJPEG stream to ALL network interfaces, so anyone on your local network can watch the webcam at http://<this-computer>:8080/ with no password.\n\nOnly enable this on a network you trust.	MainWindow		MJPEG ストリームをすべてのネットワークインターフェースにバインドします。ローカルネットワーク上の誰でも http://<このコンピューター>:8080/ でパスワードなしにウェブカメラを閲覧できます。\n\n信頼できるネットワークでのみ有効にしてください。
+The webcam driver reads this setting only when its media node starts, so it takes effect after the media server restarts. Restart now?	MainWindow		ウェブカメラのドライバーはメディアノードの開始時にのみこの設定を読み込むため、メディアサーバーの再起動後に反映されます。今すぐ再起動しますか？
+Controls preset saved.	WebcamControlsView		コントロールのプリセットを保存しました。
+Capture Reference Frame	MainWindow		参照フレームを取得
+Record	MainWindow		録画
+Stop recording (Cmd+Shift+G)	MainWindow		録画を停止（Cmd+Shift+G）
+No active webcam.\nStart the preview first.	MainWindow		アクティブなウェブカメラがありません。\n先にプレビューを開始してください。
+Show in Deskbar	MainWindow		Deskbar に表示
+No active capture to export raw frame from	MainWindow		アクティブなキャプチャがないため RAW フレームを書き出せません
+No device selected	DriverInfoView		デバイスが選択されていません
+Layout reset to defaults	MainWindow		レイアウトを初期状態に戻しました
+Export JSON	DriverTestView		JSON をエクスポート
+Start	MainWindow		開始
+0 frames	MainWindow		0 フレーム
+Drag to Desktop	MainWindow		デスクトップへドラッグ
+Could not locate the user settings directory.	MainWindow		ユーザー設定ディレクトリが見つかりませんでした。
+Show Controls Panel	MainWindow		コントロールパネルを表示
+No frames received - possible USB bandwidth issue. Try a lower resolution.	MainWindow		フレームを受信できません - USB 帯域の問題の可能性があります。解像度を下げてみてください。
+Removed from Deskbar	MainWindow		Deskbar から削除しました
+Export complete	USBPacketView		エクスポート完了
+A/B Compare Mode	MainWindow		A/B 比較モード
+Debug state exported	MainWindow		デバッグ状態をエクスポートしました
+Controls	MainWindow		コントロール
+Stop Time-Lapse	MainWindow		タイムラプスを停止
+Disconnected: %s	MainWindow		切断: %s
+Remove from Deskbar	DeskbarReplicant		Deskbar から削除
+Resolution changed to %dx%d	MainWindow		解像度を %dx%d に変更しました
+Export Raw Frame	MainWindow		RAW フレームをエクスポート
+STEP DOWN	ProbeTraceView		解像度を下げました
+Screenshot saved	MainWindow		スクリーンショットを保存しました
+Starting preview…	MainWindow		プレビューを開始中…
+Time-Lapse Interval	MainWindow		タイムラプスの間隔
+Screenshot saved:\n%s	MainWindow		スクリーンショットの保存先:\n%s
+Running: %.0f%% - Memory: %llu pages	DriverTestView		実行中: %.0f%% - メモリ: %llu ページ
+30 sec	MainWindow		30 秒
+Reset %d parameters to factory defaults.	MainWindow		%d 個のパラメーターを工場出荷時の設定に戻しました。
+0 dropped	MainWindow		0 ドロップ
+Error	DeskbarReplicant		エラー
+Clear	ProbeTraceView		クリア
+Reload	WebcamControlsView		再読み込み
+Face-Tracking Autofocus (driver)	MainWindow		顔追尾オートフォーカス（ドライバー）
+REC: %u frames (%.1f s, %.1f MB)	MainWindow		REC: %u フレーム（%.1f 秒、%.1f MB）
+Failed to export debug state	MainWindow		デバッグ状態のエクスポートに失敗しました
+Debug state exported to:\n%s	MainWindow		デバッグ状態のエクスポート先:\n%s
+Progress	DriverTestView		進捗
+Time-lapse started (every %d sec) to %s	MainWindow		タイムラプスを開始（%d 秒ごと）→ %s
+Cycle %d/%d	DriverTestView		サイクル %d/%d
+Reset Layout	MainWindow		レイアウトをリセット
+Driver Tests…	MainWindow		ドライバーテスト…
+Driver Tests	DriverTestView		ドライバーテスト
+Restarting media services...	MainWindow		メディアサービスを再起動中...
+Drag the handle to the Desktop (enable Show Replicants in Deskbar first)	MainWindow		ハンドルをデスクトップへドラッグ（先に Deskbar で Replicants の表示を有効化）
+Clear Syslog	MainWindow		syslog をクリア
+Floating preview closed	MainWindow		フローティングプレビューを閉じました
+Hot-plug: %d webcam found	MainWindow		ホットプラグ: ウェブカメラ %d 台を検出
+Selected: %s (stopped)	MainWindow		選択: %s（停止中）
+Failed to export raw frame	MainWindow		RAW フレームのエクスポートに失敗しました
+Circular Buffer (10 sec)	MainWindow		リングバッファ（10 秒）
+MJPEG stream: %d client connected	MainWindow		MJPEG ストリーム: クライアント %d 台が接続中
+◉ Stream :%d (%s)	MainWindow		◉ ストリーム :%d (%s)
+Face-tracking autofocus disabled.\n\n	MainWindow		顔追尾オートフォーカスを無効にしました。\n\n
+Recovered with previous resolution	MainWindow		以前の解像度で復帰しました
+Refresh	MainWindow		更新
+LAN	MainWindow		LAN
+enabled	MainWindow		有効
+Stop Preview	MainWindow		プレビュー停止
+local	MainWindow		ローカル
+Device change detected, refreshing...	MainWindow		デバイスの変更を検出、更新中...
+MCP Server running on port 9847	MainWindow		MCP サーバーがポート 9847 で稼働中
+Fullscreen video - press Escape to exit	MainWindow		全画面ビデオ - Esc で終了
+Fullscreen exited	MainWindow		全画面を終了しました
+Resolution change failed. Select webcam again.	MainWindow		解像度の変更に失敗しました。ウェブカメラを再選択してください。
+Include resolution changes	DriverTestView		解像度の変更を含める
+Enable Audio	MainWindow		オーディオを有効化
+Fullscreen	MainWindow		全画面
 Recording Codec	MainWindow		録画コーデック
+Reset Zoom	MainWindow		ズームをリセット
+streaming candidate	ProbeTraceView		ストリーミング候補
+Testing %dx%d %s	DriverTestView		%dx%d %s をテスト中
+OK	MainWindow		OK
+No video frame available.\nStart the preview first.	MainWindow		利用できるビデオフレームがありません。\n先にプレビューを開始してください。
+Filters	MainWindow		フィルター
+Uncompressed RGB32	MainWindow		非圧縮 RGB32
+Export test results as CSV for spreadsheet analysis	DriverTestView		テスト結果を CSV で出力（表計算での分析用）
+Streaming (%.1f fps)	DeskbarReplicant		ストリーミング中（%.1f fps）
+Quit	MainWindow		終了
+Stop MJPEG Stream (Port 8080)	MainWindow		MJPEG ストリームを停止（ポート 8080）
+Restart Media Services	MainWindow		メディアサービスを再起動
+Failed to start MCP Server	MainWindow		MCP サーバーの起動に失敗しました
+Toggle Grid Overlay	MainWindow		グリッド表示を切り替え
+Webcam	MainWindow		ウェブカメラ
+Driver info exported	MainWindow		ドライバー情報をエクスポートしました
+No webcam selected.	WebcamControlsView		ウェブカメラが選択されていません。
+BubiCam - Webcam Driver Tester	MainWindow		BubiCam - ウェブカメラドライバーテスター
+OK	WebcamControlsView		OK
+Ready	DriverTestView		準備完了
+Disable MCP Server (Port 9847)	MainWindow		MCP サーバーを無効化（ポート 9847）
+No video frames have been received from the webcam.\n\nThis is likely caused by insufficient USB bandwidth.\nThe driver may have selected a transfer mode that is\ntoo slow for the current resolution.\n\nCheck the syslog for 'WaitFrame TIMEOUT' messages.\n\n	MainWindow		ウェブカメラからビデオフレームを受信できていません。\n\nUSB 帯域の不足が原因と考えられます。\n現在の解像度に対して転送モードが遅すぎる\n可能性があります。\n\nsyslog で 'WaitFrame TIMEOUT' のメッセージを確認してください。\n\n
+Stop Rec	MainWindow		録画停止
+%u frames	MainWindow		%u フレーム
+Memory Test	DriverTestView		メモリテスト
+Filter Syslog Noise	MainWindow		syslog のノイズを除去
+Force Stop (Driver Frozen)	MainWindow		強制停止（ドライバーフリーズ）
+Generate diagnostic report for bug reports	DriverTestView		バグ報告用の診断レポートを生成
+Stop video preview (Cmd+T)	MainWindow		ビデオプレビューを停止（Cmd+T）
+Suggested fixes:\n  - Select a lower resolution from the Format menu\n  - Disconnect other USB devices\n  - Use a different USB port	MainWindow		対処方法:\n  - 「フォーマット」メニューで解像度を下げる\n  - 他の USB デバイスを取り外す\n  - 別の USB ポートを使う
+File	MainWindow		ファイル
+BubiCam %version% - Webcam Driver Tester\n\nA tool for testing USB webcam drivers on Haiku OS.\n\nFeatures:\n• Live preview, recording and screenshots\n• Driver tests, UVC probe trace and USB descriptors\n• MJPEG streaming and virtual webcam\n• Filtered syslog monitor and audio VU meter\n\nCopyright © 2024-2026 BubiCam Contributors\nMIT License	BubiCamApp		BubiCam %version% - ウェブカメラドライバーテスター\n\nHaiku OS で USB ウェブカメラのドライバーをテストするツールです。\n\n機能:\n• ライブプレビュー、録画、スクリーンショット\n• ドライバーテスト、UVC プローブトレース、USB ディスクリプタ\n• MJPEG ストリーミングと仮想ウェブカメラ\n• フィルター付き syslog モニターと音声 VU メーター\n\nCopyright © 2024-2026 BubiCam Contributors\nMIT ライセンス
+Tools	MainWindow		ツール
+Recording (%.1f fps)	DeskbarReplicant		録画中（%.1f fps）
+Waiting for media services...	MainWindow		メディアサービスを待機中...
+No webcams found	MainWindow		ウェブカメラが見つかりません
+Lock AWB	WebcamControlsView		AWB をロック
+1 sec	MainWindow		1 秒
+No negotiation traced yet - start a preview, then Rescan	ProbeTraceView		ネゴシエーションの記録はまだありません - プレビューを開始して再スキャンしてください
+Failed to save screenshot:\n%s	MainWindow		スクリーンショットの保存に失敗しました:\n%s
+Format Benchmark	DriverTestView		フォーマットベンチマーク
+Floating Preview	MainWindow		フローティングプレビュー
+Filter '%s': %s	MainWindow		フィルター '%s': %s
+Auto-stopped: USB transfer failures (>80% packet loss). Try a lower resolution or different USB port.	MainWindow		自動停止: USB 転送エラー（パケット損失 >80%）。解像度を下げるか別の USB ポートを試してください。
+Webcam Blocked	MainWindow		ウェブカメラが占有されています
+Frame Rate / Drops	DriverTestView		フレームレート / ドロップ
+Export test results as structured JSON	DriverTestView		テスト結果を構造化 JSON で出力
+Failed to export:\n%s	MainWindow		エクスポートに失敗しました:\n%s
+Webcam not active.\nStart preview to see controls.	WebcamControlsView		ウェブカメラが動作していません。\nプレビューを開始するとコントロールが表示されます。
+Later	MainWindow		後で
+Cycle Test	DriverTestView		サイクルテスト
+Cycle %d/%d: connecting…	DriverTestView		サイクル %d/%d: 接続中…
+Pixel Inspector	MainWindow		ピクセルインスペクター
+Preview force-stopped (driver was frozen)	MainWindow		プレビューを強制停止しました（ドライバーが応答していませんでした）
+Restart	MainWindow		再起動
+Take Screenshot	MainWindow		スクリーンショット撮影
+Could not write the driver settings file.	MainWindow		ドライバー設定ファイルを書き込めませんでした。
+Stress Test	DriverTestView		ストレステスト
+Refresh	USBPacketView		更新
+Circular buffer disabled	MainWindow		リングバッファを無効化しました
+Control	MainWindow		操作
+Test failed	DriverTestView		テスト不合格
+Motion JPEG	MainWindow		Motion JPEG
+Toggle Histogram	MainWindow		ヒストグラム表示を切り替え
+Check for memory leaks during extended capture	DriverTestView		長時間キャプチャ中のメモリリークを検査
+Compare performance across all formats	DriverTestView		すべてのフォーマットの性能を比較
+The webcam driver appears to be frozen.\n\nNo video frames have been received for several seconds.\n\nUse Control → Force Stop to safely stop the preview,\nor close the application (it will exit cleanly).	MainWindow		ウェブカメラのドライバーが応答していないようです。\n\n数秒間ビデオフレームを受信できていません。\n\n「操作 → 強制停止」でプレビューを安全に停止するか、\nアプリケーションを終了してください（正常に終了します）。
+Open BubiCam	DeskbarReplicant		BubiCam を開く
+Descriptors	USBPacketView		ディスクリプタ
+Failed to save buffer	MainWindow		バッファの保存に失敗しました
+Recording codec: Uncompressed RGB32	MainWindow		録画コーデック: 非圧縮 RGB32
+Reference frame captured for A/B comparison	MainWindow		A/B 比較用の参照フレームを取得しました
+Rescan	ProbeTraceView		再スキャン
+Mic Level	MainWindow		マイクレベル
+Export…	USBPacketView		エクスポート…
+Save Preset	WebcamControlsView		プリセットを保存
+negotiating	ProbeTraceView		ネゴシエーション中
+Reference frame cleared	MainWindow		参照フレームを消去しました
+Lock AE	WebcamControlsView		AE をロック
+Select a webcam from the menu	MainWindow		メニューからウェブカメラを選択
+Video	MainWindow		ビデオ
+Copy Hex	USBPacketView		16 進数をコピー
+Reset	WebcamControlsView		リセット
+Changing to %dx%d...	MainWindow		%dx%d に変更中...
+Audio disabled, preview restarted	MainWindow		オーディオを無効化、プレビューを再起動しました
+Stop Test	DriverTestView		テストを停止
+Audio source changed, preview restarted	MainWindow		オーディオソースを変更、プレビューを再起動しました
+Both	MainWindow		両方
+MCP Server running on port %d	MainWindow		MCP サーバーがポート %d で稼働中

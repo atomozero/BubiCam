@@ -8,6 +8,7 @@
 
 #include <Autolock.h>
 #include <Button.h>
+#include <Catalog.h>
 #include <File.h>
 #include <LayoutBuilder.h>
 #include <Message.h>
@@ -18,6 +19,9 @@
 
 #include <stdio.h>
 #include <string.h>
+
+#undef B_TRANSLATION_CONTEXT
+#define B_TRANSLATION_CONTEXT "ProbeTraceView"
 
 
 const char* ProbeTraceView::kSyslogPath = "/var/log/syslog";
@@ -58,11 +62,12 @@ ProbeTraceView::ProbeTraceView(const char* name)
 {
 
 	BLayoutBuilder::Group<>(this, B_VERTICAL, 4)
-		.Add(fStatus = new BStringView("probeStatus", "No negotiation traced yet"))
+		.Add(fStatus = new BStringView("probeStatus",
+			B_TRANSLATE("No negotiation traced yet")))
 		.AddGroup(B_HORIZONTAL, 4)
-			.Add(new BButton("probeRescan", "Rescan",
+			.Add(new BButton("probeRescan", B_TRANSLATE("Rescan"),
 				new BMessage(MSG_RESCAN)))
-			.Add(new BButton("probeClear", "Clear",
+			.Add(new BButton("probeClear", B_TRANSLATE("Clear"),
 				new BMessage(MSG_CLEAR)))
 			.AddGlue()
 		.End()
@@ -529,19 +534,20 @@ ProbeTraceView::_Refresh()
 	BString status;
 	if (fAttempts.CountItems() > 0) {
 		const ProbeAttempt* latest = fAttempts.ItemAt(0);
-		status.SetToFormat("Latest: [%s] %dx%d",
+		status.SetToFormat(B_TRANSLATE("Latest: [%s] %dx%d"),
 			latest->device.String(),
 			(int)latest->width, (int)latest->height);
 		if (latest->refused)
-			status << " - REFUSED";
+			status << " - " << B_TRANSLATE("REFUSED");
 		else if (latest->stepDown)
-			status << " - STEP DOWN";
+			status << " - " << B_TRANSLATE("STEP DOWN");
 		else if (latest->alt >= 0)
-			status << " - streaming candidate";
+			status << " - " << B_TRANSLATE("streaming candidate");
 		else
-			status << " - negotiating";
+			status << " - " << B_TRANSLATE("negotiating");
 	} else {
-		status = "No negotiation traced yet - start a preview, then Rescan";
+		status = B_TRANSLATE(
+			"No negotiation traced yet - start a preview, then Rescan");
 	}
 	BString statusCopy(status);
 	BString textCopy(text);

@@ -1,26 +1,299 @@
-1	Chinese	application/x-vnd.BubiCam	914899162
-File	MainWindow		文件
-About BubiCam…	MainWindow		关于 BubiCam…
-Take Screenshot	MainWindow		截取屏幕
-Start Recording	MainWindow		开始录制
-Stop Recording	MainWindow		停止录制
-Export Info as Text…	MainWindow		导出信息为文本…
-Export Info as JSON…	MainWindow		导出信息为 JSON…
-Quit	MainWindow		退出
-Webcam	MainWindow		摄像头
-Refresh Devices	MainWindow		刷新设备
-Format	MainWindow		格式
-Control	MainWindow		控制
-Start Preview	MainWindow		开始预览
-Stop Preview	MainWindow		停止预览
-Force Stop (Driver Frozen)	MainWindow		强制停止（驱动冻结）
-Reconnect	MainWindow		重新连接
-Show Controls Panel	MainWindow		显示控制面板
-Restore Factory Defaults	MainWindow		恢复出厂设置
-Auto-start Preview on Launch	MainWindow		启动时自动开始预览
-Audio	MainWindow		音频
-Tools	MainWindow		工具
-No webcams found	MainWindow		未找到摄像头
+1	Chinese	application/x-vnd.BubiCam	1797333466
+Load Preset	WebcamControlsView		加载预设
+Controls preset loaded.	WebcamControlsView		控制预设已加载。
+Busy starting preview, try again in a moment	MainWindow		正在启动预览，请稍后重试
+Buffer saved: %d frames (%.1f sec) to %s	MainWindow		缓冲已保存：%d 帧（%.1f 秒）到 %s
+Failed to start recording:\n%s	MainWindow		启动录制失败：\n%s
+About BubiCam	BubiCamApp		关于 BubiCam
+Recording codec: Motion JPEG	MainWindow		录制编解码器：Motion JPEG
+Webcam disconnected	MainWindow		摄像头已断开
+Auto (Webcam Mic)	MainWindow		自动（摄像头麦克风）
+Idle	DeskbarReplicant		空闲
+WARNING: Audio input connection may crash the media_addon_server due to bugs in some Haiku audio drivers (divide-by-zero in Connect()).\n\nThis can kill all audio on the system until reboot.\n\nContinue at your own risk?	MainWindow		警告：连接音频输入可能导致 media_addon_server 崩溃，原因是部分 Haiku 音频驱动存在缺陷（Connect() 中除零）。\n\n这可能使系统音频在重启前完全失效。\n\n是否自行承担风险继续？
+Latest: [%s] %dx%d	ProbeTraceView		最近：[%s] %dx%d
 No webcams detected	MainWindow		未检测到摄像头
-Select a webcam from the menu	MainWindow		从菜单中选择摄像头
+Face-Tracking Autofocus	MainWindow		人脸跟踪自动对焦
+Video Preview	MainWindow		视频预览
+Start recording (Cmd+G)	MainWindow		开始录制（Cmd+G）
+Export Info as Text…	MainWindow		导出信息为文本…
+Latency Test	DriverTestView		延迟测试
+No formats available	MainWindow		没有可用格式
+Take screenshot (Cmd+P)	MainWindow		截取屏幕（Cmd+P）
+Descriptors exported to:\n%s	USBPacketView		描述符已导出到：\n%s
+Load Controls	WebcamControlsView		加载控制项
+Cycle %d/%d: disconnecting…	DriverTestView		周期 %d/%d：正在断开…
+Auto-connected: %s	MainWindow		已自动连接：%s
+Repeated start/stop cycles to test driver stability	DriverTestView		重复启动/停止循环以测试驱动稳定性
+The webcam appears to be blocked by a previous session.\n\nThis usually happens when an application didn't release the webcam properly.\n\nWould you like to restart the Media Services to fix this?	MainWindow		摄像头似乎被上一次会话占用。\n\n这通常是某个应用没有正确释放摄像头造成的。\n\n是否重启媒体服务来解决？
+◉ Stream :%d (%s) · %d viewer	MainWindow		◉ 视频流 :%d (%s) · %d 位观看者
+WARNING: No frames for %.0f seconds - driver may be frozen!	MainWindow		警告：已有 %.0f 秒没有帧 - 驱动可能已冻结！
+Busy starting preview, refresh again in a moment	MainWindow		正在启动预览，请稍后再刷新
+Auto-start Preview on Launch	MainWindow		启动时自动开始预览
+MJPEG stream stopped	MainWindow		MJPEG 视频流已停止
+Hex Dump	USBPacketView		十六进制转储
+Circular buffer active (keeping last %d sec)	MainWindow		环形缓冲已启用（保留最近 %d 秒）
+Error	MainWindow		错误
+Measure capture-to-display latency	DriverTestView		测量从采集到显示的延迟
+Rule of Thirds	MainWindow		三分法
+BubiCam Preview	MainWindow		BubiCam 预览
+Time-lapse: %u frames (every %d sec)	MainWindow		延时摄影：%u 帧（每 %d 秒）
+Media services restarted - select a webcam	MainWindow		媒体服务已重启 - 请选择一个摄像头
+Retrying previous format...	MainWindow		正在重试之前的格式...
+Export Info as JSON…	MainWindow		导出信息为 JSON…
+Test passed	DriverTestView		测试通过
+Low frame rate: %.1f fps (expected 15-30). USB bandwidth may be limited - try a lower resolution.	MainWindow		帧率过低：%.1f fps（预期 15-30）。USB 带宽可能受限 - 请尝试更低的分辨率。
+Toggle Syslog Panel	MainWindow		切换系统日志面板
+%u dropped	MainWindow		%u 丢弃
+This will restart the media_server and media_addon_server.\n\nUse this if you get 'Name not found' errors when selecting a webcam.\n\nThe application will refresh after restart.	MainWindow		这将重启 media_server 和 media_addon_server。\n\n当选择摄像头时出现 'Name not found' 错误时可使用。\n\n重启后应用会自动刷新。
+No adjustable parameters found.	WebcamControlsView		未找到可调参数。
+Restart Media Services…	MainWindow		重启媒体服务…
+Start MJPEG Stream (Port 8080)	MainWindow		启动 MJPEG 视频流（端口 8080）
+Preview on Desktop	MainWindow		桌面预览
+Reconnect	MainWindow		重新连接
+Refresh Devices	MainWindow		刷新设备
+REFUSED	ProbeTraceView		已拒绝
+Recording saved: %u frames, %.1f seconds	MainWindow		录制已保存：%u 帧，%.1f 秒
+No negotiation traced yet	ProbeTraceView		尚未追踪到协商
+Choose capture interval:	MainWindow		选择采集间隔：
+Restore Factory Defaults	MainWindow		恢复出厂设置
+Export CSV	DriverTestView		导出 CSV
+Driver Frozen	MainWindow		驱动已冻结
+Enable MCP Server (Port 9847)	MainWindow		启用 MCP 服务器（端口 9847）
+Export Debug State…	MainWindow		导出调试状态…
+Preset	WebcamControlsView		预设
+Failed to create export file.	USBPacketView		无法创建导出文件。
+Refresh webcam list (Cmd+R)	MainWindow		刷新摄像头列表（Cmd+R）
+Preview active	MainWindow		预览进行中
+MCP Server stopped	MainWindow		MCP 服务器已停止
+Start Recording	MainWindow		开始录制
+MJPEG stream: %d clients connected	MainWindow		MJPEG 视频流：已连接 %d 个客户端
+Audio	MainWindow		音频
+Clear Reference	MainWindow		清除参考帧
+Testing	MainWindow		测试
+Export Report	DriverTestView		导出报告
+Face-tracking autofocus enabled.\n\n	MainWindow		人脸跟踪自动对焦已启用。\n\n
+Format	MainWindow		格式
+Save Buffer Now	MainWindow		立即保存缓冲
+No Video Signal	MainWindow		无视频信号
+No webcam selected.\nSelect a webcam first.	MainWindow		未选择摄像头。\n请先选择一个摄像头。
+Installed in Deskbar	MainWindow		已添加到 Deskbar
+USB Descriptors…	MainWindow		USB 描述符…
+Screenshot	MainWindow		截图
+Time-lapse stopped: %u frames captured	MainWindow		延时摄影已停止：已捕获 %u 帧
+No data	USBPacketView		无数据
+Syslog	MainWindow		系统日志
+Start the video preview first.	MainWindow		请先开始视频预览。
+New device detected (preview still active)	MainWindow		检测到新设备（预览仍在运行）
+Probe Trace	MainWindow		协商追踪
+Disabled	MainWindow		已禁用
+Please select a webcam first.	MainWindow		请先选择一个摄像头。
+Cancel	MainWindow		取消
+Stop	MainWindow		停止
+Selected: %s (preview disabled)	MainWindow		已选择：%s（预览已禁用）
+MJPEG stream at http://localhost:8080/	MainWindow		MJPEG 视频流位于 http://localhost:8080/
+Stopping capture (waiting for USB settle)...	MainWindow		正在停止采集（等待 USB 稳定）...
+Allow LAN Access	MainWindow		允许局域网访问
+Media Kit not available.	WebcamControlsView		Media Kit 不可用。
+Allow LAN Access to Stream (Insecure)	MainWindow		允许局域网访问视频流（不安全）
+OK	BubiCamApp		确定
+Toggle VU Meter	MainWindow		切换 VU 表
+Summary	USBPacketView		摘要
+No frame available to export	MainWindow		没有可导出的帧
+Failed to start capture: %s (0x%08x)	MainWindow		启动采集失败：%s (0x%08x)
+Expose Stream to LAN	MainWindow		将视频流暴露到局域网
+Extended (100 cycles)	DriverTestView		扩展（100 个周期）
+USB	MainWindow		USB
+disabled	MainWindow		已禁用
+Failed to start stream server	MainWindow		启动流服务器失败
+Failed to install in Deskbar	MainWindow		安装到 Deskbar 失败
+5 sec	MainWindow		5 秒
+Start Preview	MainWindow		开始预览
+Test stopped	DriverTestView		测试已停止
+Stopped: %s	MainWindow		已停止：%s
+USB bus failure detected - forcing emergency exit in 5 seconds	MainWindow		检测到 USB 总线故障 - 将在 5 秒后强制紧急退出
+Recording (with audio) to %s	MainWindow		正在录制（含音频）到 %s
+◉ Stream :%d (%s) · %d viewers	MainWindow		◉ 视频流 :%d (%s) · %d 位观看者
+Hot-plug: %d webcams found	MainWindow		热插拔：找到 %d 个摄像头
+Recording to %s	MainWindow		正在录制到 %s
+Raw frame exported: %s	MainWindow		原始帧已导出：%s
+Audio Warning	MainWindow		音频警告
+Start video preview (Cmd+S)	MainWindow		开始视频预览（Cmd+S）
+Stop Recording	MainWindow		停止录制
+Start Time-Lapse…	MainWindow		开始延时摄影…
+Collecting data: %.0f%%	DriverTestView		正在收集数据：%.0f%%
+No webcam selected	MainWindow		未选择摄像头
+About BubiCam…	MainWindow		关于 BubiCam…
+OK	USBPacketView		确定
+Simulate connect/disconnect cycles to test hot-plug robustness	DriverTestView		模拟连接/断开循环以测试热插拔稳定性
+Driver Info	MainWindow		驱动信息
+No controls available.\nSelect a webcam to see its controls.	WebcamControlsView		没有可用的控制项。\n请选择一个摄像头以查看其控制项。
+Error	USBPacketView		错误
+Buffer empty - enable buffer and capture first	MainWindow		缓冲区为空 - 请先启用缓冲并开始采集
+Center Crosshair	MainWindow		中心十字线
+Grid Style	MainWindow		网格样式
+Error: Invalid webcam selection	MainWindow		错误：无效的摄像头选择
+This binds the MJPEG stream to ALL network interfaces, so anyone on your local network can watch the webcam at http://<this-computer>:8080/ with no password.\n\nOnly enable this on a network you trust.	MainWindow		这会把 MJPEG 视频流绑定到所有网络接口，局域网内的任何人都可以通过 http://<本机>:8080/ 无密码观看摄像头。\n\n请仅在你信任的网络中启用。
+The webcam driver reads this setting only when its media node starts, so it takes effect after the media server restarts. Restart now?	MainWindow		摄像头驱动仅在其媒体节点启动时读取该设置，因此需要重启媒体服务器后才会生效。现在重启吗？
+Controls preset saved.	WebcamControlsView		控制预设已保存。
+Capture Reference Frame	MainWindow		捕获参考帧
+Record	MainWindow		录制
+Stop recording (Cmd+Shift+G)	MainWindow		停止录制（Cmd+Shift+G）
+No active webcam.\nStart the preview first.	MainWindow		没有活动的摄像头。\n请先开始预览。
+Show in Deskbar	MainWindow		显示在 Deskbar
+No active capture to export raw frame from	MainWindow		没有正在进行的采集，无法导出原始帧
+No device selected	DriverInfoView		未选择设备
+Layout reset to defaults	MainWindow		布局已重置为默认
+Export JSON	DriverTestView		导出 JSON
+Start	MainWindow		开始
+0 frames	MainWindow		0 帧
+Drag to Desktop	MainWindow		拖到桌面
+Could not locate the user settings directory.	MainWindow		找不到用户设置目录。
+Show Controls Panel	MainWindow		显示控制面板
+No frames received - possible USB bandwidth issue. Try a lower resolution.	MainWindow		未收到任何帧 - 可能是 USB 带宽问题。请尝试更低的分辨率。
+Removed from Deskbar	MainWindow		已从 Deskbar 移除
+Export complete	USBPacketView		导出完成
+A/B Compare Mode	MainWindow		A/B 对比模式
+Debug state exported	MainWindow		调试状态已导出
+Controls	MainWindow		控制
+Stop Time-Lapse	MainWindow		停止延时摄影
+Disconnected: %s	MainWindow		已断开：%s
+Remove from Deskbar	DeskbarReplicant		从 Deskbar 移除
+Resolution changed to %dx%d	MainWindow		分辨率已切换为 %dx%d
+Export Raw Frame	MainWindow		导出原始帧
+STEP DOWN	ProbeTraceView		已降级
+Screenshot saved	MainWindow		截图已保存
+Starting preview…	MainWindow		正在启动预览…
+Time-Lapse Interval	MainWindow		延时摄影间隔
+Screenshot saved:\n%s	MainWindow		截图已保存：\n%s
+Running: %.0f%% - Memory: %llu pages	DriverTestView		进行中：%.0f%% - 内存：%llu 页
+30 sec	MainWindow		30 秒
+Reset %d parameters to factory defaults.	MainWindow		已将 %d 个参数重置为出厂默认值。
+0 dropped	MainWindow		0 丢弃
+Error	DeskbarReplicant		错误
+Clear	ProbeTraceView		清除
+Reload	WebcamControlsView		重新加载
+Face-Tracking Autofocus (driver)	MainWindow		人脸跟踪自动对焦（驱动）
+REC: %u frames (%.1f s, %.1f MB)	MainWindow		录制：%u 帧（%.1f 秒，%.1f MB）
+Failed to export debug state	MainWindow		导出调试状态失败
+Debug state exported to:\n%s	MainWindow		调试状态已导出到：\n%s
+Progress	DriverTestView		进度
+Time-lapse started (every %d sec) to %s	MainWindow		延时摄影已开始（每 %d 秒）到 %s
+Cycle %d/%d	DriverTestView		周期 %d/%d
+Reset Layout	MainWindow		重置布局
+Driver Tests…	MainWindow		驱动测试…
+Driver Tests	DriverTestView		驱动测试
+Restarting media services...	MainWindow		正在重启媒体服务...
+Drag the handle to the Desktop (enable Show Replicants in Deskbar first)	MainWindow		将手柄拖到桌面（请先在 Deskbar 中启用显示 Replicants）
+Clear Syslog	MainWindow		清除系统日志
+Floating preview closed	MainWindow		浮动预览已关闭
+Hot-plug: %d webcam found	MainWindow		热插拔：找到 %d 个摄像头
+Selected: %s (stopped)	MainWindow		已选择：%s（已停止）
+Failed to export raw frame	MainWindow		导出原始帧失败
+Circular Buffer (10 sec)	MainWindow		环形缓冲（10 秒）
+MJPEG stream: %d client connected	MainWindow		MJPEG 视频流：已连接 %d 个客户端
+◉ Stream :%d (%s)	MainWindow		◉ 视频流 :%d (%s)
+Face-tracking autofocus disabled.\n\n	MainWindow		人脸跟踪自动对焦已禁用。\n\n
+Recovered with previous resolution	MainWindow		已使用之前的分辨率恢复
+Refresh	MainWindow		刷新
+LAN	MainWindow		局域网
+enabled	MainWindow		已启用
+Stop Preview	MainWindow		停止预览
+local	MainWindow		本机
+Device change detected, refreshing...	MainWindow		检测到设备变化，正在刷新...
+MCP Server running on port 9847	MainWindow		MCP 服务器正在端口 9847 上运行
+Fullscreen video - press Escape to exit	MainWindow		全屏视频 - 按 Esc 退出
+Fullscreen exited	MainWindow		已退出全屏
+Resolution change failed. Select webcam again.	MainWindow		分辨率切换失败。请重新选择摄像头。
+Include resolution changes	DriverTestView		包含分辨率切换
+Enable Audio	MainWindow		启用音频
+Fullscreen	MainWindow		全屏
 Recording Codec	MainWindow		录制编解码器
+Reset Zoom	MainWindow		重置缩放
+streaming candidate	ProbeTraceView		可用于推流
+Testing %dx%d %s	DriverTestView		正在测试 %dx%d %s
+OK	MainWindow		确定
+No video frame available.\nStart the preview first.	MainWindow		没有可用的视频帧。\n请先开始预览。
+Filters	MainWindow		滤镜
+Uncompressed RGB32	MainWindow		未压缩 RGB32
+Export test results as CSV for spreadsheet analysis	DriverTestView		将测试结果导出为 CSV 以便表格分析
+Streaming (%.1f fps)	DeskbarReplicant		正在推流（%.1f fps）
+Quit	MainWindow		退出
+Stop MJPEG Stream (Port 8080)	MainWindow		停止 MJPEG 视频流（端口 8080）
+Restart Media Services	MainWindow		重启媒体服务
+Failed to start MCP Server	MainWindow		启动 MCP 服务器失败
+Toggle Grid Overlay	MainWindow		切换网格叠加
+Webcam	MainWindow		摄像头
+Driver info exported	MainWindow		驱动信息已导出
+No webcam selected.	WebcamControlsView		未选择摄像头。
+BubiCam - Webcam Driver Tester	MainWindow		BubiCam - 摄像头驱动测试工具
+OK	WebcamControlsView		确定
+Ready	DriverTestView		就绪
+Disable MCP Server (Port 9847)	MainWindow		禁用 MCP 服务器（端口 9847）
+No video frames have been received from the webcam.\n\nThis is likely caused by insufficient USB bandwidth.\nThe driver may have selected a transfer mode that is\ntoo slow for the current resolution.\n\nCheck the syslog for 'WaitFrame TIMEOUT' messages.\n\n	MainWindow		未从摄像头收到任何视频帧。\n\n这很可能是 USB 带宽不足导致的。\n驱动可能选择了对当前分辨率而言\n过慢的传输模式。\n\n请在系统日志中查找 'WaitFrame TIMEOUT' 消息。\n\n
+Stop Rec	MainWindow		停止录制
+%u frames	MainWindow		%u 帧
+Memory Test	DriverTestView		内存测试
+Filter Syslog Noise	MainWindow		过滤系统日志噪声
+Force Stop (Driver Frozen)	MainWindow		强制停止（驱动冻结）
+Generate diagnostic report for bug reports	DriverTestView		生成用于错误报告的诊断报告
+Stop video preview (Cmd+T)	MainWindow		停止视频预览（Cmd+T）
+Suggested fixes:\n  - Select a lower resolution from the Format menu\n  - Disconnect other USB devices\n  - Use a different USB port	MainWindow		建议的解决方法：\n  - 在“格式”菜单中选择更低的分辨率\n  - 断开其他 USB 设备\n  - 换用其他 USB 端口
+File	MainWindow		文件
+BubiCam %version% - Webcam Driver Tester\n\nA tool for testing USB webcam drivers on Haiku OS.\n\nFeatures:\n• Live preview, recording and screenshots\n• Driver tests, UVC probe trace and USB descriptors\n• MJPEG streaming and virtual webcam\n• Filtered syslog monitor and audio VU meter\n\nCopyright © 2024-2026 BubiCam Contributors\nMIT License	BubiCamApp		BubiCam %version% - 摄像头驱动测试工具\n\n用于在 Haiku OS 上测试 USB 摄像头驱动的工具。\n\n功能：\n• 实时预览、录制与截图\n• 驱动测试、UVC 协商追踪与 USB 描述符\n• MJPEG 流媒体与虚拟摄像头\n• 带过滤的系统日志监视器与音频 VU 表\n\nCopyright © 2024-2026 BubiCam Contributors\nMIT 许可证
+Tools	MainWindow		工具
+Recording (%.1f fps)	DeskbarReplicant		录制中（%.1f fps）
+Waiting for media services...	MainWindow		正在等待媒体服务...
+No webcams found	MainWindow		未找到摄像头
+Lock AWB	WebcamControlsView		锁定自动白平衡
+1 sec	MainWindow		1 秒
+No negotiation traced yet - start a preview, then Rescan	ProbeTraceView		尚未追踪到协商 - 请先开始预览，然后重新扫描
+Failed to save screenshot:\n%s	MainWindow		保存截图失败：\n%s
+Format Benchmark	DriverTestView		格式基准测试
+Floating Preview	MainWindow		浮动预览
+Filter '%s': %s	MainWindow		滤镜 '%s'：%s
+Auto-stopped: USB transfer failures (>80% packet loss). Try a lower resolution or different USB port.	MainWindow		已自动停止：USB 传输失败（丢包率 >80%）。请尝试更低的分辨率或其他 USB 端口。
+Webcam Blocked	MainWindow		摄像头被占用
+Frame Rate / Drops	DriverTestView		帧率 / 丢帧
+Export test results as structured JSON	DriverTestView		将测试结果导出为结构化 JSON
+Failed to export:\n%s	MainWindow		导出失败：\n%s
+Webcam not active.\nStart preview to see controls.	WebcamControlsView		摄像头未启用。\n开始预览以查看控制项。
+Later	MainWindow		稍后
+Cycle Test	DriverTestView		周期测试
+Cycle %d/%d: connecting…	DriverTestView		周期 %d/%d：正在连接…
+Pixel Inspector	MainWindow		像素检查器
+Preview force-stopped (driver was frozen)	MainWindow		已强制停止预览（驱动曾冻结）
+Restart	MainWindow		重启
+Take Screenshot	MainWindow		截取屏幕
+Could not write the driver settings file.	MainWindow		无法写入驱动设置文件。
+Stress Test	DriverTestView		压力测试
+Refresh	USBPacketView		刷新
+Circular buffer disabled	MainWindow		环形缓冲已禁用
+Control	MainWindow		控制
+Test failed	DriverTestView		测试未通过
+Motion JPEG	MainWindow		Motion JPEG
+Toggle Histogram	MainWindow		切换直方图
+Check for memory leaks during extended capture	DriverTestView		检查长时间采集期间的内存泄漏
+Compare performance across all formats	DriverTestView		比较所有格式的性能
+The webcam driver appears to be frozen.\n\nNo video frames have been received for several seconds.\n\nUse Control → Force Stop to safely stop the preview,\nor close the application (it will exit cleanly).	MainWindow		摄像头驱动似乎已冻结。\n\n已有数秒未收到任何视频帧。\n\n请使用“控制 → 强制停止”安全地停止预览，\n或关闭本应用（会正常退出）。
+Open BubiCam	DeskbarReplicant		打开 BubiCam
+Descriptors	USBPacketView		描述符
+Failed to save buffer	MainWindow		保存缓冲失败
+Recording codec: Uncompressed RGB32	MainWindow		录制编解码器：未压缩 RGB32
+Reference frame captured for A/B comparison	MainWindow		已捕获用于 A/B 对比的参考帧
+Rescan	ProbeTraceView		重新扫描
+Mic Level	MainWindow		麦克风电平
+Export…	USBPacketView		导出…
+Save Preset	WebcamControlsView		保存预设
+negotiating	ProbeTraceView		正在协商
+Reference frame cleared	MainWindow		参考帧已清除
+Lock AE	WebcamControlsView		锁定自动曝光
+Select a webcam from the menu	MainWindow		从菜单中选择摄像头
+Video	MainWindow		视频
+Copy Hex	USBPacketView		复制十六进制
+Reset	WebcamControlsView		重置
+Changing to %dx%d...	MainWindow		正在切换到 %dx%d...
+Audio disabled, preview restarted	MainWindow		音频已禁用，预览已重启
+Stop Test	DriverTestView		停止测试
+Audio source changed, preview restarted	MainWindow		音频源已更改，预览已重启
+Both	MainWindow		两者
+MCP Server running on port %d	MainWindow		MCP 服务器正在端口 %d 上运行

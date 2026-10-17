@@ -18,6 +18,10 @@
 #include <FindDirectory.h>
 #include <Directory.h>
 #include <Alert.h>
+#include <Catalog.h>
+
+#undef B_TRANSLATION_CONTEXT
+#define B_TRANSLATION_CONTEXT "WebcamControlsView"
 
 #include <stdio.h>
 
@@ -42,33 +46,34 @@ WebcamControlsView::WebcamControlsView(const char* name)
 	fControlsContainer->SetLayout(new BGroupLayout(B_VERTICAL, B_USE_SMALL_SPACING));
 
 	fNoControlsLabel = new BStringView("noControls",
-		"No controls available.\nSelect a webcam to see its controls.");
+		B_TRANSLATE("No controls available.\n"
+			"Select a webcam to see its controls."));
 	fNoControlsLabel->SetAlignment(B_ALIGN_CENTER);
 
 	// "Load Controls" bar - shown when device selected but controls not loaded
 	fLoadBar = BLayoutBuilder::Group<>(B_VERTICAL, B_USE_SMALL_SPACING)
-		.Add(new BButton("refreshButton", "Load Controls",
+		.Add(new BButton("refreshButton", B_TRANSLATE("Load Controls"),
 			new BMessage(MSG_CONTROL_REFRESH)))
 		.View();
 
 	// Action button bar - shown only when controls are loaded
 	fButtonBar = BLayoutBuilder::Group<>(B_VERTICAL, B_USE_HALF_ITEM_SPACING)
 		.AddGroup(B_HORIZONTAL, B_USE_HALF_ITEM_SPACING)
-			.Add(new BButton("lockAE", "Lock AE",
+			.Add(new BButton("lockAE", B_TRANSLATE("Lock AE"),
 				new BMessage(MSG_LOCK_AE)))
-			.Add(new BButton("lockAWB", "Lock AWB",
+			.Add(new BButton("lockAWB", B_TRANSLATE("Lock AWB"),
 				new BMessage(MSG_LOCK_AWB)))
 		.End()
 		.AddGroup(B_HORIZONTAL, B_USE_HALF_ITEM_SPACING)
-			.Add(new BButton("resetButton", "Reset",
+			.Add(new BButton("resetButton", B_TRANSLATE("Reset"),
 				new BMessage(MSG_CONTROL_RESET)))
-			.Add(new BButton("refreshButton2", "Reload",
+			.Add(new BButton("refreshButton2", B_TRANSLATE("Reload"),
 				new BMessage(MSG_CONTROL_REFRESH)))
 		.End()
 		.AddGroup(B_HORIZONTAL, B_USE_HALF_ITEM_SPACING)
-			.Add(new BButton("savePreset", "Save Preset",
+			.Add(new BButton("savePreset", B_TRANSLATE("Save Preset"),
 				new BMessage(MSG_PRESET_SAVE)))
-			.Add(new BButton("loadPreset", "Load Preset",
+			.Add(new BButton("loadPreset", B_TRANSLATE("Load Preset"),
 				new BMessage(MSG_PRESET_LOAD)))
 		.End()
 		.View();
@@ -202,8 +207,8 @@ WebcamControlsView::MessageReceived(BMessage* message)
 				path.Append(name);
 				status_t status = SavePreset(path.Path());
 				if (status == B_OK) {
-					BAlert* alert = new BAlert("Preset",
-						"Controls preset saved.", "OK");
+					BAlert* alert = new BAlert(B_TRANSLATE("Preset"),
+						B_TRANSLATE("Controls preset saved."), B_TRANSLATE("OK"));
 					alert->Go(NULL);
 				}
 			}
@@ -217,8 +222,8 @@ WebcamControlsView::MessageReceived(BMessage* message)
 				BPath path(&ref);
 				status_t status = LoadPreset(path.Path());
 				if (status == B_OK) {
-					BAlert* alert = new BAlert("Preset",
-						"Controls preset loaded.", "OK");
+					BAlert* alert = new BAlert(B_TRANSLATE("Preset"),
+						B_TRANSLATE("Controls preset loaded."), B_TRANSLATE("OK"));
 					alert->Go(NULL);
 				}
 			}
@@ -278,21 +283,22 @@ WebcamControlsView::_BuildControls()
 	_ClearControls();
 
 	if (fDevice == NULL) {
-		fNoControlsLabel->SetText("No webcam selected.");
+		fNoControlsLabel->SetText(B_TRANSLATE("No webcam selected."));
 		_UpdateButtonVisibility();
 		return;
 	}
 
 	// Check if the node is instantiated - required for GetParameterWebFor
 	if (!fDevice->IsNodeInstantiated()) {
-		fNoControlsLabel->SetText("Webcam not active.\nStart preview to see controls.");
+		fNoControlsLabel->SetText(B_TRANSLATE("Webcam not active.\n"
+			"Start preview to see controls."));
 		_UpdateButtonVisibility();
 		return;
 	}
 
 	BMediaRoster* roster = BMediaRoster::Roster();
 	if (roster == NULL) {
-		fNoControlsLabel->SetText("Media Kit not available.");
+		fNoControlsLabel->SetText(B_TRANSLATE("Media Kit not available."));
 		_UpdateButtonVisibility();
 		return;
 	}
@@ -412,7 +418,7 @@ WebcamControlsView::_BuildControls()
 		delete web;
 
 		if (fControls.CountItems() == 0) {
-			fNoControlsLabel->SetText("No adjustable parameters found.");
+			fNoControlsLabel->SetText(B_TRANSLATE("No adjustable parameters found."));
 			fNoControlsLabel->Show();
 		} else {
 			fNoControlsLabel->Hide();

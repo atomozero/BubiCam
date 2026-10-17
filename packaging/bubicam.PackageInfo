@@ -1,7 +1,8 @@
 # Template for the hpkg built by "make package".
 # @VERSION@ / @REVISION@ are substituted from PACKAGE_VERSION / PACKAGE_REVISION
-# in the top-level Makefile. Keep PACKAGE_VERSION in sync with app_version in
-# resources/BubiCam.rdef.
+# in the top-level Makefile, which is the single place the version is written:
+# the app_version resource and the version the app reports are generated from
+# it too.
 
 name			bubicam
 version			@VERSION@-@REVISION@
