@@ -1,25 +1,26 @@
-1	English	application/x-vnd.BubiCam	1
-File	MainWindow		File
-About BubiCam…	MainWindow		About BubiCam…
-Take Screenshot	MainWindow		Take Screenshot
-Start Recording	MainWindow		Start Recording
-Stop Recording	MainWindow		Stop Recording
-Export Info as Text…	MainWindow		Export Info as Text…
+1	English	application/x-vnd.BubiCam	914899162
 Export Info as JSON…	MainWindow		Export Info as JSON…
-Quit	MainWindow		Quit
-Webcam	MainWindow		Webcam
-Refresh Devices	MainWindow		Refresh Devices
-Format	MainWindow		Format
-Control	MainWindow		Control
-Start Preview	MainWindow		Start Preview
-Stop Preview	MainWindow		Stop Preview
-Force Stop (Driver Frozen)	MainWindow		Force Stop (Driver Frozen)
-Reconnect	MainWindow		Reconnect
+About BubiCam…	MainWindow		About BubiCam…
+Recording Codec	MainWindow		Recording Codec
 Show Controls Panel	MainWindow		Show Controls Panel
-Restore Factory Defaults	MainWindow		Restore Factory Defaults
-Auto-start Preview on Launch	MainWindow		Auto-start Preview on Launch
-Audio	MainWindow		Audio
+Format	MainWindow		Format
+Force Stop (Driver Frozen)	MainWindow		Force Stop (Driver Frozen)
+Start Preview	MainWindow		Start Preview
+Take Screenshot	MainWindow		Take Screenshot
+File	MainWindow		File
 Tools	MainWindow		Tools
-No webcams found	MainWindow		No webcams found
-No webcams detected	MainWindow		No webcams detected
+Reconnect	MainWindow		Reconnect
 Select a webcam from the menu	MainWindow		Select a webcam from the menu
+Auto-start Preview on Launch	MainWindow		Auto-start Preview on Launch
+Stop Preview	MainWindow		Stop Preview
+No webcams detected	MainWindow		No webcams detected
+Control	MainWindow		Control
+Refresh Devices	MainWindow		Refresh Devices
+No webcams found	MainWindow		No webcams found
+Start Recording	MainWindow		Start Recording
+Quit	MainWindow		Quit
+Restore Factory Defaults	MainWindow		Restore Factory Defaults
+Audio	MainWindow		Audio
+Export Info as Text…	MainWindow		Export Info as Text…
+Webcam	MainWindow		Webcam
+Stop Recording	MainWindow		Stop Recording

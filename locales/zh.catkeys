@@ -1,4 +1,4 @@
-1	Chinese	application/x-vnd.BubiCam	1
+1	Chinese	application/x-vnd.BubiCam	914899162
 File	MainWindow		文件
 About BubiCam…	MainWindow		关于 BubiCam…
 Take Screenshot	MainWindow		截取屏幕
@@ -23,3 +23,4 @@ Tools	MainWindow		工具
 No webcams found	MainWindow		未找到摄像头
 No webcams detected	MainWindow		未检测到摄像头
 Select a webcam from the menu	MainWindow		从菜单中选择摄像头
+Recording Codec	MainWindow		录制编解码器

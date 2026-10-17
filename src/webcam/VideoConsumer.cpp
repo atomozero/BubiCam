@@ -154,7 +154,7 @@ VideoConsumer::GetCurrentFrame() const
 		return NULL;
 	}
 
-	ssize_t bytes = fDisplayBitmap->BitsLength();
+	size_t bytes = fDisplayBitmap->BitsLength();
 	if (copy->BitsLength() < bytes)
 		bytes = copy->BitsLength();
 	memcpy(copy->Bits(), fDisplayBitmap->Bits(), bytes);
@@ -1590,7 +1590,7 @@ VideoConsumer::_SendFrameToTarget(BBitmap* bitmap)
 		return;
 	}
 
-	ssize_t bytes = bitmap->BitsLength();
+	size_t bytes = bitmap->BitsLength();
 	if (copy->BitsLength() < bytes)
 		bytes = copy->BitsLength();
 	memcpy(copy->Bits(), bitmap->Bits(), bytes);

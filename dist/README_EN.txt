@@ -59,6 +59,7 @@ MAIN INTERFACE
   |   - A/B compare           |   - Driver Test (stress, latency)    |
   |   - grid overlay          |   - USB Packet inspector             |
   |   - fullscreen (Enter)    |   - Syslog (regex filter)            |
+  |                           |   - Probe Trace (negotiation)        |
   |                           |                                      |
   +------------------------------------------------------------------+
   |  VU Meter L/R                                                    |
@@ -80,6 +81,7 @@ VIDEO
   - Grid overlay (rule of thirds, crosshair)
   - Fullscreen mode (Enter)
   - Always-on-top floating preview
+  - Automatic resolution fallback when USB bandwidth is insufficient
 
 RECORDING
   - AVI Motion JPEG video with audio track
@@ -102,9 +104,12 @@ DRIVER TESTING
 
 DEVICE INFO
   - Driver name, version, USB descriptor parsing (UVC)
+  - UVC Probe/Commit trace: per resolution it shows payload,
+    USB alternate, negotiated bandwidth and a verdict
   - Syslog monitor with regex filter
   - USB packet inspector with hex dump
   - Webcam controls via BParameterWeb + presets
+  - Face-tracking autofocus (UVC face detection)
 
 INTEGRATION
   - MCP server on port 9847 (for Claude Code, localhost only)
@@ -181,7 +186,7 @@ SYSTEM REQUIREMENTS
 
 ================================================================================
 
-Version:       2.0
+Version:       2.1
 License:       MIT License
 Repository:    https://github.com/atomozero/BubiCam
 

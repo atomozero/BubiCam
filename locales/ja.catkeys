@@ -1,4 +1,4 @@
-1	Japanese	application/x-vnd.BubiCam	1
+1	Japanese	application/x-vnd.BubiCam	914899162
 File	MainWindow		ファイル
 About BubiCam…	MainWindow		BubiCam について…
 Take Screenshot	MainWindow		スクリーンショット撮影
@@ -23,3 +23,4 @@ Tools	MainWindow		ツール
 No webcams found	MainWindow		ウェブカメラが見つかりません
 No webcams detected	MainWindow		ウェブカメラが検出されません
 Select a webcam from the menu	MainWindow		メニューからウェブカメラを選択
+Recording Codec	MainWindow		録画コーデック

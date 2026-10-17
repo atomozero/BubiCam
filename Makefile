@@ -60,4 +60,62 @@ LINKER_FLAGS = -Wl,-rpath,'$$ORIGIN/../lib/libwebcam/objects.x86_64-cc13-release
 
 DRIVER_PATH =
 
+# "make install" drops the app and its library into the writable non-packaged
+# hierarchy (~/config/apps is read-only packagefs). Install the hpkg built by
+# "make package" for a system-wide install instead.
+INSTALL_DIR = $(shell finddir B_USER_NONPACKAGED_DIRECTORY)/apps/BubiCam
+
 include $(BUILDHOME)/etc/makefile-engine
+
+# --- libwebcam.so ------------------------------------------------------------
+# libwebcam.so is a separate makefile-engine project. Recurse into it so a
+# plain "make" can never link the app against a stale library; the sub-make is
+# a no-op when nothing there changed.
+LIBWEBCAM := lib/libwebcam/objects.x86_64-cc13-release/libwebcam.so
+
+.PHONY: libwebcam package
+
+libwebcam:
+	@$(MAKE) --no-print-directory -C lib/libwebcam
+
+$(LIBWEBCAM): libwebcam
+
+$(TARGET): $(LIBWEBCAM)
+
+# The engine's install rule copies only the executable; libwebcam.so has to
+# land next to it for the $ORIGIN rpath to find it, and the locale catalogs
+# have to be installed separately (a relink would drop bound-in resources).
+install :: default
+	copyattr --data $(LIBWEBCAM) "$(INSTALL_DIR)"/libwebcam.so
+	@mkdir -p "$(CATALOGS_DIR)"
+	@$(MAKE) --no-print-directory catalogsinstall
+
+# --- hpkg --------------------------------------------------------------------
+# "make package" builds the binaries, binds the locale catalogs into the
+# executable's resources and produces the release hpkg from
+# packaging/bubicam.PackageInfo. Keep PACKAGE_VERSION in sync with app_version
+# in resources/BubiCam.rdef.
+PACKAGE_VERSION  = 2.1.0
+PACKAGE_REVISION = 1
+PACKAGE_ARCH     = x86_64
+PACKAGE_FILE     = bubicam-$(PACKAGE_VERSION)-$(PACKAGE_REVISION)-$(PACKAGE_ARCH).hpkg
+PACKAGE_STAGE    = $(OBJ_DIR)/package
+
+package: default
+	@$(MAKE) --no-print-directory bindcatalogs
+	rm -rf "$(PACKAGE_STAGE)"
+	mkdir -p "$(PACKAGE_STAGE)/apps/BubiCam"
+	mkdir -p "$(PACKAGE_STAGE)/data/deskbar/menu/Applications"
+	mkdir -p "$(PACKAGE_STAGE)/documentation/packages/bubicam"
+	copyattr --data $(TARGET) "$(PACKAGE_STAGE)/apps/BubiCam/BubiCam"
+	copyattr --data $(LIBWEBCAM) "$(PACKAGE_STAGE)/apps/BubiCam/libwebcam.so"
+	ln -sfn ../../../../apps/BubiCam/BubiCam \
+		"$(PACKAGE_STAGE)/data/deskbar/menu/Applications/BubiCam"
+	cp dist/README.txt dist/README_EN.txt \
+		"$(PACKAGE_STAGE)/documentation/packages/bubicam/"
+	sed -e 's/@VERSION@/$(PACKAGE_VERSION)/g' \
+		-e 's/@REVISION@/$(PACKAGE_REVISION)/g' \
+		packaging/bubicam.PackageInfo > "$(PACKAGE_STAGE)/.PackageInfo"
+	rm -f "$(PACKAGE_FILE)"
+	package create -C "$(PACKAGE_STAGE)" "$(CURDIR)/$(PACKAGE_FILE)"
+	@echo "--> $(PACKAGE_FILE)"

@@ -1,0 +1,28 @@
+# Template for the hpkg built by "make package".
+# @VERSION@ / @REVISION@ are substituted from PACKAGE_VERSION / PACKAGE_REVISION
+# in the top-level Makefile. Keep PACKAGE_VERSION in sync with app_version in
+# resources/BubiCam.rdef.
+
+name			bubicam
+version			@VERSION@-@REVISION@
+architecture	x86_64
+summary			"Native webcam driver tester for Haiku"
+description		"BubiCam previews, records, and stress-tests USB webcams: live preview with stats, UVC probe/commit tracer, driver test suite, AVI recording, MJPEG streaming, and a filtered syslog monitor."
+packager		"atomozero <atomozero@proton.me>"
+vendor			"atomozero"
+copyrights {
+	"2024-2026 BubiCam Contributors"
+}
+licenses {
+	"MIT"
+}
+urls {
+	"https://github.com/atomozero/BubiCam"
+}
+provides {
+	bubicam = @VERSION@
+}
+requires {
+	haiku >= r1~beta5
+	lib:libjpeg
+}

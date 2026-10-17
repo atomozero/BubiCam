@@ -140,7 +140,11 @@ WebcamRoster::EnumerateDevices()
 		LOG_ERROR("Failed to allocate dormant node array");
 		return B_NO_MEMORY;
 	}
-	memset(dormantNodes, 0, sizeof(dormant_node_info) * kMaxNodes);
+	// (cast to void* so GCC doesn't warn about memset on a non-trivial type:
+	// the Media Kit fills these entries through its C API, byte-zeroing is
+	// exactly what we want here)
+	memset(static_cast<void*>(dormantNodes), 0,
+		sizeof(dormant_node_info) * kMaxNodes);
 	int32 dormantCount = kMaxNodes;
 
 	// Get video producer nodes
@@ -152,7 +156,8 @@ WebcamRoster::EnumerateDevices()
 
 	if (status != B_OK || dormantCount == 0) {
 		// Retry with just B_BUFFER_PRODUCER
-		memset(dormantNodes, 0, sizeof(dormant_node_info) * kMaxNodes);
+		memset(static_cast<void*>(dormantNodes), 0,
+			sizeof(dormant_node_info) * kMaxNodes);
 		dormantCount = kMaxNodes;
 		status = roster->GetDormantNodes(dormantNodes, &dormantCount,
 			NULL, NULL, NULL, B_BUFFER_PRODUCER, 0);

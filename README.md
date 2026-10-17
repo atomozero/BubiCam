@@ -7,6 +7,19 @@ Native webcam tester for Haiku OS: preview, record, and stress-test USB webcams 
 If BubiCam saves you time, consider supporting development: [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-atomozero-yellow?logo=buymeacoffee)](https://buymeacoffee.com/atomozero)
 
 
+## Install
+
+Grab `bubicam-2.1.0-1-x86_64.hpkg` from the [latest release](https://github.com/atomozero/BubiCam/releases/latest)
+and double-click it in Tracker, or from a Terminal:
+
+```
+pkgman install bubicam-2.1.0-1-x86_64.hpkg
+```
+
+It needs Haiku R1/beta5 or newer (x86_64) and installs BubiCam into
+`/boot/system/apps/BubiCam`, with an entry in the Deskbar's Applications menu.
+To build from source instead, see [Build](#build).
+
 ## Features
 
 * Live video preview with FPS, frame count, and drop stats
@@ -20,6 +33,7 @@ If BubiCam saves you time, consider supporting development: [![Buy Me A Coffee](
 * Face-tracking autofocus toggle that enables the driver's UVC face detection to steer autofocus and exposure onto the detected face
 * Export test results and diagnostic reports as CSV or JSON
 * Driver/USB device info, UVC descriptor parsing, and a filtered syslog monitor
+* Probe Trace tab: what the driver actually negotiates for each resolution (payload size, USB alternate setting, bandwidth) with a pass/fail verdict
 * MJPEG HTTP streaming (localhost by default; opt-in "Allow LAN Access" in Tools), Deskbar and Desktop replicants, and a virtual webcam for other apps
 * MCP server (port 9847, localhost only) for Claude Code integration and `hey` scripting support
 * Headless command-line mode, system theme support, and localization (EN, IT, DE, ZH, JA)
@@ -63,11 +77,20 @@ Requires Haiku with GCC and standard system libraries (`libbe`, `libmedia`,
 
 ```
 make               # build the app and libwebcam.so
-make install       # install to ~/config/apps/
+make package       # build the distributable hpkg
+make install       # install to ~/config/non-packaged/apps/BubiCam/
 make clean && make # clean rebuild
 ```
 
-Or copy `objects.x86_64-cc13-release/BubiCam` to `~/config/apps/`.
+`make` recurses into `lib/libwebcam`, so the app always links against a freshly
+built `libwebcam.so`. `make package` additionally binds the locale catalogs into
+the executable and writes `bubicam-<version>-<revision>-x86_64.hpkg` from
+`packaging/bubicam.PackageInfo`.
+
+If you copy the binary somewhere by hand, copy `libwebcam.so` next to it:
+the executable looks for the library in its own directory. Note that
+`~/config/apps` is read-only packagefs — use `~/config/non-packaged/apps` or
+install the hpkg.
 
 ## Troubleshooting
 

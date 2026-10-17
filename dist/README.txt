@@ -60,6 +60,7 @@ INTERFACCIA PRINCIPALE
   |   - A/B compare           |   - Driver Test (stress, latenza)    |
   |   - griglia overlay       |   - Ispettore pacchetti USB          |
   |   - fullscreen (Invio)    |   - Syslog (filtri regex)            |
+  |                           |   - Probe Trace (negoziazione)       |
   |                           |                                      |
   +------------------------------------------------------------------+
   |  VU Meter L/R                                                    |
@@ -81,6 +82,7 @@ VIDEO
   - Griglia overlay (regola dei terzi, mirino)
   - Modalita' fullscreen (Invio)
   - Anteprima floating sempre in primo piano
+  - Fallback automatico di risoluzione quando la banda USB non basta
 
 REGISTRAZIONE
   - Video AVI Motion JPEG con traccia audio
@@ -103,9 +105,12 @@ TESTING DRIVER
 
 INFO DISPOSITIVO
   - Nome driver, versione, parsing descrittori USB (UVC)
+  - Traccia Probe/Commit UVC: per ogni risoluzione mostra payload,
+    alternate USB, banda negoziata e un verdetto
   - Monitor syslog con filtro regex
   - Ispettore pacchetti USB con hex dump
   - Controlli webcam via BParameterWeb + preset
+  - Autofocus con face tracking (UVC face detection)
 
 INTEGRAZIONE
   - Server MCP su porta 9847 (per Claude Code, solo localhost)
@@ -182,7 +187,7 @@ REQUISITI DI SISTEMA
 
 ================================================================================
 
-Versione:      2.0
+Versione:      2.1
 Licenza:       MIT License
 Repository:    https://github.com/atomozero/BubiCam
 

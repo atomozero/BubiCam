@@ -6,6 +6,7 @@ objects.x86_64-*/
 
 # Release packages
 *.zip
+*.hpkg
 release/
 
 # IDE / tooling

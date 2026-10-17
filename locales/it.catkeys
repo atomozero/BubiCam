@@ -1,4 +1,4 @@
-1	Italian	application/x-vnd.BubiCam	1
+1	Italian	application/x-vnd.BubiCam	914899162
 File	MainWindow		File
 About BubiCam…	MainWindow		Informazioni su BubiCam…
 Take Screenshot	MainWindow		Cattura schermata
@@ -23,3 +23,4 @@ Tools	MainWindow		Strumenti
 No webcams found	MainWindow		Nessuna webcam trovata
 No webcams detected	MainWindow		Nessuna webcam rilevata
 Select a webcam from the menu	MainWindow		Seleziona una webcam dal menu
+Recording Codec	MainWindow		Codec di registrazione

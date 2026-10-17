@@ -1,4 +1,4 @@
-1	German	application/x-vnd.BubiCam	1
+1	German	application/x-vnd.BubiCam	914899162
 File	MainWindow		Datei
 About BubiCam…	MainWindow		Über BubiCam…
 Take Screenshot	MainWindow		Bildschirmfoto aufnehmen
@@ -23,3 +23,4 @@ Tools	MainWindow		Werkzeuge
 No webcams found	MainWindow		Keine Webcams gefunden
 No webcams detected	MainWindow		Keine Webcams erkannt
 Select a webcam from the menu	MainWindow		Webcam aus dem Menü auswählen
+Recording Codec	MainWindow		Aufnahme-Codec

@@ -2,8 +2,8 @@
 
 Documento di pianificazione e stato delle funzionalità di BubiCam.
 
-**Versione attuale:** 2.0
-**Ultimo aggiornamento:** 2026-07-01
+**Versione attuale:** 2.1
+**Ultimo aggiornamento:** 2026-10-17
 **Stato:** In sviluppo attivo
 
 ---
@@ -42,6 +42,7 @@ Documento di pianificazione e stato delle funzionalità di BubiCam.
 | [x] | Heatmap drop frame | `DropFrameGraphView`: timeline FPS + drop markers |
 | [x] | Cycle test | Test connect/disconnect hot-plug con timing variabili (100ms-2s) |
 | [x] | Export risultati | CSV e JSON con timestamp per analisi cross-session |
+| [x] | Traccia Probe/Commit UVC | `ProbeTraceView`: payload, alternate USB, banda e verdetto per risoluzione |
 
 ---
 
@@ -74,6 +75,7 @@ Documento di pianificazione e stato delle funzionalità di BubiCam.
 | [x] | Conversione B_GRAY8 | Per webcam monocromatiche UVC |
 | [x] | Raw frame export | Dump diretto buffer per debug driver |
 | [x] | Info formato dettagliato | Bits/pixel, stride, planes nel pannello |
+| [x] | Fallback risoluzione per banda | Suggerisce una risoluzione inferiore quando la banda USB negoziata non basta (solo avviso, non cambia da sé) |
 
 ---
 
@@ -84,7 +86,7 @@ Documento di pianificazione e stato delle funzionalità di BubiCam.
 | [x] | Preset salvataggio | File .bcpreset in `~/config/settings/BubiCam/presets/` |
 | [x] | Auto-exposure lock | Toggle Lock AE |
 | [x] | White balance lock | Toggle Lock AWB |
-| [-] | Face detection | Non disponibile su Haiku |
+| [x] | Face detection | Toggle "Face-Tracking Autofocus": abilita la face detection UVC del driver per guidare autofocus ed esposizione |
 | [x] | PTZ controls | Supportato via `BParameterWeb` generico |
 | [x] | Reset to defaults | Ripristina valori iniziali dal driver |
 | [x] | Controlli rapidi | Brightness/contrast primi nel pannello |
@@ -160,12 +162,19 @@ Documento di pianificazione e stato delle funzionalità di BubiCam.
 - [x] MCP server, replicant, streaming HTTP
 - [x] Stability hardening completo
 
-### v2.1 (future)
+### v2.1 (rilasciata)
+- [x] Tab Probe Trace: negoziazione probe/commit per risoluzione con verdetto
+- [x] Fallback di risoluzione bandwidth-aware (solo avviso informativo)
+- [x] Toggle Face-Tracking Autofocus (face detection UVC del driver)
+- [x] Pacchetto hpkg allegato alla release GitHub
+
+### v2.2 (future)
 - [ ] H.264 decode (in attesa di port FFmpeg su Haiku)
 - [ ] Remote control via REST API
 - [ ] Snapshot scheduler con cron-style
+- [ ] Completare la localizzazione (i catkeys coprono solo una parte della UI)
 
-### Post v2.1 (potenziali)
+### Post v2.2 (potenziali)
 - [ ] RTSP server (se necessario)
 - [ ] Web UI per controllo remoto
 - [ ] Plugin filter scriptabili (Python/Lua)
@@ -206,6 +215,8 @@ Documento di pianificazione e stato delle funzionalità di BubiCam.
 | 2026-06-24 | 1.0 | Sweep completo: cap. 6 (replicant, scripting, notifiche, localizzazione, MIME), cap. 7 (streaming HTTP, virtual webcam, MCP server), cap. 8 (libwebcam.so, plugin filter, frame inspector, CLI), nuovo cap. 9 (stability hardening) |
 | 2026-07-01 | 1.1 | Refactoring struttura sorgenti (split `utils`/`services`, icone in `resources/icons/`); safety fix frame delivery (copia di proprietà del bitmap, no data race/UAF) e save panel screenshot/export; contratto ownership frame allineato nella doc di libwebcam |
 | 2026-07-01 | 1.2 | Hardening stabilità (leak consumer, UAF test/device, avvio preview async, frame ostili, timeout socket MCP, FPS AVI reale, audio "Auto" senza crash del media_addon_server, bound instantiate); indicatore stream nel footer; sicurezza rete: MCP/stream su loopback di default, LAN opt-in per lo stream, niente CORS wildcard |
+
+| 2026-10-17 | 1.3 | Release 2.1: tab Probe Trace (negoziazione probe/commit per risoluzione), fallback di risoluzione bandwidth-aware (solo avviso), toggle Face-Tracking Autofocus, hpkg allegato alla release GitHub |
 
 ---
 

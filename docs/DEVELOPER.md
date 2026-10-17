@@ -99,9 +99,29 @@ make clean && make
 # Build con simboli di debug
 make DEBUG=1
 
-# Installazione nel sistema
+# Installazione in ~/config/non-packaged/apps/BubiCam
+# (app + libwebcam.so + cataloghi di localizzazione)
 make install
+
+# Pacchetto hpkg distribuibile (bubicam-<versione>-<revisione>-x86_64.hpkg)
+make package
 ```
+
+`make` entra ricorsivamente in `lib/libwebcam`, quindi l'app viene sempre
+collegata a una `libwebcam.so` appena costruita. `make package` lega inoltre
+i cataloghi di localizzazione nelle risorse dell'eseguibile e genera il
+pacchetto da `packaging/bubicam.PackageInfo`: la versione del pacchetto sta in
+`PACKAGE_VERSION`/`PACKAGE_REVISION` nel `Makefile` e va tenuta allineata a
+`app_version` in `resources/BubiCam.rdef`.
+
+### Localizzazione
+
+I file `locales/*.catkeys` vanno rigenerati con `make catkeys` (produce
+`locales/en.catkeys`): l'header contiene un *fingerprint* calcolato
+sull'insieme delle chiavi, e `linkcatkeys` rifiuta il file con "Bad data" se
+non corrisponde. Quando si aggiunge o rimuove una stringa `B_TRANSLATE`,
+rigenerare `en.catkeys` e riportare lo stesso fingerprint (e le stesse chiavi)
+negli altri file di lingua, altrimenti i cataloghi non vengono caricati.
 
 ### Dipendenze (Librerie)
 

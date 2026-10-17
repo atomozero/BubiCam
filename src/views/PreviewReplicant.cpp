@@ -22,7 +22,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-static const char* kReplicantName = "BubiCam Preview";
 static const char* kAppSignature = "application/x-vnd.BubiCam";
 static const uint32 kMsgRefresh = 'rfsh';
 static const bigtime_t kRefreshInterval = 200000;  // 200ms = ~5fps
