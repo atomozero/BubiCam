@@ -394,6 +394,7 @@ WebcamDevice::WebcamDevice(const media_node& node, const dormant_node_info& info
 	fAudioConnected(false),
 	fAudioProducerNode(media_node()),
 	fAudioProducerInstantiated(false),
+	fAudioProducerStarted(false),
 	fIsCapturing(false),
 	fTarget(NULL),
 	fFrameMessage(MSG_WEBCAM_FRAME),
@@ -431,6 +432,7 @@ WebcamDevice::WebcamDevice(const dormant_node_info& info, status_t instantiateEr
 	fAudioConnected(false),
 	fAudioProducerNode(media_node()),
 	fAudioProducerInstantiated(false),
+	fAudioProducerStarted(false),
 	fIsCapturing(false),
 	fTarget(NULL),
 	fFrameMessage(MSG_WEBCAM_FRAME),
@@ -996,7 +998,7 @@ WebcamDevice::StartCapture(BLooper* target, uint32 frameMessage,
 			LOG_WARNING("Video consumer start failed: %s", strerror(status));
 	}
 
-	if (fAudioProducerInstantiated) {
+	if (fAudioProducerInstantiated || fAudioProducerStarted) {
 		status = _NodeStartWithTimeout(roster, fAudioProducerNode, startTime, false);
 		if (status != B_OK)
 			LOG_WARNING("Audio producer start failed: %s", strerror(status));
@@ -1084,6 +1086,7 @@ WebcamDevice::StopCapture()
 	// Save audio producer state
 	media_node audioProducerNode = fAudioProducerNode;
 	bool hadAudioProducer = fAudioProducerInstantiated;
+	bool startedAudioProducer = fAudioProducerStarted;
 
 	// Clear member pointers FIRST - this prevents any new messages from being
 	// processed that reference these consumers
@@ -1094,6 +1097,7 @@ WebcamDevice::StopCapture()
 	fAudioConnected = false;
 	fAudioProducerNode = media_node();
 	fAudioProducerInstantiated = false;
+	fAudioProducerStarted = false;
 
 	// Release lock before blocking operations (SetTarget, StopNode, etc.)
 	stopLock.Unlock();
@@ -1124,7 +1128,7 @@ WebcamDevice::StopCapture()
 	status_t audioProducerStop = B_OK;
 	if (nodeWasInstantiated)
 		producerStop = StopNodeWithTimeout(roster, producerNode);
-	if (hadAudioProducer)
+	if (hadAudioProducer || startedAudioProducer)
 		audioProducerStop = StopNodeWithTimeout(roster, audioProducerNode);
 	if (videoConsumerNode.node > 0)
 		StopNodeWithTimeout(roster, videoConsumerNode);
@@ -1878,6 +1882,50 @@ WebcamDevice::_SetupAudioConnection()
 					LOG_INFO("Audio: failed to instantiate AudioProducer: %s",
 						strerror(status));
 				}
+			}
+		}
+
+		// Strategy 3: the camera's microphone as the system's USB audio
+		// driver publishes it. A UVC camera's microphone is a USB Audio Class
+		// interface: usb_audio drives it and names its node after the USB
+		// product string (with " #2"... for identical devices), and a webcam
+		// driver that leaves it to usb_audio has no audio flavor of its own.
+		if (!foundAudioNode && fUSBInfo.productName.Length() > 0) {
+			const int32 kMaxLiveNodes = 32;
+			live_node_info liveNodes[kMaxLiveNodes];
+			int32 liveCount = kMaxLiveNodes;
+			media_format audioFormat;
+			audioFormat.type = B_MEDIA_RAW_AUDIO;
+			audioFormat.u.raw_audio = media_raw_audio_format::wildcard;
+			status = roster->GetLiveNodes(liveNodes, &liveCount, NULL,
+				&audioFormat, NULL, B_BUFFER_PRODUCER | B_PHYSICAL_INPUT);
+			const char* product = fUSBInfo.productName.String();
+			size_t productLength = strlen(product);
+			for (int32 i = 0; status == B_OK && i < liveCount
+					&& !foundAudioNode; i++) {
+				if (liveNodes[i].node.node == fMediaNode.node)
+					continue;
+				const char* name = liveNodes[i].name;
+				if (strncmp(name, product, productLength) != 0
+					|| (name[productLength] != '\0'
+						&& strncmp(name + productLength, " #", 2) != 0)) {
+					continue;
+				}
+				if (roster->GetFreeOutputsFor(liveNodes[i].node, outputs, 10,
+						&outputCount, B_MEDIA_RAW_AUDIO) != B_OK
+					|| outputCount == 0) {
+					LOG_INFO("Audio: USB audio node '%s' has no free outputs",
+						name);
+					continue;
+				}
+				foundAudioNode = true;
+				fAudioProducerNode = liveNodes[i].node;
+				fAudioProducerInstantiated = false;
+				// A sound card's input only produces while it runs, and
+				// nothing else starts the input of a camera.
+				fAudioProducerStarted = true;
+				LOG_INFO("Audio: using the camera's USB audio node '%s' (%d)",
+					name, (int)liveNodes[i].node.node);
 			}
 		}
 

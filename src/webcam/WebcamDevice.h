@@ -252,6 +252,9 @@ private:
 	bool				fAudioConnected;
 	media_node			fAudioProducerNode;
 	bool				fAudioProducerInstantiated;
+	bool				fAudioProducerStarted;
+							// a live node (the camera's USB audio input)
+							// this device started and stops
 
 	// Capture state
 	bool				fIsCapturing;
