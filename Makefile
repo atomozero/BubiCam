@@ -45,7 +45,7 @@ LOCALES = en it de zh ja
 # by "make package", the app_version resource in resources/BubiCam.rdef (the
 # rdef is run through the C preprocessor, so these macros reach it) and the
 # version BubiCam reports over MCP and in its About window.
-PACKAGE_VERSION  = 2.1.1
+PACKAGE_VERSION  = 2.1.2
 PACKAGE_REVISION = 1
 PACKAGE_ARCH     = x86_64
 
