@@ -281,6 +281,28 @@ ProbeTraceView::_MonitorLoop()
 }
 
 
+
+/*!	Locks the window for the monitor thread. The window's destructor stops
+	monitoring and waits for this thread while it holds the window lock, so
+	a plain LockLooper() here would wait for the destructor and the
+	destructor for us: give up once monitoring has stopped.
+*/
+bool
+ProbeTraceView::_LockLooperWhileMonitoring()
+{
+	while (true) {
+		status_t status = LockLooperWithTimeout(100000);
+		if (status == B_OK)
+			return true;
+		if (status != B_TIMED_OUT)
+			return false;
+
+		BAutolock lock(fLock);
+		if (!fMonitoring)
+			return false;
+	}
+}
+
 void
 ProbeTraceView::_DeviceTag(const char* line, BString& out)
 {
@@ -553,7 +575,7 @@ ProbeTraceView::_Refresh()
 	BString textCopy(text);
 	lock.Unlock();
 
-	if (LockLooper()) {
+	if (_LockLooperWhileMonitoring()) {
 		fReport->SetText(textCopy.String());
 		fStatus->SetText(statusCopy.String());
 		UnlockLooper();

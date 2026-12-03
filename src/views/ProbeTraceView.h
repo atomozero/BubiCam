@@ -55,6 +55,7 @@ public:
 private:
 	static int32		_MonitorThread(void* data);
 	void				_MonitorLoop();
+	bool				_LockLooperWhileMonitoring();
 	void				_ParseLine(const char* line);
 	ProbeAttempt*		_Current(const char* device, bool create);
 	void				_Refresh();

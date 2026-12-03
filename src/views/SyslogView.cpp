@@ -190,6 +190,28 @@ SyslogView::_MonitorLoop()
 }
 
 
+
+/*!	Locks the window for the monitor thread. The window's destructor stops
+	monitoring and waits for this thread while it holds the window lock, so
+	a plain LockLooper() here would wait for the destructor and the
+	destructor for us: give up once monitoring has stopped.
+*/
+bool
+SyslogView::_LockLooperWhileMonitoring()
+{
+	while (true) {
+		status_t status = LockLooperWithTimeout(100000);
+		if (status == B_OK)
+			return true;
+		if (status != B_TIMED_OUT)
+			return false;
+
+		BAutolock lock(fLock);
+		if (!fMonitoring)
+			return false;
+	}
+}
+
 bool
 SyslogView::_MatchesFilter(const char* line)
 {
@@ -249,7 +271,7 @@ SyslogView::AddLine(const char* line)
 	if (_IsDuplicate(line))
 		return;
 
-	if (!LockLooper())
+	if (!_LockLooperWhileMonitoring())
 		return;
 
 	_AppendColoredLine(line);
