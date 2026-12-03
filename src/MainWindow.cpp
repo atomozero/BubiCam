@@ -1198,6 +1198,12 @@ MainWindow::_StopPreview()
 		fVideoPreview->ClearFrame();
 		fVUMeter->SetLevel(0.0f, 0.0f);
 
+		// The last frame belongs to this capture: kept, it would size a
+		// recording or a screenshot taken right after a restart at another
+		// size, before the first new frame arrives.
+		delete fLastFrame;
+		fLastFrame = NULL;
+
 		// LED off (red)
 		fCamLED->SetBlinking(false);
 		fCamLED->SetState(LED_RED);
@@ -3237,6 +3243,12 @@ MainWindow::_ToggleFaceAutofocus()
 void
 MainWindow::_StartRecording()
 {
+	if (fIsPreviewActive && fLastFrame == NULL) {
+		// started, but no frame yet (the camera is just restarting)
+		fStatusBar->SetText(B_TRANSLATE("Waiting for the first frame, "
+			"try again in a moment"));
+		return;
+	}
 	if (!fIsPreviewActive || fLastFrame == NULL) {
 		BAlert* alert = new BAlert(B_TRANSLATE("Error"),
 			B_TRANSLATE("Start the video preview first."), B_TRANSLATE("OK"));

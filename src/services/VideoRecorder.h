@@ -67,6 +67,7 @@ public:
 private:
 	status_t			_WriteAVIHeaders();
 	status_t			_FinalizeAVI();
+	void				_RewriteVideoSize(int32 width, int32 height);
 	status_t			_CompressFrameToJPEG(BBitmap* bitmap,
 							uint8** outBuffer, unsigned long* outSize);
 	void				_WriteFourCC(const char* fourcc);
@@ -83,6 +84,7 @@ private:
 	int					fJPEGQuality;
 	video_codec_t		fCodec;
 	uint32				fFrameCount;
+	bool				fSizeMismatchLogged;
 	bigtime_t			fStartTime;
 
 	// Audio parameters
