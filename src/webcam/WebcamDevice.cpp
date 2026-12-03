@@ -395,6 +395,7 @@ WebcamDevice::WebcamDevice(const media_node& node, const dormant_node_info& info
 	fAudioProducerNode(media_node()),
 	fAudioProducerInstantiated(false),
 	fAudioProducerStarted(false),
+	fAudioProducerReferenced(false),
 	fIsCapturing(false),
 	fTarget(NULL),
 	fFrameMessage(MSG_WEBCAM_FRAME),
@@ -402,7 +403,8 @@ WebcamDevice::WebcamDevice(const media_node& node, const dormant_node_info& info
 	fUsedLiveNode(false),
 	fConnectAborting(false),
 	fDeviceStalled(false),
-	fAudioNodeID(-1)
+	fAudioNodeID(-1),
+	fIsUSBCamera(true)
 {
 	fName = info.name;
 	fSupportedFormats.MakeEmpty();
@@ -433,6 +435,7 @@ WebcamDevice::WebcamDevice(const dormant_node_info& info, status_t instantiateEr
 	fAudioProducerNode(media_node()),
 	fAudioProducerInstantiated(false),
 	fAudioProducerStarted(false),
+	fAudioProducerReferenced(false),
 	fIsCapturing(false),
 	fTarget(NULL),
 	fFrameMessage(MSG_WEBCAM_FRAME),
@@ -440,7 +443,8 @@ WebcamDevice::WebcamDevice(const dormant_node_info& info, status_t instantiateEr
 	fUsedLiveNode(false),
 	fConnectAborting(false),
 	fDeviceStalled(false),
-	fAudioNodeID(-1)
+	fAudioNodeID(-1),
+	fIsUSBCamera(true)
 {
 	fName = info.name;
 	fSupportedFormats.MakeEmpty();
@@ -557,18 +561,81 @@ WebcamDevice::ClearAudioSink()
 }
 
 
+/*!	Reads "<width> <separator> <height>" from a size label: the separator is
+	"x", "X" or the multiplication sign, with or without spaces around it.
+*/
+static bool
+_ParseSize(const char* label, int* _width, int* _height)
+{
+	char* end;
+	long width = strtol(label, &end, 10);
+	if (end == label || width <= 0)
+		return false;
+
+	const char* next = end;
+	while (*next == ' ')
+		next++;
+	if (*next == 'x' || *next == 'X')
+		next++;
+	else if (strncmp(next, "\xC3\x97", 2) == 0)
+		next += 2;
+	else
+		return false;
+	while (*next == ' ')
+		next++;
+
+	long height = strtol(next, &end, 10);
+	if (end == next || height <= 0)
+		return false;
+
+	*_width = (int)width;
+	*_height = (int)height;
+	return true;
+}
+
+
 status_t
 WebcamDevice::GatherDeviceInfo()
 {
+	_DetectConnection();
 	_GatherUSBInfo();
 	_GatherDriverInfo();
 	_GatherVideoFormats();
 	_GatherAudioInfo();
 
-	// Parse USB descriptors to get actual supported formats
-	ParseUSBDescriptors();
+	// Parse USB descriptors to get actual supported formats. Not for a
+	// camera that is not on USB: the parser takes the first USB video device
+	// it finds, which would be some other camera, if any.
+	if (fIsUSBCamera)
+		ParseUSBDescriptors();
 
 	return B_OK;
+}
+
+
+/*!	Tells USB cameras from others, such as the built-in PCIe camera of a
+	MacBook. The Media Kit does not say which bus a node's device is on, but
+	the USB webcam add-on names and describes every camera as a USB webcam
+	("<vendor> USB Webcam"), as UVC drivers do; a camera whose flavor
+	mentions neither USB nor UVC is taken as built-in. Unknown stays USB, as
+	before.
+*/
+void
+WebcamDevice::_DetectConnection()
+{
+	BMediaRoster* roster = BMediaRoster::Roster();
+	if (roster == NULL || fDormantInfo.addon <= 0)
+		return;
+
+	dormant_flavor_info flavorInfo;
+	if (roster->GetDormantFlavorInfoFor(fDormantInfo, &flavorInfo) != B_OK)
+		return;
+
+	BString text(flavorInfo.name);
+	text << " " << flavorInfo.info;
+	fIsUSBCamera = text.IFindFirst("usb") >= 0 || text.IFindFirst("uvc") >= 0;
+	LOG_DEBUG("'%s' is %s (\"%s\")", fName.String(),
+		fIsUSBCamera ? "a USB camera" : "not on USB", flavorInfo.info);
 }
 
 
@@ -627,6 +694,12 @@ WebcamDevice::ParseUSBDescriptors()
 void
 WebcamDevice::_GatherUSBInfo()
 {
+	if (!fIsUSBCamera) {
+		// no USB identity to report: leave the IDs, class and version empty
+		fUSBInfo.productName = fName;
+		return;
+	}
+
 	// Set default values - USB enumeration requires a subclass of BUSBRoster
 	// which is complex to set up for device matching. For now, we use
 	// information from the media node name and driver path.
@@ -651,17 +724,33 @@ WebcamDevice::_GatherUSBInfo()
 void
 WebcamDevice::_GatherDriverInfo()
 {
-	// Try to determine driver information
+	// Try to determine driver information. Compare without case and spaces:
+	// the node "FaceTime HD camera" is /dev/video/facetimehd.
+	BString compactName(fName);
+	compactName.ToLower().RemoveAll(" ");
 	BDirectory devDir("/dev/video");
 	if (devDir.InitCheck() == B_OK) {
 		BEntry entry;
 		while (devDir.GetNextEntry(&entry) == B_OK) {
 			BPath path;
 			entry.GetPath(&path);
-			if (strstr(fName.String(), path.Leaf()) != NULL) {
-				fDriverInfo.path = path.Path();
-				break;
+			BString leaf(path.Leaf());
+			leaf.ToLower();
+			if (strstr(fName.String(), path.Leaf()) == NULL
+				&& compactName.FindFirst(leaf) < 0) {
+				continue;
 			}
+			fDriverInfo.path = path.Path();
+			// a driver publishes its devices in a directory of its own name
+			BDirectory driverDir(&entry);
+			BEntry device;
+			if (driverDir.InitCheck() == B_OK
+				&& driverDir.GetNextEntry(&device) == B_OK) {
+				BPath devicePath;
+				device.GetPath(&devicePath);
+				fDriverInfo.path = devicePath.Path();
+			}
+			break;
 		}
 	}
 
@@ -680,6 +769,13 @@ WebcamDevice::_GatherDriverInfo()
 	if (fName.IFindFirst("uvc") >= 0 ||
 		fName.IFindFirst("usb video") >= 0) {
 		fDriverInfo.name = "usb_webcam (UVC)";
+	} else if (!fIsUSBCamera && fDriverInfo.path.Length() > 0) {
+		// the kernel driver's name: /dev/video/<driver>/<n>
+		BPath path(fDriverInfo.path.String());
+		BPath parent;
+		if (path.GetParent(&parent) == B_OK
+			&& strcmp(parent.Path(), "/dev/video") != 0)
+			fDriverInfo.name.SetToFormat("Media Add-on, driver %s", parent.Leaf());
 	}
 }
 
@@ -705,8 +801,10 @@ WebcamDevice::_GatherVideoFormats()
 
 			// Look for Resolution parameter
 			BString paramName = param->Name();
+			// ("Picture size": the FaceTime HD camera's add-on)
 			if (paramName.IFindFirst("Resolution") >= 0 ||
-				paramName.IFindFirst("Frame Size") >= 0) {
+				paramName.IFindFirst("Frame Size") >= 0 ||
+				paramName.IFindFirst("Picture size") >= 0) {
 				BDiscreteParameter* discrete = dynamic_cast<BDiscreteParameter*>(param);
 				if (discrete != NULL && discrete->CountItems() > 0) {
 					// Clear existing formats and use the driver's list
@@ -719,10 +817,10 @@ WebcamDevice::_GatherVideoFormats()
 						if (itemName == NULL || itemName[0] == '\0')
 							continue;
 
-						// Parse resolution from item name (e.g., "640x480")
+						// Parse resolution from item name (e.g., "640x480",
+						// "640 x 480" or "640 \xC3\x97 480 (VGA)")
 						int width = 0, height = 0;
-						if (sscanf(itemName, "%dx%d", &width, &height) == 2 ||
-							sscanf(itemName, "%d x %d", &width, &height) == 2) {
+						if (_ParseSize(itemName, &width, &height)) {
 							VideoFormat* vf = new VideoFormat();
 							vf->width = width;
 							vf->height = height;
@@ -862,6 +960,26 @@ WebcamDevice::StartCapture(BLooper* target, uint32 frameMessage,
 	}
 
 	status_t status;
+
+	// Use the node the media_addon_server already made for this camera, if
+	// there is one. It makes a node for every physical input, at startup and
+	// (on newer systems) also for a device that appears later, and a camera
+	// add-on usually allows only one: instantiating a second one then fails,
+	// and the Media Kit reports every such failure as B_NAME_NOT_FOUND.
+	if (!fNodeInstantiated) {
+		media_node_id liveID = -1;
+		int32 liveCount = 1;
+		if (roster->GetInstancesFor(fDormantInfo.addon, fDormantInfo.flavor_id,
+				&liveID, &liveCount) == B_OK && liveCount > 0
+			&& roster->GetNodeFor(liveID, &fMediaNode) == B_OK) {
+			// GetNodeFor() took a reference, which StopCapture() returns
+			fNodeInstantiated = true;
+			fMediaNodeID = fMediaNode.node;
+			fUsedLiveNode = true;
+			LOG_INFO("Using the existing node of '%s', ID=%d",
+				fDormantInfo.name, (int)fMediaNodeID);
+		}
+	}
 
 	// Instantiate node if needed
 	if (!fNodeInstantiated) {
@@ -1087,6 +1205,7 @@ WebcamDevice::StopCapture()
 	media_node audioProducerNode = fAudioProducerNode;
 	bool hadAudioProducer = fAudioProducerInstantiated;
 	bool startedAudioProducer = fAudioProducerStarted;
+	bool referencedAudioProducer = fAudioProducerReferenced;
 
 	// Clear member pointers FIRST - this prevents any new messages from being
 	// processed that reference these consumers
@@ -1098,6 +1217,7 @@ WebcamDevice::StopCapture()
 	fAudioProducerNode = media_node();
 	fAudioProducerInstantiated = false;
 	fAudioProducerStarted = false;
+	fAudioProducerReferenced = false;
 
 	// Release lock before blocking operations (SetTarget, StopNode, etc.)
 	stopLock.Unlock();
@@ -1174,13 +1294,20 @@ WebcamDevice::StopCapture()
 	if (hadAudioProducer && audioProducerStop != B_TIMED_OUT) {
 		roster->ReleaseNode(audioProducerNode);
 	}
+	// or our reference to someone else's node (the node itself stays)
+	if (referencedAudioProducer)
+		roster->ReleaseNode(audioProducerNode);
 
-	// Release the video producer node. On a timed-out stop we leak the wedged
-	// node rather than release it under a stuck StopNode; we still clear
-	// fNodeInstantiated so the next StartCapture instantiates a fresh one.
+	// Release the video producer node: the one we instantiated, or our
+	// reference to an existing node (which then stays, owned by the
+	// media_addon_server). On a timed-out stop we leak the wedged node rather
+	// than release it under a stuck StopNode; we still clear fNodeInstantiated
+	// so the next StartCapture looks for a node again.
 	if (nodeWasInstantiated) {
-		if (!usedLiveNode && producerStop != B_TIMED_OUT)
+		if (producerStop != B_TIMED_OUT)
 			roster->ReleaseNode(producerNode);
+		if (usedLiveNode)
+			LOG_DEBUG("Released our reference to node %d", (int)producerNode.node);
 		fNodeInstantiated = false;
 		fUsedLiveNode = false;
 	}
@@ -1278,10 +1405,21 @@ WebcamDevice::_SetupVideoConnection()
 		(int)driverWidth, (int)driverHeight, ColorSpaceName(driverColorSpace),
 		(int)driverBPR, driverFrameRate);
 
+	// A built-in camera's add-on leaves the size of a free output as a
+	// wildcard (0), meaning "any of my sizes": that is not a driver fault.
+	bool sizeIsWildcard = !fIsUSBCamera
+		&& (driverWidth == 0 || driverHeight == 0);
+	if (sizeIsWildcard) {
+		LOG_DEBUG("Output size is a wildcard; the camera picks its own size");
+	}
+
 	// Check for invalid dimensions (0x0) and fix them
 	if (driverWidth == 0 || driverHeight == 0) {
-		_AddDriverWarning(BString().SetToFormat(
-			"Driver reports INVALID dimensions: %dx%d", (int)driverWidth, (int)driverHeight).String());
+		if (!sizeIsWildcard) {
+			_AddDriverWarning(BString().SetToFormat(
+				"Driver reports INVALID dimensions: %dx%d", (int)driverWidth,
+				(int)driverHeight).String());
+		}
 
 		// FIX: Use dimensions from USB descriptors or default values
 		if (fUSBVideoInfo.found && fUSBVideoInfo.formats.CountItems() > 0) {
@@ -1311,7 +1449,7 @@ WebcamDevice::_SetupVideoConnection()
 	}
 
 	// Check for missing bytes_per_row
-	if (driverBPR == 0 && driverWidth > 0) {
+	if (driverBPR == 0 && driverWidth > 0 && !sizeIsWildcard) {
 		_AddDriverWarning("Driver reports bytes_per_row=0");
 	}
 
@@ -1412,55 +1550,61 @@ WebcamDevice::_SetupVideoConnection()
 	}
 
 	// ===== APPROACH 0: Use CodyCam-style FULLY SPECIFIED format =====
-	LOG_DEBUG("Trying CodyCam-style 320x240 RGB32...");
+	// Not for a camera that is not on USB: 320x240 is what a USB webcam
+	// can always send, but the FaceTime HD camera accepts it too and would
+	// then run at a quarter of its size. Such a camera picks its own size
+	// (its preferences' choice) from the wildcard format of APPROACH 1.
+	if (fIsUSBCamera) {
+		LOG_DEBUG("Trying CodyCam-style 320x240 RGB32...");
 
-	// Create a FULLY SPECIFIED format like CodyCam does
-	// {field_rate, interlace, first_active, last_active, orientation,
-	//  pixel_width_aspect, pixel_height_aspect, display{format, line_width, line_count, bytes_per_row, ...}}
-	format = media_format();
-	format.type = B_MEDIA_RAW_VIDEO;
-	media_raw_video_format vid_format = {
-		30.0,                    // field_rate (fps)
-		1,                       // interlace
-		0,                       // first_active
-		239,                     // last_active (height - 1)
-		B_VIDEO_TOP_LEFT_RIGHT,  // orientation
-		1,                       // pixel_width_aspect
-		1,                       // pixel_height_aspect
-		{                        // display
-			B_RGB32,             // format (colorspace)
-			320,                 // line_width
-			240,                 // line_count
-			320 * 4,             // bytes_per_row (4 bytes per pixel for RGB32)
-			0,                   // pixel_offset
-			0                    // line_offset
+		// Create a FULLY SPECIFIED format like CodyCam does
+		// {field_rate, interlace, first_active, last_active, orientation,
+		//  pixel_width_aspect, pixel_height_aspect, display{format, line_width, line_count, bytes_per_row, ...}}
+		format = media_format();
+		format.type = B_MEDIA_RAW_VIDEO;
+		media_raw_video_format vid_format = {
+			30.0,                    // field_rate (fps)
+			1,                       // interlace
+			0,                       // first_active
+			239,                     // last_active (height - 1)
+			B_VIDEO_TOP_LEFT_RIGHT,  // orientation
+			1,                       // pixel_width_aspect
+			1,                       // pixel_height_aspect
+			{                        // display
+				B_RGB32,             // format (colorspace)
+				320,                 // line_width
+				240,                 // line_count
+				320 * 4,             // bytes_per_row (4 bytes per pixel for RGB32)
+				0,                   // pixel_offset
+				0                    // line_offset
+			}
+		};
+		format.u.raw_video = vid_format;
+
+		status = _ConnectWithTimeout(roster, fVideoOutput.source, fVideoInput.destination,
+			&format, &fVideoOutput, &fVideoInput);
+
+		if (status == B_OK) {
+			LOG_INFO("Connected: %dx%d %s @%.0ffps (CodyCam-style)",
+				(int)format.u.raw_video.display.line_width,
+				(int)format.u.raw_video.display.line_count,
+				ColorSpaceName(format.u.raw_video.display.format),
+				format.u.raw_video.field_rate);
+
+			fVideoConnected = true;
+
+			if (format.type == B_MEDIA_RAW_VIDEO) {
+				fCurrentFormat.width = format.u.raw_video.display.line_width;
+				fCurrentFormat.height = format.u.raw_video.display.line_count;
+				fCurrentFormat.frameRate = format.u.raw_video.field_rate;
+			}
+			_SetColorSpaceFromFormat(fCurrentFormat, format);
+
+			return B_OK;
 		}
-	};
-	format.u.raw_video = vid_format;
 
-	status = _ConnectWithTimeout(roster, fVideoOutput.source, fVideoInput.destination,
-		&format, &fVideoOutput, &fVideoInput);
-
-	if (status == B_OK) {
-		LOG_INFO("Connected: %dx%d %s @%.0ffps (CodyCam-style)",
-			(int)format.u.raw_video.display.line_width,
-			(int)format.u.raw_video.display.line_count,
-			ColorSpaceName(format.u.raw_video.display.format),
-			format.u.raw_video.field_rate);
-
-		fVideoConnected = true;
-
-		if (format.type == B_MEDIA_RAW_VIDEO) {
-			fCurrentFormat.width = format.u.raw_video.display.line_width;
-			fCurrentFormat.height = format.u.raw_video.display.line_count;
-			fCurrentFormat.frameRate = format.u.raw_video.field_rate;
-		}
-		_SetColorSpaceFromFormat(fCurrentFormat, format);
-
-		return B_OK;
+		LOG_DEBUG("CodyCam-style rejected: %s", strerror(status));
 	}
-
-	LOG_DEBUG("CodyCam-style rejected: %s", strerror(status));
 
 	// ===== APPROACH 1: Pure wildcard format =====
 	LOG_DEBUG("Trying wildcard format...");
@@ -1802,6 +1946,7 @@ WebcamDevice::_SetupAudioConnection()
 					fAudioProducerNode = audioNode;
 					// Not instantiated by us - it's a live node reference
 					fAudioProducerInstantiated = false;
+					fAudioProducerReferenced = true;
 					LOG_INFO("Using user-selected audio node ID=%d", fAudioNodeID);
 				} else {
 					roster->ReleaseNode(audioNode);
@@ -1939,6 +2084,36 @@ WebcamDevice::_SetupAudioConnection()
 		// the webcam's own audio (Strategies 1-2). To capture the system
 		// microphone, pick that input explicitly from the Audio menu, which
 		// warns about the driver-crash risk first.
+
+		// Strategy 4: a camera that is not on USB, such as a laptop's
+		// built-in camera, has no microphone of its own: the one next to it
+		// is the computer's, the system's audio input. It is the input of a
+		// sound card that already runs for playback, so it is neither
+		// started nor stopped here.
+		if (!foundAudioNode && fAudioNodeID < 0 && !fIsUSBCamera) {
+			if (roster->GetAudioInput(&audioNode) == B_OK) {
+				live_node_info liveInfo;
+				const char* inputName = "?";
+				if (roster->GetLiveNodeInfo(audioNode, &liveInfo) == B_OK)
+					inputName = liveInfo.name;
+				if (roster->GetFreeOutputsFor(audioNode, outputs, 10,
+						&outputCount, B_MEDIA_RAW_AUDIO) == B_OK
+					&& outputCount > 0) {
+					foundAudioNode = true;
+					fAudioProducerNode = audioNode;
+					fAudioProducerInstantiated = false;
+					fAudioProducerReferenced = true;
+					LOG_INFO("Audio: using the system audio input '%s' (%d) "
+						"for the built-in camera", inputName,
+						(int)audioNode.node);
+				} else {
+					LOG_INFO("Audio: the system audio input '%s' has no free "
+						"outputs", inputName);
+					roster->ReleaseNode(audioNode);
+				}
+			} else
+				LOG_INFO("Audio: no system audio input");
+		}
 
 		if (!foundAudioNode) {
 			LOG_INFO("No audio input available - VU meter disabled");
@@ -2079,12 +2254,10 @@ WebcamDevice::_TeardownConnections()
 	fVideoConsumer = NULL;
 	fAudioConsumer = NULL;
 
-	// Release the producer node only if we instantiated it (not for live nodes)
-	// Live nodes are system-managed and should not be released by us
+	// Release the producer node: for an existing node this returns only the
+	// reference GetNodeFor() took, and the node itself stays
 	if (fNodeInstantiated) {
-		if (!fUsedLiveNode) {
-			roster->ReleaseNode(fMediaNode);
-		}
+		roster->ReleaseNode(fMediaNode);
 		fNodeInstantiated = false;
 		fUsedLiveNode = false;
 

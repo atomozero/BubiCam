@@ -244,7 +244,9 @@ ExportUtils::ExportDriverInfoAsText(WebcamDevice* device, const char* path)
 			if (fmt != NULL) {
 				text << "  - " << fmt->width << "x" << fmt->height;
 				text << " @ " << fmt->frameRate << " fps";
-				text << " (" << fmt->colorSpace << ")\n";
+				if (fmt->colorSpace[0] != '\0')
+					text << " (" << fmt->colorSpace << ")";
+				text << "\n";
 			}
 		}
 	}
