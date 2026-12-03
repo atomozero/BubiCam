@@ -559,6 +559,13 @@ USBPacketView::_ParseUSBDescriptors()
 	if (fDevice == NULL)
 		return;
 
+	if (!fDevice->IsUSBCamera()) {
+		_AddToLog("Device: %s\n\n", fDevice->Name());
+		_AddToLog("This camera is not on USB (a built-in camera), so it has no "
+			"USB or UVC descriptors to show.\n");
+		return;
+	}
+
 	// Get basic USB info from WebcamDevice
 	const USBDeviceInfo& usbInfo = fDevice->GetUSBInfo();
 

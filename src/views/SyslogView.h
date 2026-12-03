@@ -48,6 +48,7 @@ private:
 	bool				_IsDuplicate(const char* line);
 	static int32		_MonitorThread(void* data);
 	void				_MonitorLoop();
+	bool				_LockLooperWhileMonitoring();
 	bool				_MatchesFilter(const char* line);
 	void				_AppendColoredLine(const char* line);
 

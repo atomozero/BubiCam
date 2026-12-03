@@ -108,16 +108,24 @@ DriverInfoView::SetDevice(WebcamDevice* device, bool isCapturing)
 	_AppendNewLine();
 
 	// USB Information Section
-	_AppendSection("USB INFORMATION");
-	_AppendField("Vendor ID", device->VendorID(), true);
-	_AppendField("Product ID", device->ProductID(), true);
-	_AppendField("Vendor Name", device->VendorName());
-	_AppendField("Product Name", device->ProductName());
-	_AppendField("Serial Number", device->SerialNumber());
-	_AppendField("USB Version", device->USBVersion());
-	_AppendField("Device Class", device->DeviceClass());
-	_AppendField("Device Subclass", device->DeviceSubclass());
-	_AppendField("Device Protocol", device->DeviceProtocol());
+	if (device->IsUSBCamera()) {
+		_AppendSection("USB INFORMATION");
+		_AppendField("Vendor ID", device->VendorID(), true);
+		_AppendField("Product ID", device->ProductID(), true);
+		_AppendField("Vendor Name", device->VendorName());
+		_AppendField("Product Name", device->ProductName());
+		_AppendField("Serial Number", device->SerialNumber());
+		_AppendField("USB Version", device->USBVersion());
+		_AppendField("Device Class", device->DeviceClass());
+		_AppendField("Device Subclass", device->DeviceSubclass());
+		_AppendField("Device Protocol", device->DeviceProtocol());
+	} else {
+		_AppendSection("CONNECTION");
+		_AppendField("Bus", "Built-in camera, not on USB");
+		_AppendField("Product Name", device->ProductName());
+		_AppendField("Note", "No USB or UVC descriptors: the USB and Probe "
+			"Trace tabs do not apply to this camera.");
+	}
 	_AppendNewLine();
 
 	// Driver Information Section
@@ -150,9 +158,10 @@ DriverInfoView::SetDevice(WebcamDevice* device, bool isCapturing)
 			VideoFormat* format = formats.ItemAt(i);
 			if (format != NULL) {
 				BString formatLine;
-				formatLine.SetToFormat("  %dx%d @ %.1f fps (%s)",
-					format->width, format->height, format->frameRate,
-					format->colorSpace);
+				formatLine.SetToFormat("  %dx%d @ %.1f fps",
+					format->width, format->height, format->frameRate);
+				if (format->colorSpace[0] != '\0')
+					formatLine << " (" << format->colorSpace << ")";
 				if (i > 0)
 					formatsStr << "\n";
 				formatsStr << formatLine;

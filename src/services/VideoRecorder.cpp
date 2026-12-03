@@ -38,6 +38,7 @@ VideoRecorder::VideoRecorder()
 	fJPEGQuality(85),
 	fCodec(VIDEO_CODEC_MJPEG),
 	fFrameCount(0),
+	fSizeMismatchLogged(false),
 	fStartTime(0),
 	fHasAudio(false),
 	fSampleRate(0),
@@ -85,6 +86,7 @@ VideoRecorder::Start(const char* path, int32 width, int32 height,
 	fFPS = fps > 0 ? fps : 30.0f;
 	fJPEGQuality = jpegQuality;
 	fFrameCount = 0;
+	fSizeMismatchLogged = false;
 	// Reset audio state for video-only recording.
 	// StartWithAudio() sets these BEFORE calling Start().
 	fHasAudio = false;
@@ -139,6 +141,7 @@ VideoRecorder::StartWithAudio(const char* path, int32 width, int32 height,
 	fFPS = fps > 0 ? fps : 30.0f;
 	fJPEGQuality = jpegQuality;
 	fFrameCount = 0;
+	fSizeMismatchLogged = false;
 	fHasAudio = true;
 	fSampleRate = sampleRate;
 	fChannels = channels;
@@ -172,6 +175,28 @@ VideoRecorder::AddFrame(BBitmap* bitmap)
 
 	if (!fRecording || bitmap == NULL)
 		return B_NOT_ALLOWED;
+
+	// Every frame of an AVI has the size its headers declare. The size given
+	// to Start() can be out of date (taken from the last frame shown before
+	// the camera restarted at another size), so the first frame decides;
+	// after it, a frame of another size cannot go into this file.
+	int32 frameWidth = bitmap->Bounds().IntegerWidth() + 1;
+	int32 frameHeight = bitmap->Bounds().IntegerHeight() + 1;
+	if (frameWidth != fWidth || frameHeight != fHeight) {
+		if (fFrameCount == 0) {
+			LOG_INFO("Recording: frames are %dx%d, not %dx%d; headers updated",
+				(int)frameWidth, (int)frameHeight, (int)fWidth, (int)fHeight);
+			_RewriteVideoSize(frameWidth, frameHeight);
+		} else {
+			if (!fSizeMismatchLogged) {
+				LOG_WARNING("Recording: skipping %dx%d frames in a %dx%d "
+					"recording", (int)frameWidth, (int)frameHeight,
+					(int)fWidth, (int)fHeight);
+				fSizeMismatchLogged = true;
+			}
+			return B_MISMATCHED_VALUES;
+		}
+	}
 
 	const uint8* frameData = NULL;
 	uint32 frameSize = 0;
@@ -512,6 +537,40 @@ VideoRecorder::_WriteAVIHeaders()
 	fMoviDataStart = fFile.Position();
 
 	return B_OK;
+}
+
+
+/*!	Changes the video size in the headers _WriteAVIHeaders() wrote, before
+	the first frame: the avih, the video strh and its BITMAPINFOHEADER. The
+	offsets follow the fixed layout written there, as _FinalizeAVI()'s do.
+*/
+void
+VideoRecorder::_RewriteVideoSize(int32 width, int32 height)
+{
+	fWidth = width;
+	fHeight = height;
+
+	off_t position = fFile.Position();
+	uint32 bufferSize = width * height * 3;
+
+	fFile.Seek(60, SEEK_SET);		// avih dwSuggestedBufferSize
+	_WriteUInt32(bufferSize);
+	_WriteUInt32(width);			// avih dwWidth
+	_WriteUInt32(height);			// avih dwHeight
+
+	fFile.Seek(144, SEEK_SET);		// video strh dwSuggestedBufferSize
+	_WriteUInt32(bufferSize);
+	fFile.Seek(160, SEEK_SET);		// video strh rcFrame right, bottom
+	_WriteUInt16((uint16)width);
+	_WriteUInt16((uint16)height);
+
+	fFile.Seek(176, SEEK_SET);		// strf biWidth, biHeight
+	_WriteUInt32(width);
+	_WriteUInt32(height);
+	fFile.Seek(192, SEEK_SET);		// strf biSizeImage
+	_WriteUInt32(fCodec == VIDEO_CODEC_RAW ? width * height * 4 : bufferSize);
+
+	fFile.Seek(position, SEEK_SET);
 }
 
 

@@ -102,6 +102,11 @@ public:
 	uint8				DeviceProtocol() const { return fUSBInfo.deviceProtocol; }
 	const USBDeviceInfo& GetUSBInfo() const { return fUSBInfo; }
 
+	// False for a camera that is not on USB, such as a laptop's built-in
+	// PCIe camera: it has no USB or UVC descriptors, and its microphone is
+	// the computer's own audio input.
+	bool				IsUSBCamera() const { return fIsUSBCamera; }
+
 	// Driver information (accessors delegate to fDriverInfo struct)
 	const char*			DriverName() const { return fDriverInfo.name.String(); }
 	const char*			DriverPath() const { return fDriverInfo.path.String(); }
@@ -190,6 +195,7 @@ public:
 private:
 	void				_AddDriverWarning(const char* warning);
 	void				_LogFormatNegotiation(const char* message);
+	void				_DetectConnection();
 	void				_GatherUSBInfo();
 	void				_GatherDriverInfo();
 	void				_GatherVideoFormats();
@@ -253,6 +259,9 @@ private:
 	media_node			fAudioProducerNode;
 	bool				fAudioProducerInstantiated;
 	bool				fAudioProducerStarted;
+	bool				fAudioProducerReferenced;
+							// we hold a reference to fAudioProducerNode
+							// (GetNodeFor(), GetAudioInput()) to release
 							// a live node (the camera's USB audio input)
 							// this device started and stops
 
@@ -270,6 +279,7 @@ private:
 											// on the same USB device -> kernel
 											// race) until re-enumeration
 	int32				fAudioNodeID;	// -1=auto, 0=none, >0=specific node
+	bool				fIsUSBCamera;
 	mutable BLocker		fCaptureLock;	// Protects consumer pointers during capture/stop
 
 	// USB Video Class descriptor info

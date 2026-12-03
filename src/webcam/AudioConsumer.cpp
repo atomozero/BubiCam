@@ -248,6 +248,11 @@ AudioConsumer::Connected(const media_source& producer,
 		return B_MEDIA_BAD_DESTINATION;
 
 	fInput.source = producer;
+	// The input returned here carries the connection's format: the Media
+	// Kit passes it on to the producer's Connect(). Returned with the
+	// wildcard it started with, MultiAudioNode::Connect() divided by its
+	// zero channel count and sample size and took media_addon_server down.
+	fInput.format = withFormat;
 	fFormat = withFormat;
 	fConnected = true;
 
@@ -283,6 +288,7 @@ AudioConsumer::Disconnected(const media_source& producer,
 
 	fConnected = false;
 	fInput.source = media_source::null;
+	fInput.format.u.raw_audio = media_raw_audio_format::wildcard;
 }
 
 
@@ -294,6 +300,7 @@ AudioConsumer::FormatChanged(const media_source& producer,
 	if (consumer != fInput.destination)
 		return B_MEDIA_BAD_DESTINATION;
 
+	fInput.format = format;
 	fFormat = format;
 	return B_OK;
 }
